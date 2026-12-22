@@ -1,0 +1,85 @@
+/* Trial page in the landing page's colours. Looks only: loaded after site.css and start.css,
+   which still own the layout, steps and confirmation screens. */
+:root {
+  --bg: #e6dfd0; --bg-2: #6b1611; --bg-3: #d9d2c4;
+  --glass: rgba(23, 17, 14, .05); --glass-2: rgba(23, 17, 14, .09);
+  --line: rgba(23, 17, 14, .22); --line-2: #7a6d60;
+  --ink: #17110e; --ink-2: #3b312a; --muted: #4d4239; --faint: #5d5147;
+  --indigo: #17110e; --indigo-2: #a5121b; --peri: #a5121b; --peri-2: #a5121b;
+  --mint: #3c5222; --amber: #b87400; --rose: #a5121b;
+  --r: 0; --r-lg: 0; --r-xl: 0;
+  --disp: 'Handjet', 'Readex Pro', system-ui, sans-serif; --mono: var(--font);
+}
+body { font-weight: 400; }
+body::after { content: none; }
+::selection { background: #e8990c; color: #17110e; }
+:focus-visible { outline: 3px solid #17110e; border-radius: 0; }
+h1, h2 { font-family: var(--disp); font-weight: 600; }
+.s-form h1, .prov h2 { letter-spacing: 0; line-height: .98; }
+.s-form h1 { font-size: clamp(44px, 5vw, 66px); }
+.prov h2 { font-size: clamp(38px, 5vw, 56px); }
+.eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--ink-2); }
+.eyebrow::before { width: 22px; height: 10px; border-radius: 0; background: #a5121b; box-shadow: none; }
+.s-form .lead { font-weight: 400; }
+
+.s-nav { background: #f3eddf; backdrop-filter: none; border-bottom: 2px dashed rgba(23, 17, 14, .34); }
+.s-nav .brand, .s-nav .brand .onn { color: var(--ink); }
+.s-nav .brand small { border-color: var(--line-2); border-radius: 0; color: var(--ink-2); }
+.s-nav .back { color: var(--ink-2); min-height: 44px; }
+.s-nav .back:hover { color: #a5121b; }
+.lang-switch { border-radius: 0; border: 2px solid var(--ink); color: var(--ink); background: none; min-height: 44px; }
+.lang-switch:hover { background: var(--ink); color: #f3eddf; }
+
+.stepper .st i { height: 10px; border-radius: 0; background: rgba(23, 17, 14, .16); }
+.stepper .st i::after { background: repeating-linear-gradient(90deg, #a5121b 0 5px, #7d0f16 5px 10px); transition-timing-function: steps(12); }
+.stepper .st span { font-size: 14px; }
+.stepper .st span b { color: var(--ink); font-weight: 600; }
+
+.input, .select, .textarea, .slug-field { border: 2px solid #7a6d60; border-radius: 0; background-color: #fff; color: var(--ink); }
+.slug-field input { color: var(--ink); }
+.input::placeholder, .slug-field input::placeholder { color: #6e6257; }
+.input:focus, .select:focus, .textarea:focus, .slug-field:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px #e8990c; outline: 0; }
+.field label, .field .lbl { color: var(--ink); }
+.pw .eye { border-radius: 0; } .pw .eye:hover { color: var(--ink); }
+.meter i { height: 6px; border-radius: 0; background: rgba(23, 17, 14, .18); } .meter[data-s='3'] i:nth-child(-n+3) { background: #6f7f22; }
+.swatches span, .swatches .custom { border-radius: 0; } .swatches input:checked + span { border-color: #f3eddf; box-shadow: 0 0 0 3px var(--ink); }
+.chipset label > span { border-radius: 0; border: 2px solid #7a6d60; background: none; color: var(--ink); }
+.chipset input:checked + span { background: var(--ink); border-color: var(--ink); color: #f3eddf; }
+
+.btn { border-radius: 0; box-shadow: none; font-weight: 600; }
+.btn-primary { background: linear-gradient(#a5121b, #a5121b) 0 100% / 100% 0 no-repeat #17110e; color: #f3eddf; transition: background-size .28s steps(6); }
+.btn-primary:hover { background-size: 100% 100%; box-shadow: none; transform: none; }
+.btn-primary::before, .btn-primary::after { content: none; }
+.btn-ghost { background: none; border: 2px solid var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #f3eddf; transform: none; }
+
+/* the workspace preview hangs in front of the loom */
+.s-prev { border: 0; background: linear-gradient(rgba(107, 22, 17, .1), rgba(107, 22, 17, .1)), url(posters/strung-w.webp) center / cover #6b1611; }
+.s-prev::before { content: none; }
+.prev-label { background: #f3eddf; padding: 10px 14px; }
+.prev-label .live { font-size: 14px; } .prev-label .live::before { border-radius: 0; box-shadow: none; }
+.prev-label .eyebrow { font-size: 14px; }
+.ws { border-radius: 0; border: 0; box-shadow: 0 0 0 12px #d8b77e, 0 30px 60px 0 rgba(23, 17, 14, .5); margin-top: 26px; }
+.included { background: #f3eddf; margin-top: 36px; padding: 18px; }
+
+.prov { background: rgba(107, 22, 17, .97); backdrop-filter: none; overflow: auto; }
+.prov-card { background: #f3eddf; color: var(--ink); padding: clamp(24px, 5vw, 44px); outline: 1.5px dashed rgba(23, 17, 14, .34); outline-offset: -9px; }
+.prov-logo::before, .prov-logo::after { border-color: #a5121b; border-radius: 0; }
+.prov-list li { border-radius: 0; } .prov-list li.run { color: var(--ink); }
+.prov-list li.ok .ic { background: rgba(60, 82, 34, .14); }
+.pane .addr { color: var(--ink); font-weight: 600; }
+.ready .ok-ic, .pane .ok-ic, .pane .ok-ic.mail { border-radius: 0; background: #17110e; border: 0; color: #f3eddf; box-shadow: none; }
+.ws-ticket { border-radius: 0; border-width: 2px; } .copy { border-radius: 0; min-height: 32px; }
+.form-err { border-radius: 0; }
+@media (max-width: 1000px) { .s-prev { border: 0; } }
+/* parked off-screen, this field made the Arabic page scroll sideways into nothing */
+.hp { left: auto !important; right: auto !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; clip-path: inset(50%); }
+.select:focus, .select:hover { background-color: #fff; }
+@media (max-width: 1000px) {
+  .s-wrap { grid-template-columns: minmax(0, 1fr); }
+  .s-prev { order: 1; }          /* on a phone the form comes first */
+  .included { display: none; }
+}
+@media (max-width: 480px) { .s-nav .brand small { display: none; } .s-nav .back { white-space: nowrap; } .s-nav .container { gap: 8px; } }
+.fgrid > * { min-width: 0; }
+@media (max-width: 560px) { .s-step .fgrid { grid-template-columns: minmax(0, 1fr); } }

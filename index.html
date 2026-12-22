@@ -3,813 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ApixONN ERP</title>
-<meta name="description" content="ApixONN ERP runs HR, payroll, projects, finance, inventory and property on one ledger — in Arabic and English, built in Qatar for the Gulf. Start a 14-day free trial.">
-<meta name="theme-color" content="#07061a">
+<title>ApixONN ERP: woven, not stitched</title>
+<meta name="description" content="ApixONN ERP runs finance, people and payroll, projects, stock, property and sales as one system, in Arabic and English. Built in Qatar for the Gulf. 14-day free trial.">
+<meta name="theme-color" content="#7d0f16">
+<link rel="canonical" href="https://apixonn.com/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="ApixONN ERP — your whole company, on one ledger">
-<meta property="og:description" content="HR, payroll, projects, finance, inventory and property on one ledger. Arabic & English. 14-day free trial.">
+<meta property="og:title" content="ApixONN ERP: woven, not stitched">
+<meta property="og:description" content="Finance, people, projects, stock, property and sales in one system. Arabic and English. 14-day free trial.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apixonn.com">
+<meta property="og:image" content="https://apixonn.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261007e">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/landing.css?v=20261223b">
+<script>(function(d){var c=d.classList;c.add('js');try{if(localStorage.getItem('apx_lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}})(document.documentElement);</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ApixONN ERP","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","ar"],"url":"https://apixonn.com/","publisher":{"@type":"Organization","name":"ApixONN","email":"info@apixonn.com","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"}}}</script>
 </head>
 <body>
+<a class="skip" href="#modules" data-i18n="skip">Skip to what it does</a>
+<canvas id="loom" aria-hidden="true"></canvas>
 
-<!-- icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="i-ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
-    <symbol id="i-finance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3 3 0 0 1 0 5.6M16 14.3A6 6 0 0 1 21 20"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1.2"/></symbol>
-    <symbol id="i-kanban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.4"/><rect x="9.5" y="4" width="5" height="10" rx="1.4"/><rect x="16" y="4" width="5" height="13" rx="1.4"/></symbol>
-    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-3v19M4 21h16M12 21V9l8 3v9M7.5 8h.01M7.5 12h.01M7.5 16h.01M16 15h.01M16 18h.01"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></symbol>
-    <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 4 2 3-2 7 5"/><path d="M3 11l6 6a2 2 0 0 0 2.8 0L21 12M8 14l2 2M11 12l2 2"/></symbol>
-    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><path d="M6.5 10v3a2 2 0 0 0 2 2H14"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16l3.5-4 3 2.5L20 8"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-    <symbol id="i-fx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="m9.5 12 1.8 1.8 3.2-3.6"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
-    <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
-    <symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 10 0V3M7 21v-3a5 5 0 0 1 10 0v3"/></symbol>
-    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5A9.5 9.5 0 0 0 3.9 17.1L2.5 21.5l4.5-1.4A9.5 9.5 0 1 0 12 2.5zm5.3 13.4c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
-  </defs>
-</svg>
-
-<!-- ============================== top bar ============================== -->
-<div class="topbar">
-  <span class="pill" data-i18n="top.pill">New</span>
-  <span data-i18n="top.text">Start a 14-day free trial — your workspace is ready in under a minute.</span>
-  <a href="start.html" data-i18n="top.link">Claim yours →</a>
-</div>
-
-<!-- ============================== nav ============================== -->
-<header class="nav" id="nav">
-  <div class="container nav-in">
-    <a class="brand" href="#top" aria-label="ApixONN home">
-      <img src="assets/apixonn-mark.svg" alt="">
-      <span>Apix<span class="onn">ONN</span></span><small>ERP</small>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#platform" data-i18n="nav.platform">Platform</a>
-      <a href="#ledger" data-i18n="nav.ledger">How it works</a>
-      <a href="#gulf" data-i18n="nav.gulf">Built for the Gulf</a>
-      <a href="compare.html" target="_blank" rel="noopener"><span data-i18n="nav.pricing">Pricing</span><svg class="ext"><use href="#i-ext"/></svg></a>
-      <a href="https://docs.dev.apixonn.com/" target="_blank" rel="noopener"><span data-i18n="nav.docs">Docs</span><svg class="ext"><use href="#i-ext"/></svg></a>
-      <a href="#dalil">Dalil</a>
-    </nav>
-    <div class="nav-end">
-      <button type="button" class="lang-switch" data-lang-switch lang="ar" aria-label="Switch to Arabic">عربي</button>
-      <a class="btn btn-ghost btn-sm" href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a>
-      <a class="btn btn-primary btn-sm" href="start.html" data-i18n="cta.trialShort">Start free trial</a>
-      <button class="burger" type="button" aria-label="Open menu" aria-controls="mm" aria-expanded="false" data-menu-open><svg><use href="#i-menu"/></svg></button>
-    </div>
-  </div>
+<header class="top" id="nav">
+  <a class="logo" href="#hero" aria-label="ApixONN ERP"><img src="assets/apixonn-mark.svg" alt="" width="30" height="30"><span lang="en">ApixONN <em>ERP</em></span></a>
+  <nav class="links" aria-label="Main"><a href="#modules" data-i18n="nav.mod">What it does</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a><a href="https://docs.dev.apixonn.com/" data-i18n="nav.docs">Guides</a><a href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a></nav>
+  <button class="lang" type="button" data-lang-switch lang="ar" aria-label="التبديل إلى العربية">عربي</button>
+  <a class="btn btn-solid top-cta" href="start.html" data-i18n="cta.trialShort">Start free trial</a>
+  <button class="menu-b" type="button" data-menu-open aria-expanded="false" aria-controls="mm" data-i18n="nav.menu">Menu</button>
 </header>
+<div class="menu" id="mm" aria-hidden="true"><button class="menu-x" type="button" data-menu-close data-i18n="nav.close">Close</button>
+  <nav aria-label="Menu"><a href="#shed" data-menu-link data-i18n="nav.how">Follow one hour</a><a href="#modules" data-menu-link data-i18n="nav.mod">What it does</a><a href="#gulf" data-menu-link data-i18n="nav.gulf">Made for the Gulf</a><a href="#pricing" data-menu-link data-i18n="nav.pricing">Pricing</a><a href="https://docs.dev.apixonn.com/" data-i18n="nav.docs">Guides</a><a href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a><a class="btn btn-solid" href="start.html" data-i18n="cta.trial">Start 14-day free trial</a></nav></div>
 
-<div class="mobile-menu" id="mm" aria-hidden="true">
-  <div class="mm-top">
-    <a class="brand" href="#top"><img src="assets/apixonn-mark.svg" alt=""><span>Apix<span class="onn">ONN</span></span></a>
-    <button class="x" type="button" aria-label="Close menu" data-menu-close><svg><use href="#i-x"/></svg></button>
-  </div>
-  <nav>
-    <a href="#platform" data-menu-link><span data-i18n="nav.platform">Platform</span></a>
-    <a href="#ledger" data-menu-link><span data-i18n="nav.ledger">How it works</span></a>
-    <a href="#gulf" data-menu-link><span data-i18n="nav.gulf">Built for the Gulf</span></a>
-    <a href="compare.html" target="_blank" rel="noopener"><span data-i18n="nav.pricing">Pricing</span><svg width="18" height="18"><use href="#i-ext"/></svg></a>
-    <a href="https://docs.dev.apixonn.com/" target="_blank" rel="noopener"><span data-i18n="nav.docs">Docs</span><svg width="18" height="18"><use href="#i-ext"/></svg></a>
-    <a href="#dalil" data-menu-link>Dalil</a>
-  </nav>
-  <div class="mm-cta">
-    <button type="button" class="lang-switch" data-lang-switch lang="ar" aria-label="Switch to Arabic" style="justify-self:start">عربي</button>
-    <a class="btn btn-ghost btn-lg" href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a>
-    <a class="btn btn-primary btn-lg" href="start.html" data-i18n="cta.trial">Start 14-day free trial</a>
-  </div>
-</div>
+<nav class="selvedge" id="selvedge" aria-label="Chapters"><span class="wove" aria-hidden="true"></span>
+  <a href="#hero" data-ch="hero"><span data-i18n="ch.1">The cloth</span></a><a href="#loose" data-ch="loose"><span data-i18n="ch.2">Loose ends</span></a><a href="#shed" data-ch="shed"><span data-i18n="ch.3">One hour</span></a><a href="#double" data-ch="double"><span data-i18n="ch.4">Over, under</span></a><a href="#cloth" data-ch="cloth"><span data-i18n="ch.5">The picture</span></a><a href="#modules" data-ch="modules"><span data-i18n="ch.6">Swatch book</span></a><a href="#gulf" data-ch="gulf"><span data-i18n="ch.7">The Gulf</span></a><a href="#pricing" data-ch="pricing"><span data-i18n="ch.8">Pricing</span></a><a href="#claim" data-ch="claim"><span data-i18n="ch.9">Your name</span></a></nav>
 
-<main id="top">
+<main>
+<section class="scene hero" id="hero" aria-labelledby="h1"><div class="hold">
+  <h1 id="h1" data-i18n="hero.h1">Woven, <br>not stitched.</h1>
+  <div class="label"><p data-i18n="hero.sub">ApixONN ERP runs finance, people, projects, stock, property and sales as one system. Something happens once, and every department that needs to know already does.</p>
+    <div class="acts"><a class="btn btn-solid" href="start.html" data-i18n="cta.trial">Start 14-day free trial</a><a class="btn" href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a></div>
+    <p class="fine" data-i18n="hero.fine">No credit card. Arabic and English. Built in Qatar.</p></div>
+  <p class="cue" aria-hidden="true" data-i18n="hero.cue">Scroll to follow a thread</p>
+</div></section>
 
-<!-- ============================== HERO ============================== -->
-<section class="hero">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="container">
-    <div class="hero-copy">
-      <a class="hero-badge load d1" href="#gulf"><b data-i18n="hero.badge">QATAR-BUILT</b><span data-i18n="hero.badgeText">The all-in-one ERP for the Gulf — Arabic &amp; English</span></a>
-      <h1 class="load d2" data-i18n="hero.h1">Your whole company,<br><span class="serif grad-text">on one ledger.</span></h1>
-      <p class="lead load d3" data-i18n="hero.sub">HR, payroll, projects, finance, inventory and property — one system, one database, one source of truth. Every action posts to the ledger the moment it happens, so your numbers are never a spreadsheet away.</p>
-      <div class="hero-cta load d4">
-        <a class="btn btn-primary btn-lg" href="start.html"><span data-i18n="cta.trial">Start 14-day free trial</span><svg class="arr"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="#demo" data-open-demo><svg><use href="#i-cal"/></svg><span data-i18n="cta.demo">Book a demo</span></a>
-      </div>
-      <div class="hero-note load d4">
-        <span><svg><use href="#i-check"/></svg><span data-i18n="hero.n1">No credit card</span></span>
-        <span><svg><use href="#i-check"/></svg><span data-i18n="hero.n2">Live in minutes, not months</span></span>
-        <span><svg><use href="#i-check"/></svg><span data-i18n="hero.n3">Arabic &amp; English, RTL-native</span></span>
-      </div>
-    </div>
+<section class="scene loose" id="loose" aria-labelledby="h-loose"><div class="hold">
+  <ul class="ends" aria-hidden="true"><li data-i18n="l.1">Payroll app</li><li data-i18n="l.2">HR spreadsheet</li><li data-i18n="l.3">Accounting software</li><li data-i18n="l.4">Timesheet tool</li><li data-i18n="l.5">Approvals by email</li><li data-i18n="l.6">Project tracker</li><li data-i18n="l.7">Rent ledger in Excel</li><li data-i18n="l.8">Stock sheet</li></ul>
+  <div class="slip"><h2 id="h-loose" data-i18n="l.h">Eight tools make one very good knot.</h2><p data-i18n="l.p">Each is fine on its own. The trouble is in between, where a figure is exported, retyped and forwarded until no two copies agree.</p></div>
+</div></section>
 
-    <!-- live product window -->
-    <div class="stage load d5">
-      <div class="app" id="app" style="--cycle:5s">
-        <div class="app-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="url"><svg><use href="#i-lock"/></svg><span><b>acme</b>.<span data-domain>apixonn.com</span>/<span data-url>overview</span></span></span>
-          <span class="live-pill" data-i18n="app.live">Live ledger</span>
-        </div>
-        <div class="app-body">
-          <aside class="app-side" aria-hidden="true">
-            <img class="logo" src="assets/apixonn-mark.svg" alt="">
-            <span class="on" data-side="overview"><svg><use href="#i-chart"/></svg></span>
-            <span data-side="payroll"><svg><use href="#i-wallet"/></svg></span>
-            <span data-side="projects"><svg><use href="#i-kanban"/></svg></span>
-            <span data-side="finance"><svg><use href="#i-finance"/></svg></span>
-            <span data-side="property"><svg><use href="#i-building"/></svg></span>
-            <span><svg><use href="#i-people"/></svg></span>
-            <span><svg><use href="#i-flow"/></svg></span>
-          </aside>
+<section class="scene strung" id="strung" aria-labelledby="h-strung"><div class="hold">
+  <h2 class="big plate" id="h-strung" data-i18n="s.h">Now pull it tight.</h2>
+  <ol class="names" id="names"><li data-i18n="st1.m">People</li><li data-i18n="st2.m">Approvals</li><li data-i18n="st3.m">Projects</li><li data-i18n="st4.m">Sales</li><li data-i18n="st5.m">Payroll</li><li data-i18n="st6.m">Finance</li></ol>
+  <div class="slip"><p data-i18n="s.p">One login, one database, one set of books. Every department is held on the same frame, so whatever crosses one of them crosses them all.</p></div>
+</div></section>
 
-          <div class="app-main">
-            <div class="app-tabs" role="tablist" aria-label="Product tour">
-              <button role="tab" aria-selected="true" aria-controls="p-overview" data-tab="overview"><span data-i18n="app.t1">Overview</span><i class="bar"></i></button>
-              <button role="tab" aria-selected="false" aria-controls="p-payroll" data-tab="payroll"><span data-i18n="app.t2">Payroll</span><i class="bar"></i></button>
-              <button role="tab" aria-selected="false" aria-controls="p-projects" data-tab="projects"><span data-i18n="app.t3">Projects</span><i class="bar"></i></button>
-              <button role="tab" aria-selected="false" aria-controls="p-finance" data-tab="finance"><span data-i18n="app.t4">Finance</span><i class="bar"></i></button>
-              <button role="tab" aria-selected="false" aria-controls="p-property" data-tab="property"><span data-i18n="app.t5">Property</span><i class="bar"></i></button>
-            </div>
-
-            <!-- Overview -->
-            <div class="panel" role="tabpanel" id="p-overview">
-              <div class="p-head"><h4 data-i18n="app.ov.h">Good morning, Maryam</h4><span data-i18n="app.ov.s">September 2026 · QAR</span></div>
-              <div class="kpis">
-                <div class="kpi"><div class="l" data-i18n="app.k1">Revenue (MTD)</div><div class="v"><small>QAR</small>2.48M</div><div class="d">▲ 12.4%</div></div>
-                <div class="kpi"><div class="l" data-i18n="app.k2">Gross margin</div><div class="v">38.6%</div><div class="d">▲ 2.1 pt</div></div>
-                <div class="kpi"><div class="l" data-i18n="app.k3">Payroll cost</div><div class="v"><small>QAR</small>612K</div><div class="d">▲ 3.0%</div></div>
-                <div class="kpi"><div class="l" data-i18n="app.k4">Cash on hand</div><div class="v"><small>QAR</small>1.14M</div><div class="d neg">▼ 1.8%</div></div>
-              </div>
-              <div class="chart">
-                <div class="legend"><span><i style="background:#9fabfe"></i><span data-i18n="app.lg1">Revenue</span></span><span><i style="background:#5eead4"></i><span data-i18n="app.lg2">Cost</span></span></div>
-                <svg viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fabfe" stop-opacity=".45"/><stop offset="1" stop-color="#9fabfe" stop-opacity="0"/></linearGradient></defs>
-                  <g stroke="rgba(159,171,254,.08)"><path d="M0 32H600M0 64H600M0 96H600"/></g>
-                  <path d="M0 96 C40 90 70 70 110 74 S180 60 220 58 290 40 330 46 400 30 440 34 520 16 600 12 V130 H0Z" fill="url(#gA)"/>
-                  <path d="M0 96 C40 90 70 70 110 74 S180 60 220 58 290 40 330 46 400 30 440 34 520 16 600 12" fill="none" stroke="#9fabfe" stroke-width="2.5"/>
-                  <path d="M0 110 C50 106 90 98 130 100 S210 92 250 90 320 84 360 86 440 78 480 80 560 70 600 68" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 5"/>
-                  <circle cx="600" cy="12" r="4.5" fill="#fff" stroke="#9fabfe" stroke-width="3"/>
-                </svg>
-              </div>
-              <div class="rows">
-                <div class="row"><span class="av" style="background:#fbbf24">OK</span><span class="nm"><span data-i18n="app.r1">Expense claim · Omar K.</span><small data-i18n="app.r1s">Travel · Doha → Riyadh</small></span><span class="amt">QAR 1,240</span><span class="tag wait" data-i18n="app.wait">Awaiting you</span></div>
-                <div class="row"><span class="av" style="background:#9fabfe">PO</span><span class="nm"><span data-i18n="app.r2">Purchase order PO-0412</span><small data-i18n="app.r2s">Step 2 of 3 · Finance</small></span><span class="amt">QAR 38,900</span><span class="tag info" data-i18n="app.inrev">In review</span></div>
-              </div>
-            </div>
-
-            <!-- Payroll -->
-            <div class="panel" role="tabpanel" id="p-payroll" hidden>
-              <div class="p-head"><h4 data-i18n="app.pr.h">September payroll · 142 employees</h4><span>PAY-2026-09</span></div>
-              <div class="pipeline">
-                <div class="stepc done"><div class="l" data-i18n="app.pr.s1">Draft</div><div class="v"><svg width="14" height="14"><use href="#i-check"/></svg><span data-i18n="app.done">Done</span></div></div>
-                <div class="stepc done"><div class="l" data-i18n="app.pr.s2">Calculated</div><div class="v"><svg width="14" height="14"><use href="#i-check"/></svg><span data-i18n="app.done">Done</span></div></div>
-                <div class="stepc cur"><div class="l" data-i18n="app.pr.s3">Approval</div><div class="v" data-i18n="app.pr.s3v">CFO · 2 of 2</div></div>
-                <div class="stepc"><div class="l" data-i18n="app.pr.s4">Post &amp; pay</div><div class="v" style="color:var(--muted)" data-i18n="app.pr.s4v">Bank file ready</div></div>
-              </div>
-              <div class="rows">
-                <div class="row"><span class="av" style="background:#9fabfe">LH</span><span class="nm">Layla Haddad<small data-i18n="app.pr.r1">Senior Engineer · Projects</small></span><span class="amt">QAR 28,400</span><span class="tag ok" data-i18n="app.ready">Ready</span></div>
-                <div class="row"><span class="av" style="background:#5eead4">OK</span><span class="nm">Omar Khalil<small data-i18n="app.pr.r2">Project Manager · Delivery</small></span><span class="amt">QAR 24,150</span><span class="tag ok" data-i18n="app.ready">Ready</span></div>
-                <div class="row"><span class="av" style="background:#fbbf24">SM</span><span class="nm">Sara Mansour<small data-i18n="app.pr.r3">Accountant · Finance</small></span><span class="amt">QAR 13,900</span><span class="tag ok" data-i18n="app.ready">Ready</span></div>
-                <div class="row"><span class="av" style="background:#fb7185">YN</span><span class="nm">Yousef Nasser<small data-i18n="app.pr.r4">Site Supervisor · Operations</small></span><span class="amt">QAR 11,300</span><span class="tag wait" data-i18n="app.review">Review</span></div>
-              </div>
-            </div>
-
-            <!-- Projects -->
-            <div class="panel" role="tabpanel" id="p-projects" hidden>
-              <div class="p-head"><h4 data-i18n="app.pj.h">Active projects · margin by project</h4><span data-i18n="app.pj.s">Utilization 84%</span></div>
-              <div class="gantt">
-                <div class="g-row"><span class="n">Atlas HQ fit-out</span><span class="g-track"><i class="g-bar" style="inset-inline-start:4%;width:62%"></i></span><span class="m">31%</span></div>
-                <div class="g-row"><span class="n">Lusail Tower MEP</span><span class="g-track"><i class="g-bar" style="inset-inline-start:18%;width:60%"></i></span><span class="m">24%</span></div>
-                <div class="g-row"><span class="n">Metro survey</span><span class="g-track"><i class="g-bar b2" style="inset-inline-start:30%;width:26%"></i></span><span class="m">42%</span></div>
-                <div class="g-row"><span class="n">Pearl villa refurb</span><span class="g-track"><i class="g-bar b3" style="inset-inline-start:10%;width:60%"></i></span><span class="m low">9%</span></div>
-                <div class="g-row"><span class="n">Data centre fit-out</span><span class="g-track"><i class="g-bar" style="inset-inline-start:46%;width:48%"></i></span><span class="m">27%</span></div>
-              </div>
-              <div class="fx"><svg><use href="#i-sparkle"/></svg><span data-i18n="app.pj.fx">Pearl villa margin fell to <b>9%</b> — 212 unbilled hours this month. Timesheets already flowed into its cost.</span></div>
-            </div>
-
-            <!-- Finance -->
-            <div class="panel" role="tabpanel" id="p-finance" hidden>
-              <div class="p-head"><h4 data-i18n="app.fi.h">Profit &amp; loss · Q3 2026</h4><span data-i18n="app.fi.s">Base currency · QAR</span></div>
-              <table class="tb">
-                <thead><tr><th data-i18n="app.fi.c1">Account</th><th style="text-align:end" data-i18n="app.fi.c2">Q3 2026</th><th style="text-align:end" data-i18n="app.fi.c3">Q2 2026</th></tr></thead>
-                <tbody>
-                  <tr><td data-i18n="app.fi.r1">Revenue</td><td class="n">7,420,000</td><td class="n">6,610,500</td></tr>
-                  <tr><td data-i18n="app.fi.r2">Cost of services</td><td class="n">(4,556,000)</td><td class="n">(4,190,200)</td></tr>
-                  <tr><td data-i18n="app.fi.r3">Operating expenses</td><td class="n">(1,318,400)</td><td class="n">(1,244,900)</td></tr>
-                  <tr class="tot"><td data-i18n="app.fi.r4">Net profit</td><td class="n" style="color:var(--mint)">1,545,600</td><td class="n">1,175,400</td></tr>
-                </tbody>
-              </table>
-              <div class="fx"><svg><use href="#i-fx"/></svg><span data-i18n="app.fi.fx">Invoice INV-0233 billed in <b>USD 10,000</b> posted as <b>QAR 36,400</b> at 3.6400 — reported in your base currency automatically.</span></div>
-            </div>
-
-            <!-- Property -->
-            <div class="panel" role="tabpanel" id="p-property" hidden>
-              <div class="p-head"><h4 data-i18n="app.pp.h">Tower B · 60 units</h4><span data-i18n="app.pp.s">Occupancy 92%</span></div>
-              <div class="kpis" style="margin-bottom:12px">
-                <div class="kpi"><div class="l" data-i18n="app.pp.k1">Rent collected</div><div class="v"><small>QAR</small>684K</div></div>
-                <div class="kpi"><div class="l" data-i18n="app.pp.k2">Cheques due</div><div class="v">14</div></div>
-                <div class="kpi"><div class="l" data-i18n="app.pp.k3">Leases ending</div><div class="v">3</div></div>
-                <div class="kpi"><div class="l" data-i18n="app.pp.k4">Maintenance</div><div class="v">6</div></div>
-              </div>
-              <div class="units" id="units" aria-hidden="true"></div>
-              <div class="units-legend"><span><i style="background:rgba(159,171,254,.5)"></i><span data-i18n="app.pp.l1">Occupied</span></span><span><i style="background:rgba(251,191,36,.6)"></i><span data-i18n="app.pp.l2">Lease ending</span></span><span><i style="border:1px dashed rgba(159,171,254,.4)"></i><span data-i18n="app.pp.l3">Vacant</span></span></div>
-            </div>
-          </div>
-
-          <!-- ledger tape -->
-          <div class="tape" aria-label="Ledger feed">
-            <div class="tape-h"><b><svg><use href="#i-ledger"/></svg><span data-i18n="tape.h">General ledger</span></b><span data-i18n="tape.s">auto-posted</span></div>
-            <div class="tape-list" id="tape"></div>
-            <div class="tape-sum"><span data-i18n="tape.bal">Debits = Credits</span><b data-i18n="tape.ok">Balanced ✓</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="marquee-wrap" aria-label="Industries">
-    <div class="marquee-label" data-i18n="mq.label">Made for how Gulf companies actually run</div>
-    <div class="marquee" id="marquee">
-      <span><svg><use href="#i-building"/></svg><span data-i18n="mq.1">Real estate &amp; property</span></span>
-      <span><svg><use href="#i-kanban"/></svg><span data-i18n="mq.2">Engineering &amp; consulting</span></span>
-      <span><svg><use href="#i-box"/></svg><span data-i18n="mq.3">Trading &amp; distribution</span></span>
-      <span><svg><use href="#i-people"/></svg><span data-i18n="mq.4">Professional services</span></span>
-      <span><svg><use href="#i-bolt"/></svg><span data-i18n="mq.5">Contracting &amp; MEP</span></span>
-      <span><svg><use href="#i-layers"/></svg><span data-i18n="mq.6">Multi-company groups</span></span>
-      <span><svg><use href="#i-clock"/></svg><span data-i18n="mq.7">Facility management</span></span>
-      <span><svg><use href="#i-chart"/></svg><span data-i18n="mq.8">IT &amp; staffing</span></span>
-    </div>
-  </div>
+<section class="scene shed" id="shed" aria-labelledby="h-shed">
+  <div class="shed-in" id="st0"><div class="hold"><div class="slip dark"><h2 id="h-shed" data-i18n="sh.h">Send one hour through it.</h2><p data-i18n="sh.p">The blue thread is an hour of work. Follow it across six departments. The screens are the real product; the company in them is made up.</p></div></div></div>
+  <article class="stop s1" id="st1"><div class="hold">
+    <div class="slip"><p class="stage"><b aria-hidden="true"></b><span data-i18n="st1.m">People</span></p><h3 data-i18n="st1.h">Maryam logs her week.</h3><p data-i18n="st1.p">Forty hours on a project called Claims Automation, nine of them on Sunday. She fills it in herself, from a phone or a desk.</p></div>
+    <figure class="card"><button class="zoom" type="button" data-zoom="logged" aria-label="Enlarge: The employee portal, with a week of approved hours" data-i18n-aria="z.logged"><img data-screen="logged" src="assets/screens/logged-en.webp" alt="The employee portal, with a week of approved hours" data-i18n-alt="z.logged" width="1500" height="990" loading="lazy" decoding="async"></button></figure>
+  </div></article>
+  <article class="stop s2" id="st2"><div class="hold">
+    <div class="slip"><p class="stage"><b aria-hidden="true"></b><span data-i18n="st2.m">Approvals</span></p><h3 data-i18n="st2.h">Her manager signs it.</h3><p data-i18n="st2.p">Approvals follow the chain you draw. Nobody signs their own request, and when someone is away their delegate steps in.</p></div>
+    <figure class="card"><button class="zoom" type="button" data-zoom="approved" aria-label="Enlarge: Weekly timesheets for all 62 employees, with their approval status" data-i18n-aria="z.approved"><img data-screen="approved" src="assets/screens/approved-en.webp" alt="Weekly timesheets for all 62 employees, with their approval status" data-i18n-alt="z.approved" width="1500" height="968" loading="lazy" decoding="async"></button></figure>
+  </div></article>
+  <article class="stop s3" id="st3"><div class="hold">
+    <div class="slip"><p class="stage"><b aria-hidden="true"></b><span data-i18n="st3.m">Projects</span></p><h3 data-i18n="st3.h">The project feels it.</h3><p data-i18n="st3.p">Her hours reach the project at what they really cost. Billed, collected, spent and left over sit on one page, with a warning when the client is behind on payment.</p></div>
+    <figure class="card"><button class="zoom" type="button" data-zoom="costed" aria-label="Enlarge: A project’s financials: revenue, collected, actual cost and margin" data-i18n-aria="z.costed"><img data-screen="costed" src="assets/screens/costed-en.webp" alt="A project’s financials: revenue, collected, actual cost and margin" data-i18n-alt="z.costed" width="1500" height="990" loading="lazy" decoding="async"></button></figure>
+  </div></article>
+  <article class="stop s4" id="st4"><div class="hold">
+    <div class="slip"><p class="stage"><b aria-hidden="true"></b><span data-i18n="st4.m">Sales</span></p><h3 data-i18n="st4.h">The client is billed for it.</h3><p data-i18n="st4.p">Approved hours can go straight onto an invoice. Once billed, an hour is marked, so nobody can charge for it twice.</p></div>
+    <figure class="card"><button class="zoom" type="button" data-zoom="billed" aria-label="Enlarge: Invoices for one client, with what is paid and overdue" data-i18n-aria="z.billed"><img data-screen="billed" src="assets/screens/billed-en.webp" alt="Invoices for one client, with what is paid and overdue" data-i18n-alt="z.billed" width="1500" height="974" loading="lazy" decoding="async"></button></figure>
+  </div></article>
+  <article class="stop s5" id="st5"><div class="hold">
+    <div class="slip"><p class="stage"><b aria-hidden="true"></b><span data-i18n="st5.m">Payroll</span></p><h3 data-i18n="st5.h">Maryam is paid for it.</h3><p data-i18n="st5.p">Her October payslip: salary, housing, transport and eleven hours of overtime, ready to download as a PDF.</p></div>
+    <figure class="card"><button class="zoom" type="button" data-zoom="paid" aria-label="Enlarge: Maryam’s October payslip, including overtime" data-i18n-aria="z.paid"><img data-screen="paid" src="assets/screens/paid-en.webp" alt="Maryam’s October payslip, including overtime" data-i18n-alt="z.paid" width="1500" height="990" loading="lazy" decoding="async"></button></figure>
+  </div></article>
+  <article class="stop s6" id="st6"><div class="hold">
+    <div class="slip"><p class="stage"><b aria-hidden="true"></b><span data-i18n="st6.m">Finance</span></p><h3 data-i18n="st6.h">And the books already know.</h3><p data-i18n="st6.p">October’s payroll posts its own entry: QAR 936,097.68 of project labour, QAR 1,067,298.49 of salaries. Approved hours decide the split. Nobody typed it.</p></div>
+    <figure class="card"><button class="zoom" type="button" data-zoom="posted" aria-label="Enlarge: The October payroll journal entry: debits equal credits" data-i18n-aria="z.posted"><img data-screen="posted" src="assets/screens/posted-en.webp" alt="The October payroll journal entry: debits equal credits" data-i18n-alt="z.posted" width="1500" height="1094" loading="lazy" decoding="async"></button></figure>
+  </div></article>
 </section>
 
-<!-- ============================== WHY: ten tools -> one ============================== -->
-<section class="sec" id="why">
-  <div class="container">
-    <div class="sec-head center rv">
-      <span class="eyebrow" data-i18n="why.eyebrow">Why ApixONN</span>
-      <h2 class="h2" data-i18n="why.h2">One system where others <span class="serif">need ten add-ons.</span></h2>
-      <p class="lead" data-i18n="why.sub">Most companies run on a patchwork: a payroll app, a timesheet tool, accounting software, HR spreadsheets and approvals lost in email. Every hand-off is a place where numbers drift.</p>
-    </div>
+<section class="scene double" id="double" aria-labelledby="h-double"><div class="hold">
+  <div class="slip dark"><h2 id="h-double" data-i18n="d.h">Over one, under one.</h2><p data-i18n="d.p">That’s weaving, and it’s also bookkeeping. Every entry passes over one account and under another, debit and credit, and it won’t post until the two agree.</p>
+  <ul class="key"><li class="k-dr" data-i18n="d.dr">Debit</li><li class="k-cr" data-i18n="d.cr">Credit</li><li class="k-en" data-i18n="d.en">Your entry</li></ul></div>
+</div></section>
 
-    <div class="versus rv" id="versus">
-      <div class="v-card">
-        <h3 data-i18n="why.before">Before</h3>
-        <p class="sub" data-i18n="why.beforeSub">Eight tools, eight logins, zero single truth.</p>
-        <div class="chaos" aria-hidden="true">
-          <span data-i18n="why.c1">Payroll app</span><span data-i18n="why.c2">HR spreadsheet</span>
-          <span data-i18n="why.c3">Accounting software</span><span data-i18n="why.c4">Timesheet tool</span>
-          <span data-i18n="why.c5">Approvals by email</span><span data-i18n="why.c6">PM tool</span>
-          <span data-i18n="why.c7">Rent ledger in Excel</span><span data-i18n="why.c8">Stock sheet</span>
-        </div>
-      </div>
-      <div class="v-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
-      <div class="v-card one">
-        <h3 data-i18n="why.after">With ApixONN</h3>
-        <p class="sub" data-i18n="why.afterSub">Every module writes to the same ledger, in real time.</p>
-        <div class="one-core"><img src="assets/apixonn-mark.svg" alt=""><div><b>ApixONN ERP</b><small data-i18n="why.afterSmall">One login · one database · no connectors</small></div></div>
-        <div class="one-list">
-          <span><svg><use href="#i-check"/></svg><span data-i18n="m.hr">HR &amp; payroll</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i18n="m.proj">Projects</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i18n="m.fin">Finance</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i18n="m.wf">Approvals</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i18n="m.prop">Property</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i18n="m.inv">Inventory</span></span>
-        </div>
-        <div class="one-facts">
-          <div><b data-i18n="why.f1">Minutes</b><span data-i18n="why.f1s">to a live workspace</span></div>
-          <div><b data-i18n="why.f2">1 ledger</b><span data-i18n="why.f2s">for every module</span></div>
-          <div><b data-i18n="why.f3">$0</b><span data-i18n="why.f3s">platform fee</span></div>
-        </div>
-      </div>
-    </div>
+<section class="scene cloth" id="cloth" aria-labelledby="h-cloth"><div class="hold">
+  <div class="slip"><h2 id="h-cloth" data-i18n="p.h">Step back, and the books make a picture.</h2><p data-i18n="p.p">Seven months of our sample company. April and May cost more than they brought in. June didn’t. That’s worth knowing in June, not in January.</p>
+  <ul class="key"><li class="k-cr" data-i18n="p.k1">Billed</li><li class="k-dr" data-i18n="p.k2">Cost</li></ul>
+  <div class="vh"><table><caption data-i18n="p.cap">Sample company, QAR million, April to October 2026</caption><thead><tr><th></th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th></tr></thead><tbody><tr><th data-i18n="p.k1">Billed</th><td>1.19</td><td>1.71</td><td>2.48</td><td>2.84</td><td>3.15</td><td>2.97</td><td>2.77</td></tr><tr><th data-i18n="p.k2">Cost</th><td>2.10</td><td>2.12</td><td>2.09</td><td>2.09</td><td>2.10</td><td>2.08</td><td>2.00</td></tr></tbody></table></div><button class="btn" type="button" data-zoom="pl" data-i18n="p.b">Open the income statement</button></div>
+</div></section>
 
-    <div class="stats rv">
-      <div class="stat"><div class="n"><span data-count="8">8</span></div><div class="l" data-i18n="st.1">integrated modules, one database</div></div>
-      <div class="stat"><div class="n"><span data-count="2">2</span></div><div class="l" data-i18n="st.2">languages, fully right-to-left ready</div></div>
-      <div class="stat"><div class="n"><span data-count="14">14</span><span class="u" data-i18n="st.3u">days</span></div><div class="l" data-i18n="st.3">free trial — no credit card</div></div>
-      <div class="stat"><div class="n"><span data-count="3">3</span><span class="u" data-i18n="st.4u">users</span></div><div class="l" data-i18n="st.4">included in every plan</div></div>
-    </div>
-  </div>
-</section>
+<section class="solid book" id="modules" aria-labelledby="h-mod"><div class="wrap">
+  <header class="book-h"><h2 id="h-mod" data-i18n="mod.h">The swatch book</h2><p data-i18n="mod.p">Eight cloths off the same loom. Turn on what you need; they already match.</p></header>
+  <ol class="swatches">
+    <li class="sw" data-swatch="0"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m0.h">Finance</h3><p data-i18n="m0.p">Real double-entry accounting. Payables and receivables, bank reconciliation, budgets, fixed assets, VAT, and statements that always tie back to the ledger.</p><a href="https://docs.dev.apixonn.com/cp/finance" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="1"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m1.h">People & payroll</h3><p data-i18n="m1.p">Contracts, grades, leave and attendance feed a payroll with statutory rules, loans, end-of-service and bank payment files.</p><a href="https://docs.dev.apixonn.com/cp/payroll" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="2"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m2.h">Projects</h3><p data-i18n="m2.p">Phases, milestones, risks, budgets and allocations, plus who is busy, who is free, and what each project is earning.</p><a href="https://docs.dev.apixonn.com/cp/projects" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="3"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m3.h">Buying & stock</h3><p data-i18n="m3.p">Suppliers, purchase orders, goods received and issued, and warehouses. Every movement is valued on the ledger.</p><a href="https://docs.dev.apixonn.com/cp/inventory" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="4"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m4.h">Property</h3><p data-i18n="m4.p">Buildings, units, leases, deposits, post-dated cheques, maintenance and owner statements.</p><a href="https://docs.dev.apixonn.com/cp/property" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="5"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m5.h">Clients & sales</h3><p data-i18n="m5.p">Leads, a pipeline, quotations and statements of work that projects and invoices hang from.</p><a href="https://docs.dev.apixonn.com/cp/clients" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="6"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m6.h">Approvals</h3><p data-i18n="m6.p">Multi-step chains with delegation, for leave, spending, timesheets, invoices or anything else that needs a signature.</p><a href="https://docs.dev.apixonn.com/cp/workflow-approvals" data-i18n="mod.guide">Read the guide</a></div></li>
+    <li class="sw" data-swatch="7"><canvas class="sw-cloth" aria-hidden="true"></canvas><div class="sw-t"><h3 data-i18n="m7.h">Reports</h3><p data-i18n="m7.p">Financial, payroll, project and people reports by company, branch, project or cost centre, reconciled to the ledger.</p><a href="https://docs.dev.apixonn.com/cp/settings" data-i18n="mod.guide">Read the guide</a></div></li></ol>
+</div></section>
 
-<!-- ============================== PLATFORM BENTO ============================== -->
-<section class="sec" id="platform" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head rv">
-      <span class="eyebrow" data-i18n="pl.eyebrow">The platform</span>
-      <h2 class="h2" data-i18n="pl.h2">Everything the business runs on. <span class="serif grad-text">Nothing bolted on.</span></h2>
-      <p class="lead" data-i18n="pl.sub">Eight modules designed together — so an approved timesheet becomes a project cost, a payroll line and a journal entry without anyone re-keying it.</p>
-    </div>
+<section class="solid portal" id="portal" aria-labelledby="h-port"><div class="wrap">
+  <div class="port-t"><h2 id="h-port" data-i18n="po.h">Your people can look it up themselves.</h2><p data-i18n="po.p">Leave balances, payslips, requests, timesheets and documents, on whatever phone they have. HR gets its afternoons back.</p><a class="btn" href="https://docs.dev.apixonn.com/ewp" data-i18n="po.a">See the employee portal guide</a></div>
+  <div class="phones"><img data-screen="p-req" src="assets/screens/p-req-en.webp" alt="Leave balances and requests on a phone" data-i18n-alt="z.p-req" width="640" height="1313" loading="lazy"><img data-screen="p-slip" src="assets/screens/p-slip-en.webp" alt="Payslips on a phone" data-i18n-alt="z.p-slip" width="640" height="1313" loading="lazy"></div>
+</div></section>
 
-    <div class="bento">
-      <a class="tile w2 h2 rv" href="https://docs.dev.apixonn.com/cp/finance" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-finance"/></svg></span>
-        <h3 data-i18n="b.fin.t">Finance &amp; accounting</h3>
-        <p data-i18n="b.fin.p">Real double-entry accounting: chart of accounts, AR/AP, bills and purchase orders, bank reconciliation, budgets, fixed assets, VAT and financial statements that always tie back to the ledger.</p>
-        <div class="vis">
-          <svg class="spark" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="gB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b63ff" stop-opacity=".5"/><stop offset="1" stop-color="#6b63ff" stop-opacity="0"/></linearGradient></defs>
-            <path d="M0 70 L40 62 80 66 120 48 160 52 200 36 240 40 280 24 320 28 360 14 400 10 V90 H0Z" fill="url(#gB)"/>
-            <path d="M0 70 L40 62 80 66 120 48 160 52 200 36 240 40 280 24 320 28 360 14 400 10" fill="none" stroke="#9fabfe" stroke-width="2.5" stroke-linejoin="round"/>
-          </svg>
-          <div class="mini-pl">
-            <div><span data-i18n="app.fi.r1">Revenue</span><span>7,420,000</span></div>
-            <div><span data-i18n="b.fin.exp">Costs &amp; expenses</span><span>(5,874,400)</span></div>
-            <div class="tot"><span data-i18n="app.fi.r4">Net profit</span><span>1,545,600</span></div>
-          </div>
-        </div>
-        <div class="chips"><span data-i18n="b.fin.c1">Trial balance</span><span data-i18n="b.fin.c2">Balance sheet</span><span data-i18n="b.fin.c3">Cash flow</span><span data-i18n="b.fin.c4">Period locks</span></div>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
+<section class="scene gulf" id="gulf" aria-labelledby="h-gulf"><div class="hold">
+  <h2 class="big" id="h-gulf" data-i18n="gu.h">It reads both ways.</h2>
+  <div class="slip"><p data-i18n="gu.p">A shuttle goes left to right, then right to left. So does ApixONN. We built it in Qatar, in Arabic and English from the first screen, for companies that work in both.</p></div>
+</div></section>
+<section class="solid facts" aria-label="Made for the Gulf" data-i18n-aria="nav.gulf"><div class="wrap"><ul><li><h3 data-i18n="g0.h">Two languages</h3><p data-i18n="g0.p">Arabic and English across menus, tables, forms and reports. Each person picks their own.</p></li><li><h3 data-i18n="g1.h">Any currency</h3><p data-i18n="g1.p">Bill in dollars, report in riyals. Rates are set by date and every document is converted for you.</p></li><li><h3 data-i18n="g2.h">Payroll by country</h3><p data-i18n="g2.p">Tax and social insurance are worked out per employee, by the rules of the country they are paid in.</p></li><li><h3 data-i18n="g3.h">End of service</h3><p data-i18n="g3.p">Gratuity and final settlements calculated from service history.</p></li><li><h3 data-i18n="g4.h">Bank files</h3><p data-i18n="g4.p">Approve the payroll, then download the payment file.</p></li><li><h3 data-i18n="g5.h">Several companies</h3><p data-i18n="g5.p">Each with its own currency, accounts and branding, in one workspace.</p></li></ul></div></section>
 
-      <a class="tile w2 rv d1" href="https://docs.dev.apixonn.com/cp/payroll" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-wallet"/></svg></span>
-        <h3 data-i18n="b.pay.t">HR &amp; payroll</h3>
-        <p data-i18n="b.pay.p">Employees, contracts, grades, leave and attendance — plus a payroll engine with statutory rules, loans, end-of-service and bank payment files.</p>
-        <div class="vis slip" aria-hidden="true">
-          <div class="sl"><span data-i18n="b.pay.l1">Basic + allowances</span><span>QAR 31,200</span></div>
-          <div class="sl ded"><span data-i18n="b.pay.l2">Loan instalment</span><span>− 2,000</span></div>
-          <div class="sl ded"><span data-i18n="b.pay.l3">Unpaid leave (1 day)</span><span>− 800</span></div>
-          <div class="sl net"><span data-i18n="b.pay.l4">Net pay</span><span>QAR 28,400</span></div>
-        </div>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
+<section class="solid control" id="control" aria-labelledby="h-ctl"><div class="wrap"><h2 id="h-ctl" data-i18n="ct.h">Knots that stay tied.</h2><ul><li><h3 data-i18n="c0.h">Posted means posted</h3><p data-i18n="c0.p">An entry in the books can’t be edited. A mistake is corrected by a second entry, linked to the first, that anyone can trace.</p></li><li><h3 data-i18n="c1.h">Closed means closed</h3><p data-i18n="c1.p">Lock a month and nothing slips into it afterwards.</p></li><li><h3 data-i18n="c2.h">Two people, always</h3><p data-i18n="c2.p">Whoever asks can’t be the one who approves.</p></li><li><h3 data-i18n="c3.h">Everything has a name on it</h3><p data-i18n="c3.p">Who created, changed, approved or deleted it, and when.</p></li></ul></div></section>
 
-      <a class="tile rv d1" href="https://docs.dev.apixonn.com/cp/projects" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-kanban"/></svg></span>
-        <h3 data-i18n="b.proj.t">Projects &amp; resources</h3>
-        <p data-i18n="b.proj.p">Phases, milestones, risks, budgets, allocations and earned value — with bench and utilization costing.</p>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
+<section class="solid pricing" id="pricing" aria-labelledby="h-pr"><div class="wrap">
+  <header><h2 id="h-pr" data-i18n="pr.h">The price is on the ticket.</h2><p data-i18n="pr.p">Each plan includes a number of users; add more whenever you like. No platform fee. The 14-day trial has everything switched on.</p>
+  <div class="bill" role="group" aria-label="Billing period"><button type="button" data-bill="monthly" aria-pressed="true" data-i18n="pr.monthly">Monthly</button><button type="button" data-bill="yearly" aria-pressed="false"><span data-i18n="pr.yearly">Yearly</span> <b dir="ltr">−20%</b></button></div></header>
+  <ul class="plans"><li class="tag" data-plan="starter"><i class="hole" aria-hidden="true"></i><div class="tag-h"><h3>Starter</h3></div><p class="who" data-i18n="pr.starter.d">Small teams getting people and time in order.</p>
+      <p class="price"><span class="cur">$</span><span class="amt" data-m="99" data-y="79">99</span><span class="per" data-i18n="pr.mo">/mo</span></p>
+      <p class="seat"><span data-i18n="pr.incl">incl.</span> <b data-seats>5</b> <span data-i18n="pr.users">users</span>, <b>+$<span class="xseat" data-m="15" data-y="12">15</span></b> <span data-i18n="pr.extra">per extra user</span></p>
+      <ul><li data-i18n="pr.starter.0">People, leave and attendance</li><li data-i18n="pr.starter.1">Timesheets and approvals</li><li data-i18n="pr.starter.2">Employee self-service portal</li><li data-i18n="pr.starter.3">Basic invoicing and expenses</li></ul><a class="btn" href="start.html?plan=starter" data-i18n="cta.trialShort">Start free trial</a></li><li class="tag pop" data-plan="professional"><i class="hole" aria-hidden="true"></i><div class="tag-h"><h3>Professional</h3><span class="flag" data-i18n="pr.pop">Most popular</span></div><p class="who" data-i18n="pr.professional.d">Services teams running clients and projects.</p>
+      <p class="price"><span class="cur">$</span><span class="amt" data-m="349" data-y="279">349</span><span class="per" data-i18n="pr.mo">/mo</span></p>
+      <p class="seat"><span data-i18n="pr.incl">incl.</span> <b data-seats>10</b> <span data-i18n="pr.users">users</span>, <b>+$<span class="xseat" data-m="18" data-y="14">18</span></b> <span data-i18n="pr.extra">per extra user</span></p>
+      <ul><li data-i18n="pr.professional.0">Everything in Starter</li><li data-i18n="pr.professional.1">Projects, resources and demand</li><li data-i18n="pr.professional.2">Bench and utilization costing</li><li data-i18n="pr.professional.3">Full finance: AR/AP, GL, budgets</li><li data-i18n="pr.professional.4">Multi-level workflow engine</li></ul><a class="btn btn-solid" href="start.html?plan=professional" data-i18n="cta.trialShort">Start free trial</a></li><li class="tag" data-plan="business"><i class="hole" aria-hidden="true"></i><div class="tag-h"><h3>Business</h3></div><p class="who" data-i18n="pr.business.d">Companies running payroll and inventory in-house.</p>
+      <p class="price"><span class="cur">$</span><span class="amt" data-m="699" data-y="559">699</span><span class="per" data-i18n="pr.mo">/mo</span></p>
+      <p class="seat"><span data-i18n="pr.incl">incl.</span> <b data-seats>25</b> <span data-i18n="pr.users">users</span>, <b>+$<span class="xseat" data-m="15" data-y="12">15</span></b> <span data-i18n="pr.extra">per extra user</span></p>
+      <ul><li data-i18n="pr.business.0">Everything in Professional</li><li data-i18n="pr.business.1">Payroll with statutory rules</li><li data-i18n="pr.business.2">Inventory and procurement</li><li data-i18n="pr.business.3">Multi-company and multi-currency</li><li data-i18n="pr.business.4">Advanced roles and data policies</li></ul><a class="btn" href="start.html?plan=business" data-i18n="cta.trialShort">Start free trial</a></li><li class="tag" data-plan="enterprise"><i class="hole" aria-hidden="true"></i><div class="tag-h"><h3>Enterprise</h3></div><p class="who" data-i18n="pr.enterprise.d">Groups needing governance, SSO or self-hosting.</p><p class="price talk" data-i18n="pr.talk">Let’s talk</p><p class="seat" data-i18n="pr.enterprise.s">Volume seat pricing, unlimited entities</p><ul><li data-i18n="pr.enterprise.0">Everything in Business</li><li data-i18n="pr.enterprise.1">Unlimited companies and entities</li><li data-i18n="pr.enterprise.2">SSO / SAML and audit exports</li><li data-i18n="pr.enterprise.3">Self-host or private cloud</li></ul><a class="btn" href="#demo" data-open-demo data-product="erp" data-i18n="pr.contact">Contact sales</a></li></ul>
+  <p class="pr-foot"><span data-i18n="pr.note">No credit card for the trial. Cancel any time.</span> <a href="compare.html" data-i18n="pr.cmp">Compare with Odoo, Dynamics and NetSuite</a></p>
+</div></section>
 
-      <a class="tile rv d2" href="https://docs.dev.apixonn.com/cp/workflow-approvals" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-flow"/></svg></span>
-        <h3 data-i18n="b.wf.t">Workflow &amp; approvals</h3>
-        <p data-i18n="b.wf.p">Multi-step approval chains with delegation and separation of duties.</p>
-        <div class="vis" aria-hidden="true">
-          <div class="chain"><span class="nd ok">1</span><span class="ln ok"></span><span class="nd ok">2</span><span class="ln"></span><span class="nd cur">3</span><span class="ln"></span><span class="nd">4</span></div>
-          <div class="chain-lbl"><span data-i18n="b.wf.l1">Manager</span><span data-i18n="b.wf.l2">CFO</span></div>
-        </div>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
+<section class="solid faq" id="faq" aria-labelledby="h-faq"><div class="wrap"><h2 id="h-faq" data-i18n="fq.h">Fair questions</h2><div class="qas"><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa0"><span data-i18n="q0.q">What happens when I start the free trial?</span></button></h3><div class="ans" id="fa0"><p data-i18n="q0.a">You choose an address, for example acme.<span data-domain>apixonn.com</span>, and we email you a link. Open it to confirm, and your private workspace is created with every module switched on for 14 days. You’re the administrator. No credit card needed.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa1"><span data-i18n="q1.q">What happens when the 14 days end?</span></button></h3><div class="ans" id="fa1"><p data-i18n="q1.a">Pick a plan to keep going. If you don’t, the workspace becomes read-only. Nothing is deleted, and you can subscribe later and carry on where you left off.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa2"><span data-i18n="q2.q">Does it really work fully in Arabic?</span></button></h3><div class="ans" id="fa2"><p data-i18n="q2.a">Yes. Every user can switch between Arabic and English, and the whole interface turns right to left: menus, tables, forms and reports.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa3"><span data-i18n="q3.q">Can I run more than one company?</span></button></h3><div class="ans" id="fa3"><p data-i18n="q3.a">Yes. One workspace can hold several companies and branches, each with its own currency, chart of accounts and branding. Data stays separate per company, and people move between the ones they have access to in one click.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa4"><span data-i18n="q4.q">Which currencies do you support?</span></button></h3><div class="ans" id="fa4"><p data-i18n="q4.a">QAR, SAR, AED, KWD, BHD, OMR, JOD, EGP, USD, EUR, GBP and more. You set exchange rates by date; foreign documents are converted and every report shows your company’s base currency.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa5"><span data-i18n="q5.q">Can we move over from spreadsheets or another system?</span></button></h3><div class="ans" id="fa5"><p data-i18n="q5.a">Yes. Start with opening balances and your employee list, then bring history across as you go. Book a demo and we’ll walk your team through a migration plan.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa6"><span data-i18n="q6.q">Is our data secure?</span></button></h3><div class="ans" id="fa6"><p data-i18n="q6.a">Every workspace is isolated, access depends on role, and sensitive actions are recorded in an audit log. Enterprise customers can choose a private cloud or host it themselves.</p></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="fa7"><span data-i18n="q7.q">Where can I learn how everything works?</span></button></h3><div class="ans" id="fa7"><p data-i18n="q7.a">In the <a href="https://docs.dev.apixonn.com/">guides</a>: step-by-step help for every screen, no login required. Full plan details are on the <a href="compare.html">comparison page</a>.</p></div></div></div></div></section>
 
-      <a class="tile rv d1" href="https://docs.dev.apixonn.com/cp/property" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-building"/></svg></span>
-        <h3 data-i18n="b.prop.t">Property</h3>
-        <p data-i18n="b.prop.p">Portfolios, units, leases, deposits, post-dated cheques, maintenance and owner statements.</p>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
-
-      <a class="tile rv d2" href="https://docs.dev.apixonn.com/cp/inventory" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-box"/></svg></span>
-        <h3 data-i18n="b.inv.t">Inventory &amp; procurement</h3>
-        <p data-i18n="b.inv.p">Products, suppliers, POs, goods received and issued — every movement valued on the ledger.</p>
-        <div class="vis stock" aria-hidden="true">
-          <div><span data-i18n="b.inv.s1">Cables</span><span class="bar"><i style="width:78%"></i></span><span>780</span></div>
-          <div><span data-i18n="b.inv.s2">Panels</span><span class="bar"><i class="low" style="width:18%"></i></span><span>36</span></div>
-        </div>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
-
-      <a class="tile rv d3" href="https://docs.dev.apixonn.com/cp/clients" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-handshake"/></svg></span>
-        <h3 data-i18n="b.sales.t">Clients &amp; sales</h3>
-        <p data-i18n="b.sales.p">Clients, an opportunity pipeline and statements of work that projects and invoices hang off.</p>
-        <div class="vis funnel" aria-hidden="true">
-          <div style="width:100%;background:#9fabfe"><span data-i18n="b.sales.f1">Leads</span><span>48</span></div>
-          <div style="width:74%;background:#b7c0ff"><span data-i18n="b.sales.f2">Proposals</span><span>19</span></div>
-          <div style="width:46%;background:#5eead4"><span data-i18n="b.sales.f3">Won</span><span>7</span></div>
-        </div>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
-
-      <a class="tile w2 rv d2" href="https://docs.dev.apixonn.com/cp/settings" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-chart"/></svg></span>
-        <h3 data-i18n="b.rep.t">Reports &amp; dashboards</h3>
-        <p data-i18n="b.rep.p">Financial statements, HR, payroll, project and resource analytics — every figure reconciled to the ledger, filterable by company, branch, project or cost centre.</p>
-        <div class="chips"><span data-i18n="b.rep.c1">Headcount &amp; attrition</span><span data-i18n="b.rep.c2">Utilization heatmap</span><span data-i18n="b.rep.c3">Project P&amp;L</span><span data-i18n="b.rep.c4">Payroll register</span><span data-i18n="b.rep.c5">Aged receivables</span></div>
-        <span class="more"><span data-i18n="b.guide">Read the guide</span><svg><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== ONE LEDGER FLOW ============================== -->
-<section class="sec" id="ledger">
-  <div class="container">
-    <div class="sec-head center rv">
-      <span class="eyebrow" data-i18n="lg.eyebrow">How it works</span>
-      <h2 class="h2" data-i18n="lg.h2">Log an hour. <span class="serif grad-text">Watch it reach the P&amp;L.</span></h2>
-      <p class="lead" data-i18n="lg.sub">Because every module shares one ledger, work done anywhere in the company lands in your accounts on its own — correctly, in your base currency, with a full audit trail.</p>
-    </div>
-    <div class="flow rv">
-      <div class="flow-track" aria-hidden="true"><span class="flow-pulse"></span></div>
-      <div class="flow-nodes">
-        <div class="fnode"><div class="ring"><svg><use href="#i-clock"/></svg><small>01</small></div><div><h4 data-i18n="lg.n1">Hours logged</h4><p data-i18n="lg.n1p">An employee submits a weekly timesheet in the portal.</p><span class="val" data-i18n="lg.n1v">40 h · Atlas HQ</span></div></div>
-        <div class="fnode"><div class="ring"><svg><use href="#i-flow"/></svg><small>02</small></div><div><h4 data-i18n="lg.n2">Approved</h4><p data-i18n="lg.n2p">Their manager chain signs off — no self-approval.</p><span class="val" data-i18n="lg.n2v">2 of 2 approvals</span></div></div>
-        <div class="fnode"><div class="ring"><svg><use href="#i-kanban"/></svg><small>03</small></div><div><h4 data-i18n="lg.n3">Project cost</h4><p data-i18n="lg.n3p">Their loaded cost hits the project's budget and margin.</p><span class="val">QAR 9,800</span></div></div>
-        <div class="fnode"><div class="ring"><svg><use href="#i-ledger"/></svg><small>04</small></div><div><h4 data-i18n="lg.n4">Journal posted</h4><p data-i18n="lg.n4p">Payroll posts balanced debits and credits to the GL.</p><span class="val" data-i18n="lg.n4v">Dr = Cr ✓</span></div></div>
-        <div class="fnode"><div class="ring"><svg><use href="#i-chart"/></svg><small>05</small></div><div><h4 data-i18n="lg.n5">P&amp;L updated</h4><p data-i18n="lg.n5p">Statements and project profitability reflect it — live.</p><span class="val" data-i18n="lg.n5v">Real-time</span></div></div>
-      </div>
-    </div>
-    <div class="story rv"><svg><use href="#i-sparkle"/></svg><p data-i18n="lg.story"><b>No exports. No re-keying. No month-end surprises.</b> Posted entries are immutable, periods can be locked, and a correction is always a linked reversal — so auditors see exactly what changed, who changed it, and when.</p></div>
-  </div>
-</section>
-
-<!-- ============================== GULF ============================== -->
-<section class="sec" id="gulf">
-  <div class="container split">
-    <div class="sticky-head rv">
-      <span class="eyebrow" data-i18n="gf.eyebrow">Built for the Gulf</span>
-      <h2 class="h2" style="margin-top:18px" data-i18n="gf.h2">Local by design, <span class="serif grad-text">not by translation.</span></h2>
-      <p class="lead" style="margin-top:18px" data-i18n="gf.sub">Built in Qatar for how companies in the region actually work — Arabic that reads right, currencies that convert correctly, and payroll that knows the rules.</p>
-      <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="start.html"><span data-i18n="cta.trialShort">Start free trial</span><svg class="arr"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <div class="gulf">
-      <div class="g-card rv">
-        <h4><svg><use href="#i-globe"/></svg><span data-i18n="gf.c1">Arabic, right-to-left</span></h4>
-        <p data-i18n="gf.c1p">The whole interface flips to a native RTL layout — not a translated afterthought.</p>
-        <div class="vis rtl-demo" lang="ar" aria-hidden="true">
-          <div class="r"><span>صافي الراتب</span><b>٢٨٬٤٠٠ ر.ق</b></div>
-          <div class="r"><span>رصيد الإجازات</span><b>١٨ يومًا</b></div>
-          <div class="r"><span>حالة الموافقة</span><b>تمت ✓</b></div>
-        </div>
-      </div>
-      <div class="g-card rv d1">
-        <h4><svg><use href="#i-fx"/></svg><span data-i18n="gf.c2">Multi-currency ledger</span></h4>
-        <p data-i18n="gf.c2p">Invoice in any currency — it's converted at your rate and reported in your base currency.</p>
-        <div class="vis rates" aria-hidden="true">
-          <div>USD→QAR<b>3.6400</b></div><div>SAR→QAR<b>0.9707</b></div><div>AED→QAR<b>0.9912</b></div><div>EUR→QAR<b class="up">3.9420</b></div>
-        </div>
-      </div>
-      <div class="g-card rv">
-        <h4><svg><use href="#i-wallet"/></svg><span data-i18n="gf.c3">Statutory payroll</span></h4>
-        <p data-i18n="gf.c3p">Country rules built in — tax and social-insurance calculated per employee, per country.</p>
-        <div class="vis si" aria-hidden="true">
-          <div><small data-i18n="gf.si1">Jordan · employee SI</small><b>7.5%</b></div>
-          <div><small data-i18n="gf.si2">Jordan · employer SI</small><b>14.25%</b></div>
-        </div>
-      </div>
-      <div class="g-card rv d1">
-        <h4><svg><use href="#i-percent"/></svg><span data-i18n="gf.c4">VAT &amp; tax rates</span></h4>
-        <p data-i18n="gf.c4p">Configurable tax rates on sales and purchases, with a VAT return built from the ledger.</p>
-      </div>
-      <div class="g-card rv">
-        <h4><svg><use href="#i-bank"/></svg><span data-i18n="gf.c5">Bank payment files</span></h4>
-        <p data-i18n="gf.c5p">Approve payroll and generate the bank file in one flow — no retyping salaries.</p>
-      </div>
-      <div class="g-card rv d1">
-        <h4><svg><use href="#i-hourglass"/></svg><span data-i18n="gf.c6">End of service</span></h4>
-        <p data-i18n="gf.c6p">Gratuity and final settlements calculated from service history, not a spreadsheet.</p>
-      </div>
-      <div class="g-card wide rv">
-        <h4><svg><use href="#i-layers"/></svg><span data-i18n="gf.c7">Multi-company, multi-branch</span></h4>
-        <p data-i18n="gf.c7p">Run several legal entities in one workspace — each with its own currency, chart of accounts and branding, with data isolated by company and switchable in one click.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== CONTROL ============================== -->
-<section class="sec" id="control" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head rv">
-      <span class="eyebrow" data-i18n="ct.eyebrow">Control &amp; audit</span>
-      <h2 class="h2" data-i18n="ct.h2">Enterprise control, <span class="serif">without the enterprise pain.</span></h2>
-    </div>
-    <div class="control">
-      <div class="c-card rv"><span class="tile-ic"><svg><use href="#i-key"/></svg></span><h4 data-i18n="ct.c1">Granular roles &amp; permissions</h4><p data-i18n="ct.c1p">Decide exactly who can view, create, approve or post — per module, per company.</p></div>
-      <div class="c-card rv d1"><span class="tile-ic"><svg><use href="#i-shield"/></svg></span><h4 data-i18n="ct.c2">Separation of duties</h4><p data-i18n="ct.c2p">Nobody approves their own request. Multi-level chains with delegation for when people are away.</p></div>
-      <div class="c-card rv d2"><span class="tile-ic"><svg><use href="#i-lock"/></svg></span><h4 data-i18n="ct.c3">Locked, immutable books</h4><p data-i18n="ct.c3p">Posted entries can't be edited, closed periods can't be touched, and every correction is traceable.</p></div>
-    </div>
-    <div class="audit rv" aria-label="Audit log sample">
-      <div><time>09:41</time><span class="who">maryam@acme</span><span class="what" data-i18n="ct.a1">Posted journal JE-2026-1185 · Payroll September</span><span class="tag ok" data-i18n="ct.posted">posted</span></div>
-      <div><time>09:38</time><span class="who">cfo@acme</span><span class="what" data-i18n="ct.a2">Approved payroll PAY-2026-09 (step 2 of 2)</span><span class="tag info" data-i18n="ct.approved">approved</span></div>
-      <div><time>09:12</time><span class="who">omar@acme</span><span class="what" data-i18n="ct.a3">Submitted timesheet · week 38 · 40 h</span><span class="tag info" data-i18n="ct.submitted">submitted</span></div>
-      <div><time>08:57</time><span class="who">admin@acme</span><span class="what" data-i18n="ct.a4">Locked accounting period August 2026</span><span class="tag wait" data-i18n="ct.locked">locked</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== EMPLOYEE PORTAL ============================== -->
-<section class="sec" id="portal" style="padding-top:0">
-  <div class="container ewp">
-    <div class="rv">
-      <span class="eyebrow" data-i18n="ep.eyebrow">Employee portal</span>
-      <h2 class="h2" style="margin-top:18px" data-i18n="ep.h2">Your people <span class="serif grad-text">serve themselves.</span></h2>
-      <p class="lead" style="margin-top:18px" data-i18n="ep.sub">Every employee gets a clean self-service portal — so HR stops being a help desk.</p>
-      <div class="ewp-list">
-        <div><span class="tile-ic"><svg><use href="#i-clock"/></svg></span><div><h4 data-i18n="ep.l1">Weekly timesheets</h4><p data-i18n="ep.l1p">Log hours against projects; approvals route automatically.</p></div></div>
-        <div><span class="tile-ic"><svg><use href="#i-cal"/></svg></span><div><h4 data-i18n="ep.l2">Leave &amp; requests</h4><p data-i18n="ep.l2p">Balances, requests and HR letters — tracked end to end.</p></div></div>
-        <div><span class="tile-ic"><svg><use href="#i-doc"/></svg></span><div><h4 data-i18n="ep.l3">Payslips &amp; documents</h4><p data-i18n="ep.l3p">Download payslips, upload documents, see tasks.</p></div></div>
-      </div>
-      <a class="btn btn-ghost" style="margin-top:30px" href="https://docs.dev.apixonn.com/ewp" target="_blank" rel="noopener"><span data-i18n="ep.cta">Explore the portal guide</span><svg><use href="#i-ext"/></svg></a>
-    </div>
-    <div class="phones rv d1" aria-hidden="true">
-      <div class="phone"><div class="screen">
-        <div class="scr-top"><div class="t"><span>9:41</span><span>acme</span></div><h5>Welcome, Layla</h5><p>Senior Engineer · Projects</p></div>
-        <div class="scr-body">
-          <div class="card-w"><div class="h">This week</div><div class="big">40.0 h</div>
-            <div class="week"><div class="f">8<small>Sun</small></div><div class="f">8<small>Mon</small></div><div class="f">8<small>Tue</small></div><div class="f">8<small>Wed</small></div><div class="f">8<small>Thu</small></div></div></div>
-          <div class="card-w leave"><div><div class="h">Annual leave</div><div class="big">18 <span style="font-size:12px;color:#6b6a9a;font-weight:500">days left</span></div></div>
-            <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#eef0ff" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#4f46e5" stroke-width="4" stroke-dasharray="62 94" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg></div>
-          <div class="card-w"><div class="h">Requests</div>
-            <div class="req"><i style="background:#16a34a"></i><span>Salary certificate</span><em style="background:#dcfce7;color:#15803d">Ready</em></div>
-            <div class="req"><i style="background:#d97706"></i><span>Leave · 12–16 Oct</span><em style="background:#fef3c7;color:#b45309">Pending</em></div></div>
-        </div>
-      </div></div>
-      <div class="phone"><div class="screen">
-        <div class="scr-top"><div class="t"><span>9:41</span><span>acme</span></div><h5>Payslip · September</h5><p>Paid 28 Sep 2026</p></div>
-        <div class="scr-body">
-          <div class="card-w"><div class="h">Net pay</div><div class="big">QAR 28,400</div>
-            <div style="margin-top:8px">
-              <div class="pslip"><span>Basic salary</span><b>22,000</b></div>
-              <div class="pslip"><span>Housing</span><b>6,500</b></div>
-              <div class="pslip"><span>Transport</span><b>2,700</b></div>
-              <div class="pslip"><span>Loan instalment</span><b style="color:#e11d48">−2,000</b></div>
-              <div class="pslip"><span>Unpaid leave</span><b style="color:#e11d48">−800</b></div>
-            </div>
-            <div class="pbtn">Download PDF</div></div>
-          <div class="card-w"><div class="h">Year to date</div><div class="big" style="font-size:18px">QAR 247,600</div></div>
-        </div>
-      </div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== PRICING ============================== -->
-<section class="sec" id="pricing">
-  <div class="container">
-    <div class="sec-head center rv">
-      <span class="eyebrow" data-i18n="pr.eyebrow">Pricing</span>
-      <h2 class="h2" data-i18n="pr.h2">Published prices. <span class="serif grad-text">No platform fee.</span></h2>
-      <p class="lead" data-i18n="pr.sub">Each plan includes a set number of users — add more any time. Start with a 14-day free trial of everything.</p>
-      <div class="bill-toggle" role="group" aria-label="Billing period">
-        <button type="button" data-bill="monthly" aria-pressed="true" data-i18n="pr.monthly">Monthly</button>
-        <button type="button" data-bill="yearly" aria-pressed="false"><span data-i18n="pr.yearly">Yearly</span><span class="save">−20%</span></button>
-      </div>
-    </div>
-    <div class="plans">
-      <div class="plan rv" data-plan="starter">
-        <div class="pn">Starter</div><div class="pt" data-i18n="pr.p1t">Core HR</div>
-        <p class="pd" data-i18n="pr.p1d">Small teams getting people and time in order.</p>
-        <div class="price"><span class="cur">$</span><span class="amt" data-m="99" data-y="79">99</span><span class="per" data-i18n="pr.mo">/mo</span></div>
-        <div class="seat"><span data-i18n="pr.incl">incl.</span> <b data-seats>5</b> <span data-i18n="pr.users">users</span> · <b>+$<span class="xseat" data-m="15" data-y="12">15</span></b> <span data-i18n="pr.extra">per extra user</span></div>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p1a">HR, org, leave &amp; attendance</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p1b">Timesheets &amp; approvals</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p1c">Employee self-service portal</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p1d2">Basic invoicing &amp; expenses</span></li>
-        </ul>
-        <a class="btn btn-ghost btn-block" href="start.html?plan=starter" data-i18n="pr.start">Start free trial</a>
-      </div>
-      <div class="plan pop rv d1" data-plan="professional">
-        <span class="badge" data-i18n="pr.pop">Most popular</span>
-        <div class="pn">Professional</div><div class="pt" data-i18n="pr.p2t">Ops &amp; projects</div>
-        <p class="pd" data-i18n="pr.p2d">Services teams running clients and projects.</p>
-        <div class="price"><span class="cur">$</span><span class="amt" data-m="349" data-y="279">349</span><span class="per" data-i18n="pr.mo">/mo</span></div>
-        <div class="seat"><span data-i18n="pr.incl">incl.</span> <b data-seats>10</b> <span data-i18n="pr.users">users</span> · <b>+$<span class="xseat" data-m="18" data-y="14">18</span></b> <span data-i18n="pr.extra">per extra user</span></div>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p2a">Everything in Starter</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p2b">Projects, resources &amp; demand</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p2c">Bench &amp; utilization costing</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p2d2">Full finance — AR/AP, GL, budgets</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p2e">Multi-level workflow engine</span></li>
-        </ul>
-        <a class="btn btn-primary btn-block" href="start.html?plan=professional" data-i18n="pr.start">Start free trial</a>
-      </div>
-      <div class="plan rv d2" data-plan="business">
-        <div class="pn">Business</div><div class="pt" data-i18n="pr.p3t">Full ERP</div>
-        <p class="pd" data-i18n="pr.p3d">Companies running payroll and inventory in-house.</p>
-        <div class="price"><span class="cur">$</span><span class="amt" data-m="699" data-y="559">699</span><span class="per" data-i18n="pr.mo">/mo</span></div>
-        <div class="seat"><span data-i18n="pr.incl">incl.</span> <b data-seats>25</b> <span data-i18n="pr.users">users</span> · <b>+$<span class="xseat" data-m="15" data-y="12">15</span></b> <span data-i18n="pr.extra">per extra user</span></div>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p3a">Everything in Professional</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p3b">Payroll with statutory rules</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p3c">Inventory &amp; procurement</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p3d2">Multi-company &amp; multi-currency</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p3e">Advanced RBAC &amp; data policies</span></li>
-        </ul>
-        <a class="btn btn-ghost btn-block" href="start.html?plan=business" data-i18n="pr.start">Start free trial</a>
-      </div>
-      <div class="plan rv d3" data-plan="enterprise">
-        <div class="pn">Enterprise</div><div class="pt" data-i18n="pr.p4t">Scale &amp; control</div>
-        <p class="pd" data-i18n="pr.p4d">Groups needing governance, SSO or self-hosting.</p>
-        <div class="price custom"><span class="amt" data-i18n="pr.talk">Let's talk</span></div>
-        <div class="seat" data-i18n="pr.p4s">Volume seat pricing · unlimited entities</div>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p4a">Everything in Business</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p4b">Unlimited companies &amp; entities</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p4c">SSO / SAML &amp; audit exports</span></li>
-          <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p4d2">Self-host or private cloud</span></li>
-        </ul>
-        <a class="btn btn-ghost btn-block" href="#demo" data-open-demo data-i18n="pr.contact">Contact sales</a>
-      </div>
-    </div>
-    <div class="price-foot rv">
-      <span><svg><use href="#i-check"/></svg><span data-i18n="pr.f1">14-day free trial</span></span>
-      <span><svg><use href="#i-check"/></svg><span data-i18n="pr.f2">No credit card required</span></span>
-      <span><svg><use href="#i-check"/></svg><span data-i18n="pr.f3">Cancel any time</span></span>
-      <a href="compare.html" target="_blank" rel="noopener"><span data-i18n="pr.compare">Full comparison vs Odoo, Dynamics &amp; NetSuite →</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== DOCS ============================== -->
-<section class="sec" id="docs" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head rv">
-      <span class="eyebrow" data-i18n="dc.eyebrow">Documentation</span>
-      <h2 class="h2" data-i18n="dc.h2">Documented end to end, <span class="serif">in plain language.</span></h2>
-      <p class="lead" data-i18n="dc.sub">Step-by-step guides for every screen — written for the people who use them, not for developers. No login required.</p>
-    </div>
-    <div class="docs">
-      <a class="doc feature rv" href="https://docs.dev.apixonn.com/cp" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-ledger"/></svg></span>
-        <h4 data-i18n="dc.d1">Company Dashboard guide</h4>
-        <p data-i18n="dc.d1p">For HR, finance, payroll, project managers and admins.</p>
-        <div class="toc"><span data-i18n="dc.t1">Getting started</span><span data-i18n="m.hr">HR &amp; payroll</span><span data-i18n="m.proj">Projects</span><span data-i18n="m.fin">Finance</span><span data-i18n="m.inv">Inventory</span><span data-i18n="m.prop">Property</span><span data-i18n="dc.t2">Settings</span></div>
-        <span class="go"><span data-i18n="dc.open">Open the guide</span><svg><use href="#i-ext"/></svg></span>
-      </a>
-      <a class="doc rv d1" href="https://docs.dev.apixonn.com/ewp" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-phone"/></svg></span>
-        <h4 data-i18n="dc.d2">Employee Portal guide</h4>
-        <p data-i18n="dc.d2p">Timesheets, leave, requests, payslips and documents — for every employee.</p>
-        <span class="go"><span data-i18n="dc.open">Open the guide</span><svg><use href="#i-ext"/></svg></span>
-      </a>
-      <a class="doc rv d2" href="https://docs.dev.apixonn.com/cp/workflow-approvals" target="_blank" rel="noopener">
-        <span class="tile-ic"><svg><use href="#i-flow"/></svg></span>
-        <h4 data-i18n="dc.d3">Workflow &amp; approvals</h4>
-        <p data-i18n="dc.d3p">Design approval chains, delegate while away and keep separation of duties.</p>
-        <span class="go"><span data-i18n="dc.open">Open the guide</span><svg><use href="#i-ext"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== DALIL (separate product) ============================== -->
-<section class="sec dalil-band" id="dalil">
-  <div class="container">
-    <div class="dl-sep" data-i18n="dl.sep">A separate product</div>
-    <div class="dl-grid">
-      <div class="rv">
-        <div class="dl-lockup"><img src="assets/dalil-mark.svg" alt=""><span class="wm">dalil</span><span class="wm-ar" lang="ar">دليل</span></div>
-        <h2 data-i18n="dl.h2">Answers from your documents, <span class="hl">with the page to prove it.</span></h2>
-        <p class="lead" data-i18n="dl.sub">Dalil reads your manuals, contracts, schedules and emails, and answers questions in plain Arabic or English — always citing the exact page it came from.</p>
-        <span class="dl-note"><svg><use href="#i-sparkle"/></svg><span data-i18n="dl.note">Dalil is an independent product — it works on its own, with any documents.</span></span>
-        <div class="dl-feats">
-          <div><span class="ic"><svg><use href="#i-doc"/></svg></span><div><h4 data-i18n="dl.f1">Cites the exact page</h4><p data-i18n="dl.f1p">Every answer links back to its source.</p></div></div>
-          <div><span class="ic"><svg><use href="#i-globe"/></svg></span><div><h4 data-i18n="dl.f2">Arabic &amp; English</h4><p data-i18n="dl.f2p">Ask in either — answered in the same.</p></div></div>
-          <div><span class="ic"><svg><use href="#i-shield"/></svg></span><div><h4 data-i18n="dl.f3">Permission-aware</h4><p data-i18n="dl.f3p">People only see answers from files they're allowed to.</p></div></div>
-          <div><span class="ic"><svg><use href="#i-wa"/></svg></span><div><h4 data-i18n="dl.f4">Web &amp; WhatsApp</h4><p data-i18n="dl.f4p">Ask in the browser or just message it.</p></div></div>
-        </div>
-        <div class="dl-cta">
-          <a class="btn btn-dalil btn-lg" href="#demo" data-open-demo data-product="dalil"><span data-i18n="dl.cta">Request Dalil access</span><svg class="arr"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-dalil-ghost btn-lg" href="mailto:info@apixonn.com?subject=Dalil"><svg><use href="#i-mail"/></svg><span data-i18n="dl.cta2">Ask a question</span></a>
-        </div>
-      </div>
-      <div class="dl-chat rv d1">
-        <div class="dl-chat-h">
-          <img src="assets/dalil-mark.svg" alt="">
-          <b>dalil<span lang="ar">دليل</span></b>
-          <div class="dl-lang" role="group" aria-label="Demo language">
-            <button type="button" data-dl="en" aria-pressed="true">EN</button>
-            <button type="button" data-dl="ar" aria-pressed="false" lang="ar">عربي</button>
-          </div>
-        </div>
-        <div class="dl-msgs" id="dlmsgs" aria-live="polite"></div>
-        <div class="dl-chat-f"><div class="inp" data-i18n="dl.ask">Ask anything about your documents…</div><span class="wa"><svg><use href="#i-wa"/></svg>WhatsApp</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FAQ ============================== -->
-<section class="sec" id="faq">
-  <div class="container">
-    <div class="sec-head center rv">
-      <span class="eyebrow">FAQ</span>
-      <h2 class="h2" data-i18n="fq.h2">Questions, answered.</h2>
-    </div>
-    <div class="faq">
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q1">What happens when I start the free trial?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a1">You get your own private workspace at your own address — for example acme.apixonn.com — with every module switched on for 14 days. You're the administrator: invite your team, import your data, and explore. No credit card needed.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q2">What happens when the 14 days end?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a2">Pick a plan to keep going. If you don't, the workspace becomes read-only — nothing is deleted, and you can subscribe later to pick up exactly where you left off.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q3">Does it really work fully in Arabic?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a3">Yes. Every user can switch between Arabic and English, and the interface flips to a native right-to-left layout — menus, tables, forms and reports.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q4">Can I run more than one company?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a4">Yes. One workspace can hold several companies and branches, each with its own currency, chart of accounts and branding. Users switch between them in one click, and data stays isolated per company.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q5">Which currencies do you support?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a5">Any ISO currency — QAR, SAR, AED, JOD, USD, EUR and more. You set exchange rates by effective date; foreign-currency documents are converted and every report is shown in your company's base currency.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q6">Can we move over from spreadsheets or another system?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a6">Yes. Start with opening balances and your employee list, then bring history across as you go. Book a demo and we'll walk your team through a migration plan.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q7">Is our data secure?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a7">Every workspace is isolated, access is role-based, and sensitive actions are recorded in an audit log. Enterprise customers can choose a private cloud or self-hosted deployment.</p></div></div></div>
-      <div class="qa rv"><button type="button" aria-expanded="false"><span data-i18n="fq.q8">Where can I learn how everything works?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fq.a8">In our <a href="https://docs.dev.apixonn.com/" target="_blank" rel="noopener">documentation</a> — step-by-step guides for every screen, no login required. Full plan details are on the <a href="compare.html" target="_blank" rel="noopener">pricing page</a>.</p></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FINAL CTA ============================== -->
-<section class="sec" id="start" style="padding-top:0">
-  <div class="container">
-    <div class="final rv">
-      <span class="eyebrow" data-i18n="fn.eyebrow">14 days free · no credit card</span>
-      <h2 style="margin-top:20px" data-i18n="fn.h2">Claim your workspace <span class="serif grad-text">in under a minute.</span></h2>
-      <p class="lead" data-i18n="fn.sub">Pick your address, and we'll set up a private ApixONN workspace with every module switched on.</p>
-      <form class="claim" id="claim" action="start.html" method="get" novalidate>
-        <label class="claim-field" for="claimSlug">
-          <span>https://</span>
-          <input id="claimSlug" name="slug" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-company" maxlength="30" aria-label="Your workspace address">
-          <span>.<span data-domain>apixonn.com</span></span>
-        </label>
-        <button class="btn btn-primary btn-lg" type="submit"><span data-i18n="fn.btn">Start free</span><svg class="arr"><use href="#i-arrow"/></svg></button>
-      </form>
-      <p class="claim-hint" data-i18n="fn.hint">Or <a href="#demo" data-open-demo style="color:var(--peri)">book a guided demo</a> with our team.</p>
-    </div>
-  </div>
-</section>
-
+<section class="scene claim" id="claim" aria-labelledby="h-claim"><div class="hold">
+  <div class="label"><h2 id="h-claim" data-i18n="cl.h">Put your name on the cloth.</h2>
+  <form class="claim-f" id="claimForm" action="start.html" method="get" novalidate><label for="claimSlug" data-i18n="cl.l">Your workspace address</label><div class="addr" dir="ltr"><input id="claimSlug" name="slug" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-company" maxlength="30"><span>.<span data-domain>apixonn.com</span></span></div><button class="btn btn-solid" type="submit" data-i18n="cl.b">Start free</button></form>
+  <p class="fine" data-i18n="cl.f">14 days, every module, no credit card. We email you a link, and your workspace is made when you open it. Or <a href="#demo" data-open-demo>book a demo</a>.</p></div>
+</div></section>
 </main>
 
-<!-- ============================== FOOTER ============================== -->
-<footer class="footer">
-  <div class="container">
-    <div class="f-grid">
-      <div class="f-brand">
-        <a class="brand" href="#top"><img src="assets/apixonn-mark.svg" alt=""><span>Apix<span class="onn">ONN</span></span></a>
-        <p data-i18n="ft.tag">The all-in-one ERP built in Qatar for the Gulf — HR, payroll, projects, finance, inventory and property on one ledger.</p>
-      </div>
-      <div class="f-col">
-        <h5 data-i18n="ft.product">Product</h5>
-        <a href="#platform" data-i18n="nav.platform">Platform</a>
-        <a href="#ledger" data-i18n="nav.ledger">How it works</a>
-        <a href="#gulf" data-i18n="nav.gulf">Built for the Gulf</a>
-        <a href="start.html" data-i18n="cta.trialShort">Start free trial</a>
-        <a href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a>
-      </div>
-      <div class="f-col">
-        <h5 data-i18n="ft.resources">Resources</h5>
-        <a href="https://docs.dev.apixonn.com/" target="_blank" rel="noopener"><span data-i18n="nav.docs">Docs</span><svg><use href="#i-ext"/></svg></a>
-        <a href="compare.html" target="_blank" rel="noopener"><span data-i18n="nav.pricing">Pricing</span><svg><use href="#i-ext"/></svg></a>
-        <a href="https://docs.dev.apixonn.com/cp" target="_blank" rel="noopener" data-i18n="dc.d1">Company Dashboard guide</a>
-        <a href="https://docs.dev.apixonn.com/ewp" target="_blank" rel="noopener" data-i18n="dc.d2">Employee Portal guide</a>
-      </div>
-      <div class="f-col">
-        <h5 data-i18n="ft.products">Products</h5>
-        <a href="#top"><img src="assets/apixonn-mark.svg" alt="">ApixONN ERP</a>
-        <a href="#dalil"><img src="assets/dalil-mark.svg" alt="" style="border-radius:0;width:14px">Dalil</a>
-      </div>
-      <div class="f-col">
-        <h5 data-i18n="ft.contact">Contact</h5>
-        <a href="mailto:info@apixonn.com"><svg><use href="#i-mail"/></svg>info@apixonn.com</a>
-        <span><svg><use href="#i-pin"/></svg><span data-i18n="ft.qatar">Doha, Qatar</span></span>
-        <a href="privacy.html" data-i18n="ft.privacy">Privacy policy</a>
-      </div>
+<section class="dalil" id="dalil" aria-labelledby="dlh">
+  <div class="dl-in">
+    <p class="dl-sep" data-i18n="dl.sep">Also from us, and entirely separate</p>
+    <div class="dl-grid"><div>
+      <p class="dl-logo"><img src="assets/dalil-mark.svg" alt="" width="34" height="46"><span lang="en">dalil</span> <span lang="ar">دليل</span></p>
+      <h2 id="dlh" data-i18n="dl.h2">Answers from your documents, with the page to prove it.</h2>
+      <p class="dl-lead" data-i18n="dl.sub">Dalil reads your manuals, contracts, schedules and emails, and answers questions in plain Arabic or English, always citing the exact page.</p>
+      <ul class="dl-f"><li><b data-i18n="dl.f1">Cites the exact page</b><span data-i18n="dl.f1s">Every answer links back to its source.</span></li><li><b data-i18n="dl.f2">Arabic &amp; English</b><span data-i18n="dl.f2s">Ask in either and get the answer in the same.</span></li><li><b data-i18n="dl.f3">Permission-aware</b><span data-i18n="dl.f3s">People only see answers from files they’re allowed to open.</span></li><li><b data-i18n="dl.f4">Web &amp; WhatsApp</b><span data-i18n="dl.f4s">Ask in the browser or just message it.</span></li></ul>
+      <p class="dl-note" data-i18n="dl.note">Dalil is its own product. It works on its own, with any documents.</p>
+      <div class="dl-cta"><a class="dl-btn" href="#demo" data-open-demo data-product="dalil" data-i18n="dl.cta">Request Dalil access</a><a class="dl-btn ghost" href="mailto:info@apixonn.com?subject=Dalil" data-i18n="dl.mail">Ask a question</a></div>
     </div>
-    <div class="f-bar">
-      <span data-i18n="ft.copy">© 2026 ApixONN. All rights reserved.</span>
-      <button type="button" class="lang-switch" data-lang-switch lang="ar" aria-label="Switch to Arabic">عربي</button>
-    </div>
-    <div class="f-giant" aria-hidden="true">ApixONN</div>
+    <div class="dl-chat"><div class="dl-top"><span class="dl-logo sm"><img src="assets/dalil-mark.svg" alt="" width="16" height="22"><span lang="en">dalil</span></span><div class="dl-lang" role="group" aria-label="Demo language"><button type="button" data-dl="en" aria-pressed="true">EN</button><button type="button" data-dl="ar" aria-pressed="false" lang="ar">عربي</button></div></div><div class="dl-msgs" id="dlmsgs" aria-live="off"></div><p class="dl-foot" data-i18n="dl.demo">An example conversation</p></div></div>
   </div>
-</footer>
+</section>
 
-<!-- ============================== DEMO MODAL ============================== -->
+<footer class="foot"><div class="wrap">
+  <div class="f-brand"><a class="logo" href="#hero"><img src="assets/apixonn-mark.svg" alt="" width="30" height="30"><span lang="en">ApixONN <em>ERP</em></span></a><p data-i18n="ft.tag">One system for the whole company. Built in Qatar for the Gulf.</p></div>
+  <nav aria-label="Footer"><div><h2 data-i18n="ft.product">ApixONN ERP</h2><a href="#modules" data-i18n="nav.mod">What it does</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a><a href="compare.html" data-i18n="ft.cmp">Full comparison</a><a href="start.html" data-i18n="cta.trialShort">Start free trial</a><a href="#demo" data-open-demo data-i18n="cta.demo">Book a demo</a></div>
+  <div><h2 data-i18n="nav.docs">Guides</h2><a href="https://docs.dev.apixonn.com/" data-i18n="ft.all">All guides</a><a href="https://docs.dev.apixonn.com/cp" data-i18n="ft.cp">Company dashboard</a><a href="https://docs.dev.apixonn.com/ewp" data-i18n="ft.ewp">Employee portal</a><a href="https://docs.dev.apixonn.com/cp/workflow-approvals" data-i18n="ft.wf">Workflow and approvals</a></div>
+  <div><h2 data-i18n="ft.contact">Contact</h2><a href="mailto:info@apixonn.com" dir="ltr">info@apixonn.com</a><span data-i18n="ft.qatar">Doha, Qatar</span><a href="privacy.html" data-i18n="ft.privacy">Privacy policy</a></div>
+  <div><h2 data-i18n="ft.other">Separate product</h2><a href="#dalil">Dalil</a></div></nav>
+  <p class="copy"><span data-i18n="ft.copy">© 2026 ApixONN. All rights reserved.</span> <button class="lang" type="button" data-lang-switch lang="ar">عربي</button></p>
+</div></footer>
+
 <div class="modal" id="demo" role="dialog" aria-modal="true" aria-labelledby="demoTitle" aria-hidden="true">
   <div class="modal-card">
     <div class="modal-h">
       <div>
         <h3 id="demoTitle" data-i18n="dm.h">Book a guided demo</h3>
-        <p data-i18n="dm.sub">30 minutes with our team, on your processes. We'll reply within one business day.</p>
+        <p data-i18n="dm.sub">30 minutes with our team, on your processes. We reply within one business day.</p>
       </div>
-      <button class="x" type="button" aria-label="Close" data-close><svg><use href="#i-x"/></svg></button>
+      <button class="x" type="button" aria-label="Close" data-close><span aria-hidden="true">×</span></button>
     </div>
     <div class="modal-b">
       <form id="demoForm" novalidate>
@@ -819,13 +189,13 @@
             <span class="lbl" data-i18n="dm.product">Which product?</span>
             <div class="chipset">
               <label><input type="radio" name="product" value="erp" checked><span><img src="assets/apixonn-mark.svg" alt="" width="16" height="16" style="border-radius:4px">ApixONN ERP</span></label>
-              <label><input type="radio" name="product" value="dalil"><span><img src="assets/dalil-mark-on-dark.svg" alt="" width="12" height="16">Dalil</span></label>
+              <label><input type="radio" name="product" value="dalil"><span><img src="assets/dalil-mark.svg" alt="" width="12" height="16">Dalil</span></label>
             </div>
           </div>
-          <div class="field"><label for="dName" data-i18n="dm.name">Full name</label><input class="input" id="dName" name="name" autocomplete="name" required><div class="msg"></div></div>
-          <div class="field"><label for="dEmail" data-i18n="dm.email">Work email</label><input class="input" id="dEmail" name="email" type="email" autocomplete="email" required><div class="msg"></div></div>
-          <div class="field"><label for="dCompany" data-i18n="dm.company">Company</label><input class="input" id="dCompany" name="company" autocomplete="organization" required><div class="msg"></div></div>
-          <div class="field"><label for="dPhone"><span data-i18n="dm.phone">Phone</span> <span class="opt" data-i18n="dm.opt">(optional)</span></label><input class="input" id="dPhone" name="phone" type="tel" autocomplete="tel" dir="ltr"><div class="msg"></div></div>
+          <div class="field"><label for="dName" data-i18n="dm.name">Full name</label><input class="input" id="dName" name="name" autocomplete="name" required><div class="msg" role="alert"></div></div>
+          <div class="field"><label for="dEmail" data-i18n="dm.email">Work email</label><input class="input" id="dEmail" name="email" type="email" autocomplete="email" required><div class="msg" role="alert"></div></div>
+          <div class="field"><label for="dCompany" data-i18n="dm.company">Company</label><input class="input" id="dCompany" name="company" autocomplete="organization" required><div class="msg" role="alert"></div></div>
+          <div class="field"><label for="dPhone"><span data-i18n="dm.phone">Phone</span> <span class="opt" data-i18n="dm.opt">(optional)</span></label><input class="input" id="dPhone" name="phone" type="tel" autocomplete="tel" dir="ltr"><div class="msg" role="alert"></div></div>
           <div class="field"><label for="dSize" data-i18n="dm.size">Company size</label>
             <select class="select" id="dSize" name="company_size">
               <option value="1-10">1–10</option><option value="11-50" selected>11–50</option><option value="51-200">51–200</option><option value="201-500">201–500</option><option value="500+">500+</option>
@@ -845,19 +215,22 @@
           <div class="field full"><label for="dMsg"><span data-i18n="dm.msg">Anything we should know?</span> <span class="opt" data-i18n="dm.opt">(optional)</span></label><textarea class="textarea" id="dMsg" name="message" maxlength="2000"></textarea></div>
         </div>
         <div class="form-err" role="alert"></div>
-        <button class="btn btn-primary btn-lg btn-block" type="submit" style="margin-top:20px"><span data-i18n="dm.submit">Request my demo</span><svg class="arr"><use href="#i-arrow"/></svg></button>
-        <p style="margin-top:12px;font-size:12.5px;color:var(--faint);text-align:center" data-i18n="dm.legal">By submitting, you agree to our <a href="privacy.html" style="color:var(--peri)">privacy policy</a>.</p>
+        <button class="btn btn-solid" type="submit"><span data-i18n="dm.submit">Request my demo</span></button>
+        <p class="legal" data-i18n="dm.legal">By submitting, you agree to our <a href="privacy.html">privacy policy</a>.</p>
       </form>
       <div class="success" id="demoOk" hidden>
-        <div class="ok-ic"><svg><use href="#i-check"/></svg></div>
+        
         <h3 data-i18n="dm.okH">Request received</h3>
         <p data-i18n="dm.okP">Thank you — we'll be in touch within one business day to lock in a time.</p>
-        <button class="btn btn-ghost" type="button" style="margin-top:22px" data-close data-i18n="dm.close">Close</button>
+        <button class="btn" type="button" data-close data-i18n="dm.close">Close</button>
       </div>
     </div>
   </div>
 </div>
 
-<script src="assets/site.js?v=20261007e" defer></script>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screen"><button type="button" data-i18n="dm.close">Close</button><img alt=""></dialog>
+<script src="assets/site.js?v=20261223b" defer></script>
+<script src="assets/landing.js?v=20261223b" defer></script>
 </body>
 </html>
