@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261007c">
-<link rel="stylesheet" href="assets/start.css?v=20261007c">
+<link rel="stylesheet" href="assets/start.css?v=20261223a">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -21,6 +21,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
@@ -111,7 +112,7 @@
           <div class="fgrid">
             <div class="field"><label for="first" data-i18n="s.first">First name</label><input class="input" id="first" name="first_name" autocomplete="given-name" maxlength="60" required><div class="msg"></div></div>
             <div class="field"><label for="last" data-i18n="s.last">Last name</label><input class="input" id="last" name="last_name" autocomplete="family-name" maxlength="60" required><div class="msg"></div></div>
-            <div class="field full"><label for="email" data-i18n="s.email">Work email</label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="160" required dir="ltr"><div class="msg" data-i18n="s.emailHint">You'll sign in with this — it becomes your admin account.</div></div>
+            <div class="field full"><label for="email" data-i18n="s.email">Work email</label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="160" required dir="ltr"><div class="msg" data-i18n="s.emailHint">You'll sign in with this. We'll email you a link to confirm it before creating your workspace.</div></div>
             <div class="field full">
               <label for="password" data-i18n="s.password">Password</label>
               <div class="pw">
@@ -251,15 +252,47 @@
 <!-- ======================= provisioning overlay ======================= -->
 <div class="prov" id="prov" role="dialog" aria-modal="true" aria-live="polite" aria-hidden="true">
   <div class="prov-card">
+    <!-- signed up: waiting for the email to be confirmed -->
+    <div class="pane pane-mail">
+      <div class="ok-ic mail"><svg><use href="#i-mail"/></svg></div>
+      <h2 data-i18n="v.mailH">Check your email</h2>
+      <p class="lead" data-i18n="v.mailP">We've sent a confirmation link to</p>
+      <p class="addr" id="mailTo"></p>
+      <p class="lead" data-i18n="v.mailP2">Open it and we'll create your workspace right away. The link works for 48 hours.</p>
+      <div class="pane-act">
+        <button class="btn btn-ghost" type="button" id="resendBtn"></button>
+        <button class="btn btn-ghost" type="button" id="changeEmail" data-i18n="v.change">Use another email</button>
+      </div>
+      <p class="hint" id="resendMsg" role="status" data-i18n="v.spam">Can't find it? Check your spam folder.</p>
+    </div>
+    <!-- arrived from the link in the email -->
+    <div class="pane pane-confirm">
+      <div class="prov-logo"><img src="assets/apixonn-mark.svg" alt=""></div>
+      <h2 id="confirmTitle"></h2>
+      <p class="lead" id="confirmSub"></p>
+      <div id="confirmBody" hidden>
+        <div class="ws-ticket">
+          <div class="row2"><span data-i18n="v.company">Company</span><b id="cCompany" dir="auto"></b></div>
+          <div class="row2"><span data-i18n="s.tAddr">Address</span><b id="cAddr"></b></div>
+          <div class="row2"><span data-i18n="s.email">Work email</span><b id="cEmail"></b></div>
+        </div>
+        <div class="field confirm-slug" id="cSlugField" hidden>
+          <label for="cSlug" data-i18n="v.newSlug">Choose another workspace address</label>
+          <div class="slug-field"><span class="pre">https://</span><input id="cSlug" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><span class="suf">.<span data-domain>apixonn.com</span></span></div>
+        </div>
+        <div class="form-err" id="confirmErr" role="alert"></div>
+        <button class="btn btn-primary btn-lg" type="button" id="confirmBtn"><span data-i18n="v.confirm">Confirm and create my workspace</span><svg class="arr"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="pane-act" id="confirmFail" hidden>
+        <button class="btn btn-ghost" type="button" id="confirmRetry" data-i18n="v.retry">Try again</button>
+        <a class="btn btn-primary" id="signAgain" href="start.html" data-i18n="v.again">Sign up again</a>
+      </div>
+    </div>
     <div class="building">
       <div class="prov-logo"><img src="assets/apixonn-mark.svg" alt=""></div>
       <h2 id="provTitle">Building your workspace</h2>
       <p class="sub" id="provSub">acme.apixonn.com</p>
       <ul class="prov-list" id="provList"></ul>
-      <div class="prov-err" id="provErr" hidden>
-        <div class="form-err show" id="provErrMsg"></div>
-        <button class="btn btn-ghost" type="button" style="margin-top:16px" data-prov-back data-i18n="s.fix">Back to the form</button>
-      </div>
     </div>
     <div class="ready">
       <div class="ok-ic"><svg><use href="#i-check"/></svg></div>
@@ -278,6 +311,6 @@
 </div>
 
 <script src="assets/site.js?v=20261007c" defer></script>
-<script src="assets/start.js?v=20261007c" defer></script>
+<script src="assets/start.js?v=20261223a" defer></script>
 </body>
 </html>

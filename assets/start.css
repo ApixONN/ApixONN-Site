@@ -160,9 +160,22 @@ html[dir='rtl'] .prov h2 { letter-spacing: 0; line-height: 1.3; }
 
 .ready { display: none; }
 .prov.done .building { display: none; }
+.pane { display: none; }
+.prov.mail .building, .prov.confirm .building { display: none; }
+.prov.mail .pane-mail, .prov.confirm .pane-confirm { display: block; animation: rise 0.6s var(--ease) both; }
+.pane .lead { margin: 10px auto 0; text-align: center; max-width: 460px; }
+.pane .addr { margin: 10px 0 0; font-family: var(--mono); font-size: 16px; color: #fff; direction: ltr; overflow-wrap: anywhere; }
+.pane h2 { margin-top: 26px; }
+.pane .hint { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+.pane-act { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pane [hidden] { display: none; }
+.pane .form-err { margin: 18px auto 0; max-width: 480px; }
+.pane-confirm .btn-lg { margin-top: 26px; }
+.confirm-slug { max-width: 480px; margin: 18px auto 0; text-align: start; }
 .prov.done .ready { display: block; animation: rise 0.7s var(--ease) both; }
-.ready .ok-ic { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: rgba(94, 234, 212, 0.12); border: 1px solid rgba(94, 234, 212, 0.5); color: var(--mint); box-shadow: 0 0 60px -10px rgba(94, 234, 212, 0.7); }
-.ready .ok-ic svg { width: 38px; height: 38px; }
+.ready .ok-ic, .pane .ok-ic { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: rgba(94, 234, 212, 0.12); border: 1px solid rgba(94, 234, 212, 0.5); color: var(--mint); box-shadow: 0 0 60px -10px rgba(94, 234, 212, 0.7); }
+.ready .ok-ic svg, .pane .ok-ic svg { width: 38px; height: 38px; }
+.pane .ok-ic.mail { background: rgba(159, 171, 254, 0.12); border-color: rgba(159, 171, 254, 0.5); color: var(--peri); box-shadow: 0 0 60px -10px rgba(107, 99, 255, 0.8); }
 .ready h2 { margin-top: 26px; }
 .ws-ticket { margin: 28px auto 0; max-width: 480px; border-radius: 20px; border: 1px solid var(--line-2); background: var(--glass); text-align: start; overflow: hidden; }
 .ws-ticket .row2 { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 18px; border-bottom: 1px dashed var(--line-2); font-size: 14px; align-items: center; }

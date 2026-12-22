@@ -15,7 +15,7 @@
     's.industry': 'القطاع', 's.ind1': 'الخدمات المهنية', 's.ind2': 'الهندسة والاستشارات', 's.ind3': 'المقاولات والإنشاءات', 's.ind4': 'العقارات وإدارة الأملاك',
     's.ind5': 'التجارة والتوزيع', 's.ind6': 'تقنية المعلومات والتوظيف', 's.ind7': 'أخرى', 's.size': 'حجم الفريق',
     's.continue': 'متابعة', 's.back2': 'رجوع', 's.first': 'الاسم الأول', 's.last': 'اسم العائلة', 's.email': 'البريد الإلكتروني للعمل',
-    's.emailHint': 'ستسجّل الدخول به — ويصبح حساب المسؤول الخاص بك.', 's.password': 'كلمة المرور',
+    's.emailHint': 'ستسجّل الدخول به. سنرسل إليك رابطًا لتأكيده قبل إنشاء مساحة عملك.', 's.password': 'كلمة المرور',
     's.r1': '٨ أحرف أو أكثر', 's.r2': 'حرف', 's.r3': 'رقم', 's.r4': 'أحرف كبيرة وصغيرة', 's.phone': 'الهاتف', 's.opt': '(اختياري)',
     's.country': 'الدولة', 's.currency': 'العملة الأساسية', 's.lang': 'لغة مساحة العمل', 's.brand': 'لون الهوية',
     's.brandHint': 'يمكنك تغييره في أي وقت من الإعدادات ← الشركة ← الهوية.',
@@ -30,6 +30,9 @@
     's.in5': 'سير عمل الموافقات', 's.in6': 'بوابة الخدمة الذاتية للموظفين',
     's.fix': 'العودة إلى النموذج', 's.tAddr': 'العنوان', 's.tLogin': 'سجّل الدخول بـ', 's.tTrial': 'تنتهي التجربة', 's.copy': 'نسخ',
     's.open': 'افتح مساحة عملي', 's.hint': 'قد تستغرق زيارتك الأولى بضع ثوانٍ ريثما نصدر شهادة الأمان الخاصة بك.', 's.guide': 'دليل البداية', 's.home': 'العودة إلى apixonn.com',
+    'v.mailH': 'تحقق من بريدك الإلكتروني', 'v.mailP': 'أرسلنا رابط التأكيد إلى', 'v.mailP2': 'افتحه وسننشئ مساحة عملك فورًا. يعمل الرابط لمدة ٤٨ ساعة.',
+    'v.change': 'استخدم بريدًا آخر', 'v.spam': 'لم تجد الرسالة؟ تحقق من مجلد الرسائل غير المرغوب فيها.', 'v.company': 'الشركة',
+    'v.newSlug': 'اختر عنوانًا آخر لمساحة العمل', 'v.confirm': 'تأكيد وإنشاء مساحة عملي', 'v.retry': 'حاول مرة أخرى', 'v.again': 'سجّل من جديد',
     'c.QA': 'قطر', 'c.SA': 'السعودية', 'c.AE': 'الإمارات', 'c.KW': 'الكويت', 'c.BH': 'البحرين', 'c.OM': 'عُمان', 'c.JO': 'الأردن', 'c.EG': 'مصر', 'c.IQ': 'العراق', 'c.GB': 'المملكة المتحدة', 'c.US': 'الولايات المتحدة',
   };
   const T = {
@@ -43,6 +46,9 @@
       steps: (d) => [`Reserving ${d}`, 'Creating your company & ledger', 'Setting up roles & approval workflows', 'Configuring payroll, leave & fiscal year', 'Applying your brand', 'Securing your workspace'],
       ready: 'Your workspace is ready', welcome: (n) => `Welcome aboard, ${n}. You’re the administrator.`, copied: 'Copied',
       failed: 'We couldn’t create your workspace.', rate: 'Too many sign-up attempts from this network. Please try again in a little while.',
+      sending: 'Sending…', resend: 'Send it again', resendIn: (n) => `Send it again (${n}s)`, resent: 'We’ve sent it again.',
+      opening: 'Opening your link…', confirmH: 'Confirm your email', confirmP: (n) => `Hi ${n}, one last step before we build your workspace.`,
+      badLink: 'We couldn’t open this link', slugGone: 'Someone else took that address in the meantime. Please choose another.',
       network: 'We couldn’t reach our servers. Check your connection and try again — or email info@apixonn.com.',
     },
     ar: {
@@ -55,6 +61,9 @@
       steps: (d) => [`حجز ${d}`, 'إنشاء شركتك ودفتر الأستاذ', 'إعداد الأدوار وسير عمل الموافقات', 'ضبط الرواتب والإجازات والسنة المالية', 'تطبيق هويتك', 'تأمين مساحة عملك'],
       ready: 'مساحة عملك جاهزة', welcome: (n) => `أهلًا بك يا ${n}. أنت المسؤول عن النظام.`, copied: 'تم النسخ',
       failed: 'تعذّر إنشاء مساحة العمل.', rate: 'محاولات تسجيل كثيرة من هذه الشبكة. حاول مرة أخرى بعد قليل.',
+      sending: 'جارٍ الإرسال…', resend: 'أرسلها مرة أخرى', resendIn: (n) => `أرسلها مرة أخرى (${n} ث)`, resent: 'أرسلناها مرة أخرى.',
+      opening: 'جارٍ فتح الرابط…', confirmH: 'أكّد بريدك الإلكتروني', confirmP: (n) => `مرحبًا ${n}، خطوة أخيرة قبل إنشاء مساحة عملك.`,
+      badLink: 'تعذّر فتح هذا الرابط', slugGone: 'حجز شخص آخر هذا العنوان في هذه الأثناء. يرجى اختيار عنوان آخر.',
       network: 'تعذّر الوصول إلى خوادمنا. تحقق من اتصالك وحاول مجددًا — أو راسلنا على info@apixonn.com.',
     },
   };
@@ -236,22 +245,27 @@
   /* --------------------------- provisioning ------------------------- */
   const prov = $('#prov');
   const provList = $('#provList');
-  function openProv() {
-    const d = `${els.slug.value}.${APX.displayDomain}`;
-    $('#provTitle').textContent = t('building', els.company.value.trim());
-    $('#provSub').textContent = d;
-    provList.innerHTML = t('steps', d).map((s) => `<li><span class="ic"><svg><use href="#i-check"/></svg></span><span>${s}</span></li>`).join('');
-    $('#provErr').hidden = true;
-    prov.classList.remove('done');
+  /** Show the overlay on one pane: '' = building, 'mail', 'confirm' or 'done'. */
+  function showProv(pane) {
+    prov.classList.remove('done', 'mail', 'confirm');
+    if (pane) prov.classList.add(pane);
     prov.classList.add('open');
     prov.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
+  function openProv(company, slug) {
+    const d = `${slug}.${APX.displayDomain}`;
+    $('#provTitle').textContent = t('building', company);
+    $('#provSub').textContent = d;
+    provList.innerHTML = t('steps', d).map((x) => `<li><span class="ic"><svg><use href="#i-check"/></svg></span><span>${x}</span></li>`).join('');
+    showProv('');
+  }
   function closeProv() {
-    prov.classList.remove('open', 'done');
+    prov.classList.remove('open', 'done', 'mail', 'confirm');
     prov.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
+  const errText = (r) => (r.status === 0 ? t('network') : r.status === 429 && !(r.data && r.data.success === false) ? t('rate') : (r.data && r.data.message) || t('failed'));
   /** Animate the checklist; resolves when every item has ticked (or halts on failure). */
   function runSteps(signal) {
     const items = $$('li', provList);
@@ -271,7 +285,6 @@
       tick();
     });
   }
-  $('[data-prov-back]').addEventListener('click', () => closeProv());
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -300,52 +313,160 @@
     };
     payload.phone = ($('#phone').value || '').trim() || undefined;
 
-    openProv();
-    const signal = { done: false, failed: false };
-    const anim = runSteps(signal);
+    const btn = $('#createBtn');
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span><span>${t('sending')}</span>`;
     const r = await APX.postJSON('/public/trial-signup', payload);
-    signal.done = true;
+    btn.disabled = false;
+    btn.innerHTML = label;
 
     if (!r.ok) {
-      signal.failed = true;
-      await anim;
-      $$('li.run', provList).forEach((li) => li.classList.remove('run'));
-      let msg = r.status === 429 ? t('rate') : r.status === 0 ? t('network') : ((r.data && r.data.message) || t('failed'));
-      if (r.status === 422 && r.data && r.data.errors) {
-        const errs = r.data.errors;
+      const errs = r.status === 422 && r.data && r.data.errors;
+      let msg = errText(r);
+      if (errs) {
         const map = { company_name: els.company, first_name: els.first, last_name: els.last, email: els.email, password: els.password, accept_terms: els.terms };
         let target = 3;
         Object.entries(errs).forEach(([k, v]) => {
           const m = Array.isArray(v) ? v[0] : String(v);
           if (k === 'slug') { setSlugState('bad', icoBad + m); slugOk = false; target = Math.min(target, 1); }
-          else if (map[k]) { err(map[k], m); target = Math.min(target, ['company_name'].includes(k) ? 1 : ['first_name', 'last_name', 'email', 'password'].includes(k) ? 2 : 3); }
+          else if (map[k]) { err(map[k], m); target = Math.min(target, k === 'company_name' ? 1 : k === 'accept_terms' ? 3 : 2); }
         });
+        if (target < 3) { goto(target); return; }
         msg = Object.values(errs).map((v) => (Array.isArray(v) ? v[0] : v)).join(' ');
-        $('#provErrMsg').textContent = msg;
-        $('#provErr').hidden = false;
-        $('[data-prov-back]').onclick = () => { closeProv(); goto(target); };
-        return;
       }
-      $('#provErrMsg').textContent = msg;
-      $('#provErr').hidden = false;
-      $('[data-prov-back]').onclick = () => closeProv();
+      errBox.textContent = msg;
+      errBox.classList.add('show');
       return;
     }
 
-    await anim;
     const d = (r.data && r.data.data) || {};
-    const url = d.portal_url || `https://${payload.slug}.${APX.tenantDomain}`;
-    const loginUrl = d.login_url || `${url}/login`;
+    if (d.status === 'verify_email') { showMail(d); return; }
+    showReady(d, payload.first_name);
+  });
+
+  /* ----------------------- waiting for the email --------------------- */
+  const resendBtn = $('#resendBtn');
+  const resendMsg = $('#resendMsg');
+  let signupRef = null, waitTimer = null;
+  function waitToResend(seconds) {
+    clearInterval(waitTimer);
+    const until = Date.now() + seconds * 1000;
+    const draw = () => {
+      const left = Math.ceil((until - Date.now()) / 1000);
+      resendBtn.disabled = left > 0;
+      resendBtn.textContent = left > 0 ? t('resendIn', left) : t('resend');
+      if (left <= 0) clearInterval(waitTimer);
+    };
+    draw();
+    waitTimer = setInterval(draw, 500);
+  }
+  function showMail(d) {
+    signupRef = d.ref;
+    $('#mailTo').textContent = d.email;
+    waitToResend(d.resend_after || 60);
+    showProv('mail');
+  }
+  resendBtn.addEventListener('click', async () => {
+    clearInterval(waitTimer);
+    resendBtn.disabled = true;
+    resendBtn.textContent = t('sending');
+    const r = await APX.postJSON('/public/trial-signup/resend', { ref: signupRef, language: APX.lang() });
+    resendMsg.textContent = r.ok ? t('resent') : errText(r);
+    waitToResend(r.ok ? 60 : 10);
+  });
+  $('#changeEmail').addEventListener('click', () => {
+    clearInterval(waitTimer);
+    closeProv();
+    goto(2);
+    els.email.focus();
+    els.email.select();
+  });
+
+  /* --------------------- arrived from the email link ------------------ */
+  const token = (location.hash.match(/^#verify=([\w.-]+)$/) || [])[1];
+  let pending = null;
+  function linkFailed(r) {
+    $('#confirmTitle').textContent = t('badLink');
+    $('#confirmSub').textContent = errText(r);
+    $('#confirmBody').hidden = true;
+    $('#confirmFail').hidden = false;
+    $('#confirmRetry').hidden = r.status === 410;
+    showProv('confirm');
+  }
+  function askForSlug(message, suggestion) {
+    const box = $('#confirmErr');
+    box.textContent = message;
+    box.classList.add('show');
+    $('#cSlugField').hidden = false;
+    if (suggestion) $('#cSlug').value = suggestion;
+    else if (!$('#cSlug').value) $('#cSlug').value = pending.slug;
+  }
+  function drawConfirm() {
+    $('#confirmTitle').textContent = t('confirmH');
+    $('#confirmSub').textContent = t('confirmP', pending.first_name);
+    $('#cCompany').textContent = pending.company_name;
+    $('#cAddr').textContent = `${pending.slug}.${APX.displayDomain}`;
+    $('#cEmail').textContent = pending.email;
+    $('#confirmBody').hidden = false;
+    $('#confirmFail').hidden = true;
+  }
+  async function openLink() {
+    $('#confirmTitle').textContent = t('opening');
+    $('#confirmSub').textContent = '';
+    $('#confirmBody').hidden = true;
+    $('#confirmFail').hidden = true;
+    showProv('confirm');
+    const r = await APX.postJSON('/public/trial-signup/check', { token, language: APX.lang() });
+    if (!r.ok || !r.data || !r.data.data) { linkFailed(r); return; }
+    const d = r.data.data;
+    if (d.language && d.language !== APX.lang()) APX.applyLang(d.language);
+    if (d.status === 'ready') { showReady(d, d.first_name); return; }
+    pending = d;
+    drawConfirm();
+    if (!d.slug_available) askForSlug(t('slugGone'), d.suggestion);
+  }
+  $('#cSlug').addEventListener('input', (e) => {
+    const clean = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+/, '');
+    if (clean !== e.target.value) e.target.value = clean;
+    $('#cAddr').textContent = `${clean}.${APX.displayDomain}`;
+  });
+  $('#confirmRetry').addEventListener('click', openLink);
+  // The link and the form are the same page, so a plain link home would only drop the hash.
+  $('#signAgain').addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname); closeProv(); });
+  $('#confirmBtn').addEventListener('click', async () => {
+    const slug = $('#cSlugField').hidden ? pending.slug : $('#cSlug').value;
+    if (!validSlug(slug)) { askForSlug(t('invalid')); return; }
+    $('#confirmErr').classList.remove('show');
+    openProv(pending.company_name, slug);
+    const signal = { done: false, failed: false };
+    const anim = runSteps(signal);
+    const r = await APX.postJSON('/public/trial-signup/verify', { token, slug, language: APX.lang() });
+    signal.done = true;
+    if (r.ok && r.data && r.data.data) { await anim; showReady(r.data.data, pending.first_name); return; }
+
+    signal.failed = true;
+    await anim;
+    if (r.status === 410) { linkFailed(r); return; }
+    showProv('confirm');
+    if (r.status === 422) { askForSlug(errText(r), r.data && r.data.suggestion); return; }
+    const box = $('#confirmErr');
+    box.textContent = errText(r);
+    box.classList.add('show');
+  });
+
+  function showReady(d, firstName) {
+    const url = d.portal_url || `https://${d.slug}.${APX.tenantDomain}`;
     $('#readyTitle').textContent = t('ready');
-    $('#readySub').textContent = t('welcome', payload.first_name);
+    $('#readySub').textContent = t('welcome', firstName);
     $('#tUrl').textContent = url.replace(/^https?:\/\//, '');
-    $('#tEmail').textContent = d.login_email || payload.email;
+    $('#tEmail').textContent = d.login_email || '';
     const ends = d.trial_ends_at ? new Date(d.trial_ends_at) : new Date(Date.now() + 14 * 864e5);
     $('#tEnds').textContent = ends.toLocaleDateString(APX.lang() === 'ar' ? 'ar' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    $('#openWs').href = loginUrl;
-    prov.classList.add('done');
+    $('#openWs').href = d.login_url || `${url}/login`;
+    showProv('done');
     try { form.reset(); } catch (x) { /* ignore */ }
-  });
+  }
 
   $('[data-copy]').addEventListener('click', async (e) => {
     const txt = 'https://' + $('#tUrl').textContent;
@@ -356,4 +477,5 @@
   const pre = (params.get('slug') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
   if (pre) { els.slug.value = pre; slugTouched = true; checkSlug(); }
   renderPreview();
+  if (token) openLink();
 })();
