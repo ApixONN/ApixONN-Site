@@ -1,0 +1,59 @@
+/* Property page: aubergine, gypsum pink, late sun; blue belongs only to the tenant's deposit. Builds on landing.css (header, forms, footer, scene pinning). */
+:root{--plum:#2b1030;--plum-d:#1b0820;--rose:#f3b7a4;--sun:#ffb27d;--salt:#fbf1ee;--dep:#5b5cf0;--madder:#ffb27d;--saffron:#ffb27d;--paper:#fbf1ee;--bone:#f2dfd9;--ink:#2b1030;--black:#1b0820;--soft:#5f4660}
+html{background:#f3cfc6}
+#loom{transition:opacity .7s}
+
+/* labels: cut like a crystal face */
+.slip,.label{outline:0;max-width:450px;background:var(--plum);color:var(--salt);padding:32px 34px 30px 30px}[dir=rtl] .slip{padding:32px 30px 30px 34px}
+.label{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.flat .slip{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.slip h2,.slip h3{font-size:clamp(36px,3.6vw,54px);margin-bottom:14px;color:var(--rose)}.slip p+p{margin-top:12px}.slip h2+p{margin-top:0}.fine{color:#dcc3d0}
+.btn{background-image:none!important;transition:background-color .18s,color .18s}.btn-solid{background-color:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn-solid:hover,.top .btn:hover,.label .btn:hover{background-color:var(--salt);border-color:var(--salt);color:var(--ink)}
+.label :focus-visible,.slip :focus-visible{outline-color:var(--sun);box-shadow:0 0 0 3px var(--plum-d)}
+fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}legend{padding:0;font-weight:600;font-size:15px;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips label{position:relative}.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.chips span{display:block;border:2px solid #9c7a9b;padding:8px 14px;font-size:15px;line-height:1.35;font-weight:500}.chips input:checked+span{background:var(--rose);border-color:var(--rose);color:var(--ink)}.chips input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}.flat .slip fieldset{display:none}
+
+/* header, menu, footer */
+.top .logo{background:var(--plum)}.top .links a:hover,.top .lang:hover{background:var(--rose)}.menu{background:var(--plum)}.menu .btn{background-color:var(--sun);border-color:var(--sun)}.foot{background:var(--plum-d)}.foot .logo img{height:40px}
+
+/* chapters: shards along a vein */
+.vein{width:24px;background:none;filter:drop-shadow(0 0 1px rgba(251,241,238,.85))}.vein::before{content:"";position:absolute;inset-block:0;inset-inline-start:11px;width:2px;background:rgba(43,16,48,.45)}.vein .wove{inset-inline:10px auto;width:4px;background:var(--plum)}[dir=rtl] .vein .wove{left:auto;right:10px}
+.vein a{inset-inline-start:3px}.vein a::before{width:18px!important;height:18px!important;border:0!important;clip-path:polygon(50% 0,100% 38%,72% 100%,28% 100%,0 38%);background:var(--plum)!important}.vein a[aria-current]::before{background:#ff8a5c!important;scale:1.35}
+.vein a span{background:var(--plum-d);visibility:visible;opacity:0;pointer-events:none}.vein a:is(:hover,:focus-visible) span{opacity:1}
+
+/* scenes */
+.scene.hero{height:270vh}.scene.doors{height:330vh}.scene.lease{height:280vh}.scene.cheques{height:620vh}.scene.deposit{height:320vh}.scene.repair{height:350vh}.scene.books{height:560vh}.scene.claim{height:240vh}
+.scene .hold{align-items:flex-end;justify-content:flex-start;overflow:clip}.scene .hold>.slip{position:absolute;bottom:clamp(24px,5vh,56px);inset-inline-start:var(--gut)}
+.hero .intro{max-width:min(600px,46vw)}.hero .hold h1,.live .hero h1,.flat .hero h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font:600 clamp(68px,10.4vw,178px)/.80 var(--disp);color:var(--plum)}html[lang=ar] .hero .hold h1{line-height:1.02;font-size:clamp(52px,7.4vw,124px)}
+.intro p{font-size:19px;max-width:50ch;margin-block:24px 24px;color:var(--plum)}.intro .acts{display:flex;flex-wrap:wrap;gap:12px}.intro .btn-solid{background-color:var(--plum);border-color:var(--plum);color:var(--salt)}.intro .btn:not(.btn-solid){border-color:var(--plum);color:var(--plum)}.intro .btn:not(.btn-solid):hover{background-color:var(--plum);color:var(--salt)}.intro .btn-solid:hover{background-color:#6b2a55;border-color:#6b2a55;color:var(--salt)}
+.hero .hold::before{opacity:var(--veil,1);content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.live .hero .hold::before{background:linear-gradient(90deg,rgba(252,226,217,.80),rgba(252,226,217,.52) 34%,transparent 56%)}.live[dir=rtl] .hero .hold::before{background:linear-gradient(270deg,rgba(252,226,217,.80),rgba(252,226,217,.52) 34%,transparent 56%)}
+.books .hold>.slip{max-width:400px}
+.pin{position:absolute;left:0;top:0;background:var(--sun);color:var(--ink);font:600 24px/1 var(--disp);padding:7px 14px 8px;opacity:0;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}.pin.on{opacity:1;transition:opacity .25s}#pinDown{background:#d61f4a;color:#fff}.flat .pin{display:none}
+
+/* what gets booked */
+.solid h2{font-size:clamp(46px,6.2vw,96px)}.ledger{background:var(--salt)}.ledger header{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 48px;align-items:end;margin-bottom:44px}.ledger header p{font-size:19px;max-width:38ch}
+.ledger table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:17px;line-height:1.4}.ledger :is(th,td){text-align:start;vertical-align:baseline;padding:17px 14px;border-bottom:1px solid #dcc3bf;font-weight:400}.ledger tr>:first-child{padding-inline-start:0;width:40%}
+.ledger thead th{font:600 26px/1.1 var(--disp);border-bottom:3px solid var(--plum)}.ledger tbody th{font-weight:600}.ledger small{display:none}.ledger .nil{color:var(--soft)}
+.more{background:var(--plum);color:var(--salt)}.more h2{color:var(--rose)}.more ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 44px;margin-top:64px}.more h3{font-size:34px;margin-bottom:10px;color:var(--sun)}.more p{max-width:36ch}
+.faq{background:var(--bone)}.faq .wrap{display:block}.faq dl{margin:48px 0 0}.faq dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 48px;padding:24px 0;border-top:1px solid rgba(43,16,48,.3)}.faq dt{font:600 clamp(26px,2.5vw,36px)/1.05 var(--disp)}html[lang=ar] .faq dt{line-height:1.25}.faq dd{margin:0;font-size:18px;max-width:50ch}
+.claim .label{max-width:700px;margin-inline:auto}.claim .hold{justify-content:center}.claim h2{color:var(--rose)}.label .addr{color:var(--ink);border-color:var(--salt)}
+
+/* no 3D: stills, in normal flow */
+.flat .hold::before{background:var(--w) center/cover!important}.flat .hold>:is(.slip,.label,.intro){position:static!important}.flat .books .hold,.flat .cheques .hold{align-items:flex-end}
+.flat #hero.hero{--w:url(posters/r-hero-w.webp);--t:url(posters/r-hero-t.webp)}.flat #doors.doors{--w:url(posters/r-doors-w.webp);--t:url(posters/r-doors-t.webp)}.flat #lease.lease{--w:url(posters/r-lease-w.webp);--t:url(posters/r-lease-t.webp)}.flat #cheques.cheques{--w:url(posters/r-cheques-w.webp);--t:url(posters/r-cheques-t.webp)}.flat #deposit.deposit{--w:url(posters/r-deposit-w.webp);--t:url(posters/r-deposit-t.webp)}.flat #repair.repair{--w:url(posters/r-repair-w.webp);--t:url(posters/r-repair-t.webp)}.flat #books.books{--w:url(posters/r-books-w.webp);--t:url(posters/r-books-t.webp)}.flat #claim.claim{--w:url(posters/r-claim-w.webp);--t:url(posters/r-claim-t.webp)}
+.flat[dir=rtl] #hero.hero>.hold::before{transform:scaleX(-1)}.flat[dir=rtl] #claim>.hold::before{transform:none}.flat[dir=rtl] #cheques>.hold::before{transform:none!important}.flat[dir=rtl] #cheques.cheques{--w:url(posters/r-cheques-ar-w.webp);--t:url(posters/r-cheques-ar-t.webp)}
+.flat #hero.hero .hold.hold::before{background:linear-gradient(90deg,rgba(252,226,217,.85),rgba(252,226,217,.55) 36%,transparent 60%),var(--w) center/cover!important}
+@media (max-aspect-ratio:4/5){.flat .hold::before{background-image:var(--t)!important}.flat #hero.hero .hold.hold::before{background-image:linear-gradient(to top,rgba(252,226,217,.94) 34%,transparent 66%),var(--t)!important}}
+
+@media (min-width:821px) and (max-width:1300px){.live .slip{max-width:36vw}.slip h2,.slip h3{font-size:36px}.live .books .slip{max-width:360px}}
+@media (max-width:960px){.more ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+.vein{width:8px}.vein::before,.vein .wove{inset-inline-start:3px}[dir=rtl] .vein .wove{right:3px}
+.slip,.label,[dir=rtl] .slip{padding:20px 22px 22px}.hero .hold{justify-content:flex-end}.hero .intro{max-width:none;width:100%}.hero .hold h1,.live .hero h1,.flat .hero h1{font-size:clamp(58px,20vw,120px)}html[lang=ar] .hero .hold h1{font-size:clamp(44px,14vw,84px)}.intro p{font-size:16.5px;margin-block:16px 18px}.intro .btn{flex:1 1 auto}
+.live .hero .hold.hold::before{background:linear-gradient(to top,rgba(252,226,217,.94) 34%,rgba(252,226,217,.5) 52%,transparent 66%)}
+.scene .hold>.slip,[dir=rtl] .scene .hold>.slip,.live .books .slip{inset-inline:22px 18px;bottom:18px;max-width:none}.slip h2,.slip h3{font-size:33px;margin-bottom:9px}.slip p+p{margin-top:8px}.slip p{font-size:15.5px;line-height:1.5}fieldset{margin-top:14px}.chips span{padding:7px 11px;font-size:14px}.pin{font-size:19px;padding:5px 10px 6px}
+.ledger header{grid-template-columns:minmax(0,1fr)}.ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ledger tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-bottom:1px solid #dcc3bf;padding:14px 0}.ledger :is(th,td),.ledger tr>:first-child{display:block;width:auto;border:0;padding:3px 0}.ledger tbody th,.ledger .nil{grid-column:1/-1}.ledger small{display:block;font-size:13px;color:var(--soft)}
+.more ul{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}.faq dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-height:740px) and (min-width:821px){.slip,.label,[dir=rtl] .slip{padding-block:22px 20px}.slip h2,.slip h3{font-size:34px}}

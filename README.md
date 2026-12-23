@@ -51,6 +51,10 @@ One voyage of a Gulf trading dhow is one year in the books: load the cargo (quot
 
 Every claim was checked against the ERP code on 2026-12-23. Don't add bank feeds, live exchange rates, e-invoicing, tax filing or automatic closing: the ERP does not do them, and "Before you sail" says so where it matters.
 
+## The property page
+
+`property.html`: a desert rose crystal, where each blade is a home or a shop. Files: `assets/property.css/js`, and `assets/rose.js` built from `src/rose.js` and `src/rose-track.js` (camera marks). The crystal grows, one home is let, its cheques are laid out and one bounces, the deposit is sealed in water, a crack is repaired, then rain turns the salt flat into a mirror: rent above, cost below. Blue is used only for the deposit. The page says rent invoices are drafted with one click, not sent on their own, and names no plan, because no plan includes Property by default. Change those lines if the ERP changes.
+
 ## Editing
 
 Change English in the HTML and the same key in the `AR` object in `assets/site.js` (comparison page: the block at the top of `assets/compare.js`). Raise the `?v=` number wherever a changed CSS or JS file is linked (`assets/loom.js` is linked from `assets/landing.js`). Prices load live from the console; the numbers in the HTML are the fallback.
