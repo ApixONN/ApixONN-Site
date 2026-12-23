@@ -12,6 +12,7 @@ pricing.html          Prices: a third 3D page, "Pay by the palm"
 finance.html          Finance module: a fourth 3D page, "Books on an even keel"
 property.html         Property management: a 3D page, "Let it grow"
 stock.html            Stock and purchasing: a fifth 3D page, "Every pot accounted for"
+projects.html         Projects: a 3D page, "Build it like a wind tower"
 privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
 sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
@@ -25,6 +26,8 @@ assets/finance.css/js  Finance page only, on top of landing.css: styles, its Ara
 assets/dhow.js        Built from src/dhow.js and src/dhow-track.js (camera marks)
 assets/stock.css/js   Stock page only, on top of landing.css: styles, its Arabic text, scene timing
 assets/souq.js        Built from src/souq.js and src/souq-track.js (camera marks)
+assets/projects.css/js  Projects page only, on top of landing.css: styles, its Arabic text, labels tied to the scene
+assets/barjeel.js     Built from src/barjeel.js and src/barjeel-track.js (camera marks)
 assets/logo/          Official logos. "light" files are for dark backgrounds, "dark" files for light ones
 assets/posters/       Stills of each scene, for devices without 3D
 assets/start-cloth.css  The trial page's colours, on top of site.css and start.css
@@ -62,6 +65,10 @@ Every claim was checked against the ERP code on 2026-12-23. Don't add bank feeds
 ## The stock page
 
 A Gulf souq wakes up, lane by lane, and the visitor follows one set of coffee pots through it: 10 already in the store, 32 ordered, 2 refused, 30 taken in. The numbers must keep adding up from scene to scene: 10 at QAR 60 and 30 at QAR 80 average 75; QAR 200 of freight makes it 80; 40 pots are worth QAR 3,200; 12 move to the second store; the count finds one missing; an invoice takes 6. Pot positions are in `LAY` and camera marks in `src/souq-track.js` (portrait screens use the `tall` values). The page has its own Arabic stills (`k-*-ar-*.webp`), because the signs carry text and can't be mirrored. Only claim what the ERP does: one average cost per company, shelf labels without quantities, no batch or serial numbers.
+
+## The projects page
+
+A barjeel is a Gulf wind tower. It comes apart into its stones, the stones lie down as a timeline, are set back as approved hours, are measured against a cord (the budget), pay level by level, and at the top the wind arrives (the profit). The sky stays hot until then and cool after. The loads on the baskets are `LOADS` in `src/barjeel-track.js` and `LOAD` in `assets/projects.js`: keep them the same. Names and figures are examples and the page says so. Not claimed, because the ERP doesn't do it: leave changing who is free, spending blocked over budget, late-task reminders, project templates, files or client access.
 
 ## Editing
 
