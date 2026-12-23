@@ -1,0 +1,65 @@
+/* People and payroll page: plum night, moonlight, lamp flame. Builds on landing.css (header, forms, footer, scene pinning). */
+:root{--night:#1d1130;--deep:#120a20;--ivory:#f8ecd8;--flame:#ff8a3c;--moon:#f3dfb8;--sand:#e7b48c;--rose:#c98a7c;--madder:#ff8a3c;--saffron:#ff8a3c;--paper:#f8ecd8;--bone:#efd9bd;--ink:#1d1130;--black:#120a20;--soft:#5d4a5c}
+html{background:#3b2140}
+#loom{transition:opacity .7s}
+h1,h2,h3,.big,.day{font-variation-settings:"ELSH" 2}
+
+/* labels: a piece of the night, with the moon of that day */
+.slip,.label{outline:0;max-width:440px;background:var(--night);color:var(--ivory);padding:28px 30px 28px;border-radius:3px 34px 3px 3px}[dir=rtl] :is(.slip,.label){border-radius:34px 3px 3px 3px}
+.slip h2{font-size:clamp(38px,3.9vw,60px);margin-bottom:12px}.slip p{font-size:16.5px}.fine{color:#d8c6cf}
+.day{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--moon);margin-bottom:14px!important;line-height:1}
+.moon{width:26px;height:26px;flex:none}.moon circle{fill:#392549;stroke:#8d7595;stroke-width:.8}.moon path{fill:var(--moon)}[dir=rtl] .moon{transform:scaleX(-1)}
+.btn{background-image:none!important;border-radius:4px;transition:background-color .18s,color .18s}.btn-solid{background-color:var(--flame);border-color:var(--flame);color:var(--deep)}
+:is(.slip,.label,.intro,.top) .btn:hover{background-color:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+:is(.label,.slip,.intro) :focus-visible{outline-color:var(--flame);box-shadow:0 0 0 3px var(--deep)}
+.rule{margin-top:12px;color:#dccbd3}.big{font:600 clamp(36px,3.1vw,48px)/1.1 var(--body)!important;letter-spacing:-.02em;color:var(--flame);margin-top:14px}html[lang=ar] .big{letter-spacing:0;line-height:1.3!important}
+
+/* header and footer */
+.top .logo{background:var(--night);padding:0 16px!important}.logo img{width:auto;height:30px}.top .btn-solid{border-radius:0}.top .links a:hover,.top .lang:hover{background:var(--sand)}
+.menu{background:var(--night)}.menu .btn{background-color:var(--flame);border-color:var(--flame)}.foot{background:var(--deep)}.foot .logo img{height:40px}
+
+/* chapters: the month, moon by moon */
+.moons{width:30px;background:none}.moons::before{content:"";position:absolute;inset-block:0;inset-inline-start:14px;width:2px;background:rgba(248,236,216,.22)}.moons .wove{inset-inline:14px auto;width:2px;background:var(--flame)}[dir=rtl] .moons .wove{left:auto;right:14px}
+.moons a{inset-inline-start:5px;width:auto}.moons a::before{display:none}.moons .moon{width:20px;height:20px;transition:scale .2s}.moons .moon circle{stroke:var(--moon);fill:var(--deep)}.moons a[aria-current] .moon{scale:1.45}
+.moons a span{background:var(--deep);color:var(--ivory);opacity:0;pointer-events:none;margin-inline-start:9px}.moons a:is(:hover,:focus-visible) span{opacity:1}
+
+/* scenes */
+.scene.hero{height:250vh}.scene.join{height:290vh}.scene:is(#join,#tracks,#lamps,#arrive){height:290vh}.scene#fires{height:350vh}.scene#stars{height:330vh}.scene#camp{height:310vh}.scene#load{height:470vh}.scene#cairn{height:290vh}.scene.claim{height:240vh}
+.scene .hold{align-items:flex-end;justify-content:flex-start;overflow:clip}.scene.end .hold{justify-content:flex-end}
+.hero.hero .hold{align-items:flex-start}.hero .intro{max-width:min(860px,64vw);color:var(--ivory);margin-top:7vh}.hero .hold h1,.live .hero h1,.flat .hero h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font:600 clamp(64px,9.4vw,168px)/.82 var(--disp);color:var(--ivory)}html[lang=ar] .hero .hold h1{line-height:1.05;font-size:clamp(54px,7.8vw,136px)}
+.intro p{font-size:19px;max-width:50ch;margin-block:22px 24px}.intro .acts{display:flex;flex-wrap:wrap;gap:12px}.intro .btn:not(.btn-solid){border-color:var(--ivory);color:var(--ivory)}
+.hero .hold::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}.live .hero .hold::before{background:linear-gradient(100deg,rgba(24,13,42,.62),rgba(24,13,42,.30) 42%,transparent 66%)}.live[dir=rtl] .hero .hold::before{background:linear-gradient(-100deg,rgba(24,13,42,.62),rgba(24,13,42,.30) 42%,transparent 66%)}
+
+/* pinned to things in the scene */
+.pins.pins{position:absolute;inset:0;pointer-events:none;overflow:clip}.pins li{position:absolute;left:0;top:0;background:var(--ivory);color:var(--ink);font:600 clamp(14px,1.1vw,17px)/1.2 var(--body);padding:6px 11px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .25s;will-change:transform}.pins li.on{opacity:1}.pins li.hot{background:var(--flame);color:var(--deep)}.pins li.off{background:#7a3a5e;color:#fff}
+
+/* controls */
+fieldset{border:0;margin:16px 0 0;padding:0;min-width:0}.lg{font-size:15px;font-weight:600;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips label{position:relative}.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.chips span{display:block;border:2px solid #8d7595;border-radius:4px;padding:8px 13px;font-size:15px;line-height:1.3;font-weight:500}.chips input:checked+span{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}.chips input:focus-visible+span{outline:3px solid var(--flame);outline-offset:2px}
+.range{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:16px;font-size:15px;font-weight:600}.range output{font:600 30px/1 var(--body)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--sand),var(--sand)) 0 50%/var(--f,37%) 5px no-repeat,linear-gradient(#5b4468,#5b4468) 0 50%/100% 5px no-repeat;cursor:grab}[dir=rtl] input[type=range]{background-position:100% 50%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:24px;border-radius:50%;background:var(--flame);border:3px solid var(--ivory)}input[type=range]::-moz-range-thumb{box-sizing:border-box;width:34px;height:24px;border-radius:50%;background:var(--flame);border:3px solid var(--ivory)}
+
+/* what each plan includes */
+.solid h2{font-size:clamp(46px,6.2vw,96px)}.tbl{background:var(--bone)}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;margin-top:56px}.two .moon{width:64px;height:64px;margin-bottom:18px}.two .moon circle{fill:var(--night);stroke:var(--night)}.two h3{font-size:clamp(32px,3vw,46px);padding-bottom:16px;border-bottom:3px solid var(--night)}.two li{padding:14px 0;border-bottom:1px solid #cdae95;font-size:18px}.note{margin-top:32px}.note a{font-weight:600}
+.faq{background:var(--night);color:var(--ivory)}.faq .wrap{display:block}.faq dl{margin:52px 0 0}.faq dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 48px;padding:24px 0;border-top:1px solid rgba(248,236,216,.28)}.faq dt{font:600 clamp(26px,2.5vw,36px)/1.05 var(--disp)}html[lang=ar] .faq dt{line-height:1.25}.faq dd{margin:0;font-size:18px;max-width:50ch}
+.claim .label{max-width:700px;margin-inline:auto}.label .addr{color:var(--ink);border-color:var(--ivory)}.label .btn-solid{border-color:var(--flame)}.scene.claim .hold{justify-content:center}
+
+.js:not(.flat) .scene.over{scroll-margin-top:-90vh}
+/* no 3D: stills, in normal flow */
+.flat .scene.scene,html:not(.js) .scene.scene{height:auto!important}.flat .hold.hold{flex-wrap:nowrap}
+.flat .hold::before{background:var(--w) center/cover!important}.flat .hold>:is(.slip,.label,.intro){position:static!important}.flat .hold{flex-direction:column;align-items:flex-start!important;justify-content:flex-end!important}.flat .end .hold{align-items:flex-end!important}.flat .hero.hero .hold{justify-content:flex-start!important}.flat .claim .hold{align-items:center!important}
+.flat .pins.pins{position:static;display:flex;flex-wrap:wrap;gap:6px;max-width:440px}.flat .pins li{position:static;opacity:1}.flat .pins li.gone{display:none}
+.flat #hero.hero{--w:url(posters/people/hero-w.webp);--t:url(posters/people/hero-t.webp)}.flat #join{--w:url(posters/people/join-w.webp);--t:url(posters/people/join-t.webp)}.flat #tracks{--w:url(posters/people/tracks-w.webp);--t:url(posters/people/tracks-t.webp)}.flat #camp{--w:url(posters/people/camp-w.webp);--t:url(posters/people/camp-t.webp)}.flat #fires{--w:url(posters/people/fires-w.webp);--t:url(posters/people/fires-t.webp)}.flat #lamps{--w:url(posters/people/lamps-w.webp);--t:url(posters/people/lamps-t.webp)}.flat #stars{--w:url(posters/people/stars-w.webp);--t:url(posters/people/stars-t.webp)}.flat #load{--w:url(posters/people/load-w.webp);--t:url(posters/people/load-t.webp)}.flat #arrive{--w:url(posters/people/arrive-w.webp);--t:url(posters/people/arrive-t.webp)}.flat #cairn{--w:url(posters/people/cairn-w.webp);--t:url(posters/people/cairn-t.webp)}.flat #claim.claim{--w:url(posters/people/claim-w.webp);--t:url(posters/people/claim-t.webp)}
+.flat[dir=rtl] #hero.hero>.hold::before{transform:scaleX(-1)}.flat[dir=rtl] #claim>.hold::before{transform:none}
+@media (max-aspect-ratio:4/5){.flat .hold::before{background-image:var(--t)!important}}
+
+@media (min-width:821px) and (max-width:1300px){.live .slip{max-width:36vw;padding-inline:22px}.slip h2{font-size:36px}}
+@media (max-width:820px){
+.moons{width:8px}.moons::before,.moons .wove{inset-inline-start:3px}[dir=rtl] .moons .wove{right:3px}
+.live .hero.hero .hold.hold::before{background:linear-gradient(rgba(24,13,42,.62),rgba(24,13,42,.34) 48%,transparent 72%)}
+.slip,.label{padding:18px 20px}.hero.hero .hold{justify-content:flex-start;align-items:flex-start}.hero .intro{max-width:none;margin-top:3vh}.hero .hold h1,.live .hero h1,.flat .hero h1{font-size:clamp(58px,19vw,120px)}html[lang=ar] .hero .hold h1{font-size:clamp(46px,15vw,92px)}.intro p{font-size:16.5px;margin-block:14px 16px}.intro .btn{flex:1 1 auto}
+.scene .hold>.slip{width:auto;max-width:none;flex:1}.slip h2{font-size:34px;margin-bottom:8px}.slip p{font-size:15.5px;line-height:1.55}.day{margin-bottom:8px!important}.big{font-size:32px!important;margin-top:8px}.rule{margin-top:8px}fieldset{margin-top:10px}.chips span{padding:7px 11px;font-size:14px}.range{margin-top:8px}.pins li{font-size:13.5px;padding:4px 8px}
+.flat .scene .hold>.slip{flex:none;width:100%}
+.two{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:36px}.faq dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-height:740px) and (min-width:821px){.slip,.label{padding-block:20px 18px}.slip h2{font-size:34px}.big{font-size:34px!important;margin-top:8px}.slip p{font-size:15.5px}.rule{margin-top:8px}}

@@ -70,6 +70,12 @@ A Gulf souq wakes up, lane by lane, and the visitor follows one set of coffee po
 
 A barjeel is a Gulf wind tower. It comes apart into its stones, the stones lie down as a timeline, are set back as approved hours, are measured against a cord (the budget), pay level by level, and at the top the wind arrives (the profit). The sky stays hot until then and cool after. The loads on the baskets are `LOADS` in `src/barjeel-track.js` and `LOAD` in `assets/projects.js`: keep them the same. Names and figures are examples and the page says so. Not claimed, because the ERP doesn't do it: leave changing who is free, spending blocked over budget, late-task reminders, project templates, files or client access.
 
+## The people and payroll page
+
+A caravan walks one month across the desert, from the new moon to pay day; the moon on screen and in the chapter list shows the day. Each scene is one part of People and Payroll: joining, attendance, leave, approvals, the portal, KPIs, the payslip, pay day, end of service. `people.html` is the page, `assets/people.css` and `assets/people.js` are its styles, controls and Arabic text, and `src/caravan*.js` builds to `assets/caravan.js` (use `caravan` in place of `loom` below). Camera and story timing are in `src/caravan-track.js`; the camels, riders and stars are all made in code. Stills for the version without 3D are in `assets/posters/people/`.
+
+The leave rule counts (4, 5, 6, 7 days) and the payslip lines per country must match the ERP. Payroll starts at the Business plan; check the plan lists against the pricing page before changing them.
+
 ## Editing
 
 Change English in the HTML and the same key in the `AR` object in `assets/site.js` (comparison page: the block at the top of `assets/compare.js`; stock page: `assets/stock.js`). Raise the `?v=` number wherever a changed CSS or JS file is linked (`assets/loom.js` is linked from `assets/landing.js`). Prices load live from the console; the numbers in the HTML are the fallback.
