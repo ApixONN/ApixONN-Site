@@ -55,25 +55,25 @@
     's.h': 'والآن، شُدّ الخيوط.',
     's.p': 'دخول واحد، وقاعدة بيانات واحدة، ودفاتر واحدة. كل الأقسام مشدودة على النول نفسه، فما يمرّ بأحدها يمرّ بها جميعًا.',
     'sh.h': 'مرِّر ساعة عمل واحدة.',
-    'sh.p': 'الخيط الأزرق ساعة عمل. اتبعه عبر ستة أقسام. الشاشات من النظام الحقيقي، أما الشركة التي فيها فمن خيالنا.',
+    'sh.p': 'الخيط الأزرق ساعة عمل. راقب ما تصير إليه في كل قسم تعبره.',
     'st1.m': 'الأفراد',
     'st1.h': 'مريم تسجّل أسبوعها.',
-    'st1.p': 'أربعون ساعة على مشروع «أتمتة المطالبات»، تسعٌ منها يوم الأحد. تُدخلها بنفسها من الهاتف أو المكتب.',
+    'st1.p': 'أربعون ساعة على مشروع واحد، تسعٌ منها يوم الأحد.',
     'st2.m': 'الموافقات',
     'st2.h': 'مديرها يعتمده.',
-    'st2.p': 'تسير الموافقات في المسار الذي ترسمه أنت. لا أحد يعتمد طلبه بنفسه، وإذا غاب المسؤول ناب عنه من فوّضه.',
+    'st2.p': 'تسير الموافقات في المسار الذي ترسمه أنت، ولا أحد يعتمد طلبه بنفسه.',
     'st3.m': 'المشاريع',
     'st3.h': 'المشروع يشعر به.',
-    'st3.p': 'تصل ساعاتها إلى المشروع بتكلفتها الفعلية. المفوتر والمحصَّل والمصروف والمتبقي في صفحة واحدة، مع تنبيه إن تأخر العميل في السداد.',
+    'st3.p': 'تُحمَّل الساعة عليه بتكلفتها الفعلية.',
     'st4.m': 'المبيعات',
     'st4.h': 'العميل يستلم فاتورته.',
-    'st4.p': 'تنتقل الساعات المعتمدة إلى الفاتورة مباشرة. وما فُوتر منها يُعلَّم، فلا يُحاسَب عليه العميل مرتين.',
+    'st4.p': 'تدخل الساعة نفسها في الفاتورة، مرة واحدة لا غير.',
     'st5.m': 'الرواتب',
     'st5.h': 'مريم تستلم راتبها.',
-    'st5.p': 'قسيمة أكتوبر: الراتب والسكن والنقل وإحدى عشرة ساعة إضافية، جاهزة للتنزيل بصيغة PDF.',
+    'st5.p': 'وهي في قسيمة راتبها أيضًا، ومعها العمل الإضافي.',
     'st6.m': 'المالية',
     'st6.h': 'والدفاتر تعرف مسبقًا.',
-    'st6.p': 'رواتب أكتوبر تُرحِّل قيدها بنفسها: <bdi>936,097.68</bdi> ر.ق عمالة مشاريع، و<bdi>1,067,298.49</bdi> ر.ق رواتب. الساعات المعتمدة هي التي قسّمتها، ولم يكتبها أحد.',
+    'st6.p': 'ترحّل الرواتب قيدها بنفسها، مقسومًا بحسب الساعات المعتمدة. لم يكتبه أحد.',
     'd.h': 'خيط فوق، وخيط تحت.',
     'd.p': 'هذا هو النسيج، وهذه هي المحاسبة أيضًا. كل قيد يمرّ فوق حساب وتحت آخر، مدينًا ودائنًا، ولا يُرحَّل حتى يتساويا.',
     'd.dr': 'مدين',
@@ -81,7 +81,6 @@
     'd.en': 'قيدك',
     'p.h': 'ابتعد قليلًا، تَرَ الدفاتر صورة.',
     'p.p': 'سبعة أشهر من شركتنا التجريبية. كلّف أبريل ومايو أكثر مما أدخلا، ثم انقلب الحال في يونيو. وهذا خبر تريده في يونيو، لا في يناير.',
-    'p.b': 'افتح قائمة الدخل',
     'p.k1': 'المفوتر',
     'p.k2': 'التكلفة',
     'p.cap': 'الشركة التجريبية، مليون ريال قطري، من أبريل إلى أكتوبر ٢٠٢٦',
@@ -104,8 +103,8 @@
     'm6.p': 'مسارات متعددة الخطوات مع التفويض، للإجازات والمصروفات والدوام والفواتير وكل ما يحتاج توقيعًا.',
     'm7.h': 'التقارير',
     'm7.p': 'تقارير المالية والرواتب والمشاريع والأفراد، حسب الشركة أو الفرع أو المشروع أو مركز التكلفة، مطابقة للدفتر.',
-    'po.h': 'موظفوك يجدون الجواب بأنفسهم.',
-    'po.p': 'أرصدة الإجازات وقسائم الرواتب والطلبات والدوام والمستندات، على أي هاتف لديهم. ويستعيد قسم الموارد البشرية وقته.',
+    'po.h': 'لكلٍّ طرف من الخيط.',
+    'po.p': 'الإجازات والقسائم والطلبات والمستندات، من أي هاتف لديهم. شدّة واحدة، فيشعر بها الشخص المناسب.',
     'po.a': 'دليل بوابة الموظف',
     'gu.h': 'يُقرأ من الجهتين.',
     'gu.p': 'يمضي المكّوك من اليمين إلى اليسار ثم يعود. وكذلك ApixONN: بنيناه في قطر، بالعربية والإنجليزية منذ الشاشة الأولى، لشركات تعمل بهما معًا.',
@@ -123,7 +122,7 @@
     'g5.p': 'لكل شركة عملتها وحساباتها وهويتها، في مساحة عمل واحدة.',
     'ct.h': 'عُقَد لا تنحلّ.',
     'c0.h': 'ما رُحِّل لا يُعدَّل',
-    'c0.p': 'لا يمكن تغيير قيد مُرحَّل. يُصحَّح الخطأ بقيد ثانٍ مرتبط بالأول، ويمكن لأي مراجع تتبّعه.',
+    'c0.p': 'يُصحَّح الخطأ بقيد ثانٍ، لا بتعديل الأول.',
     'c1.h': 'وما أُقفل بقي مُقفلًا',
     'c1.p': 'أقفل الشهر، فلا يتسلل إليه شيء بعد ذلك.',
     'c2.h': 'شخصان دائمًا',
@@ -187,21 +186,37 @@
     'cl.l': 'عنوان مساحة عملك',
     'cl.b': 'ابدأ مجانًا',
     'cl.f': '١٤ يومًا، بكل الوحدات، دون بطاقة ائتمان. نرسل إليك رابطًا بالبريد، وتُنشأ مساحتك حين تفتحه. أو <a href="#demo" data-open-demo>احجز عرضًا</a>.',
-    'dl.sep': 'منتج آخر منّا، مستقل تمامًا',
-    'dl.h2': 'إجابات من مستنداتك، ومعها الصفحة التي تثبتها.',
-    'dl.sub': 'يقرأ دليل كتيباتك وعقودك وجداولك ورسائلك، ويجيب عن أسئلتك بعربية أو إنجليزية واضحة، مع ذكر الصفحة بالتحديد دائمًا.',
-    'dl.f1': 'يذكر الصفحة بالتحديد',
-    'dl.f1s': 'كل إجابة مرتبطة بمصدرها.',
-    'dl.f2': 'عربي وإنجليزي',
-    'dl.f2s': 'اسأل بأيهما يأتك الجواب به.',
-    'dl.f3': 'يحترم الصلاحيات',
-    'dl.f3s': 'لا يرى أحد إجابة من ملف لا يحق له فتحه.',
-    'dl.f4': 'الويب وواتساب',
-    'dl.f4s': 'اسأل من المتصفح أو أرسل رسالة.',
-    'dl.note': 'دليل منتج قائم بذاته، يعمل وحده ومع أي مستندات.',
-    'dl.cta': 'اطلب الوصول إلى دليل',
-    'dl.mail': 'اطرح سؤالًا',
-    'dl.demo': 'محادثة توضيحية',
+    'st1.t': 'ساعة عمل',
+    'st2.t': 'معتمدة',
+    'st3.t': 'تكلفة مشروع',
+    'st4.t': 'بند في فاتورة',
+    'st5.t': 'راتب',
+    'st6.t': 'قيد محاسبي',
+    'w.h': 'كل حدث يعرف أصحابه.',
+    'w0.h': 'ساعة عمل تُنجَز.',
+    'w0.p': 'تشعر بها الأقسام الستة كلها.',
+    'w1.h': 'موظف يأخذ يوم إجازة.',
+    'w1.p': 'الرصيد والمدير وقسيمة الراتب على رأي واحد.',
+    'w2.h': 'أحدهم يحتاج حاسوبًا.',
+    'w2.p': 'يُعتمد مقابل الميزانية، ثم يصل إلى الحسابات.',
+    'w3.h': 'فاتورة تُرسَل.',
+    'w3.p': 'المشروع كسبها، والعميل مدين بها، والدفاتر سجّلت الأمرين.',
+    'k.h': 'المخزون خيوط على رفّ.',
+    'k.p': 'تصل البضاعة مقابل أمر شراء، ولكل قطعة منها قيمة في الدفاتر من تلك اللحظة.',
+    'k2.h': 'اسحب واحدة، تشعر بها الدفاتر.',
+    'k2.p': 'أرسِل الفاتورة فتغادر القطعة الرفّ، ومعها تكلفتها.',
+    't.h': 'والمبنى نسيج أيضًا.',
+    't.p': 'طوابق في اتجاه، ووحدات في الآخر، وفي كل نافذة مضيئة عقد إيجار.',
+    't2.h': 'تعرف أي نافذة توشك أن تنطفئ.',
+    't2.p': 'عقود تقارب نهايتها، وإيجار متأخر، وشيكات حان إيداعها، قبل أن يسأل أحد.',
+    'wh.h': 'نحن ApixONN، من الدوحة.',
+    'wh.p': 'نصنع برمجيات الأعمال لشركات هذه المنطقة، وقد مللنا رؤيتها تَرقع ستة أنظمة معًا. فنسجنا نظامًا واحدًا.',
+    'ch.10': 'من يشعر به',
+    'ch.11': 'المخزون',
+    'ch.12': 'العقارات',
+    'ch.13': 'العُقَد',
+    'ch.14': 'موظفوك',
+    'ch.15': 'من نحن',
     'ft.tag': 'نظام واحد للشركة كلها. صُنع في قطر للخليج.',
     'ft.product': 'ApixONN ERP',
     'ft.cmp': 'المقارنة الكاملة',
@@ -212,16 +227,7 @@
     'ft.contact': 'تواصل',
     'ft.qatar': 'الدوحة، قطر',
     'ft.privacy': 'سياسة الخصوصية',
-    'ft.other': 'منتج مستقل',
     'ft.copy': '© ٢٠٢٦ ApixONN. جميع الحقوق محفوظة.',
-    'z.logged': 'بوابة الموظف وفيها أسبوع من الساعات المعتمدة',
-    'z.approved': 'سجلات الدوام الأسبوعية لـ٦٢ موظفًا وحالة اعتمادها',
-    'z.costed': 'ماليات مشروع: الإيرادات والمحصَّل والتكلفة والهامش',
-    'z.billed': 'فواتير عميل واحد، المدفوع منها والمتأخر',
-    'z.paid': 'قسيمة راتب مريم لشهر أكتوبر وفيها العمل الإضافي',
-    'z.posted': 'قيد رواتب أكتوبر: المدين يساوي الدائن',
-    'z.p-req': 'أرصدة الإجازات والطلبات على الهاتف',
-    'z.p-slip': 'قسائم الرواتب على الهاتف',
     'm.hr': 'الأفراد والرواتب',
     'm.fin': 'المالية',
     'm.proj': 'المشاريع',
@@ -241,7 +247,6 @@
     'dm.okP': 'شكرًا لك، سنتواصل معك خلال يوم عمل واحد لتحديد موعد.',
     'dm.opt': '(اختياري)',
     'dm.phone': 'الهاتف',
-    'dm.product': 'أي منتج؟',
     'dm.size': 'حجم الشركة',
     'dm.sub': '٣٠ دقيقة مع فريقنا، على إجراءات عملك. نرد خلال يوم عمل واحد.',
     'dm.submit': 'اطلب العرض',
@@ -390,81 +395,15 @@
   }));
 
   /* ------------------------------------------------------------------ */
-  /* Dalil demo chat (its own product, its own language toggle)          */
-  /* ------------------------------------------------------------------ */
-  const DL = {
-    en: [
-      { q: 'How many days of annual leave do new hires get?', a: 'New employees accrue <span class="lit">2.5 days per month</span> of annual leave, starting after the 3-month probation.', c: 'Employee Handbook · p.12' },
-      { q: 'What’s the notice period in the Gulf Cables contract?', a: 'Either party may end the agreement with <span class="lit">60 days’ written notice</span>.', c: 'Supply Agreement — Gulf Cables · §14.2 · p.9' },
-    ],
-    ar: [
-      { q: 'كم يوم إجازة سنوية يحصل عليه الموظف الجديد؟', a: 'يستحق الموظف الجديد <span class="lit">٢٫٥ يوم عن كل شهر</span> من الإجازة السنوية، بعد انتهاء فترة التجربة (٣ أشهر).', c: 'دليل الموظف · ص ١٢' },
-      { q: 'ما مدة الإشعار في عقد Gulf Cables؟', a: 'يحق لأي من الطرفين إنهاء الاتفاقية بإشعار كتابي مدته <span class="lit">٦٠ يومًا</span>.', c: 'اتفاقية التوريد — Gulf Cables · البند ١٤٫٢ · ص ٩' },
-    ],
-  };
-  const dlBox = $('#dlmsgs');
-  let dlLang = 'en', dlRun = 0, dlVisible = false;
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const citeIcon = '<svg viewBox="0 0 12 14" fill="currentColor"><path d="M2 0h6l4 4v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm6 1v3h3"/></svg>';
-  async function playDalil() {
-    if (!dlBox) return;
-    const run = ++dlRun;
-    dlBox.dir = dlLang === 'ar' ? 'rtl' : 'ltr';
-    dlBox.innerHTML = '';
-    const script = DL[dlLang];
-    if (reduced) {
-      dlBox.innerHTML = script.map((s) => `<div class="bub q">${s.q}</div><div class="bub a">${s.a}<br><span class="cite">${citeIcon}${s.c}</span></div>`).join('');
-      return;
-    }
-    for (const s of script) {
-      if (run !== dlRun) return;
-      dlBox.insertAdjacentHTML('beforeend', `<div class="bub q" style="animation:fadein .4s">${s.q}</div>`);
-      await wait(500);
-      if (run !== dlRun) return;
-      dlBox.insertAdjacentHTML('beforeend', '<div class="bub a typing"><i></i><i></i><i></i></div>');
-      await wait(1300);
-      if (run !== dlRun) return;
-      dlBox.lastElementChild.remove();
-      dlBox.insertAdjacentHTML('beforeend', `<div class="bub a" style="animation:fadein .5s">${s.a}<br><span class="cite">${citeIcon}${s.c}</span></div>`);
-      await wait(2600);
-    }
-    await wait(3500);
-    if (run === dlRun && dlVisible) playDalil();
-  }
-  $$('[data-dl]').forEach((b) => b.addEventListener('click', () => {
-    dlLang = b.dataset.dl;
-    $$('[data-dl]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    playDalil();
-  }));
-  if (dlBox && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => {
-      const was = dlVisible;
-      dlVisible = en.isIntersecting;
-      if (dlVisible && !was) playDalil();
-    }, { threshold: 0.3 }).observe(dlBox);
-  } else if (dlBox) { dlVisible = true; playDalil(); }
-
-  /* ------------------------------------------------------------------ */
   /* demo request modal                                                  */
   /* ------------------------------------------------------------------ */
   const modal = $('#demo');
   let lastFocus = null;
-  function syncProduct() {
-    if (!modal) return;
-    const p = (modal.querySelector('input[name="product"]:checked') || {}).value;
-    const erp = modal.querySelector('[data-erp-only]');
-    if (erp) erp.hidden = p === 'dalil';
-  }
-  function openDemo(product) {
+  function openDemo() {
     if (!modal) return;
     lastFocus = document.activeElement;
     const form = $('#demoForm'), ok = $('#demoOk');
     if (form && ok && !ok.hidden) { form.hidden = false; ok.hidden = true; form.reset(); }
-    if (product) {
-      const r = modal.querySelector(`input[name="product"][value="${product}"]`);
-      if (r) r.checked = true;
-    }
-    syncProduct();
     setMenu(false);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -481,7 +420,7 @@
   }
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-open-demo]');
-    if (o) { e.preventDefault(); openDemo(o.dataset.product); return; }
+    if (o) { e.preventDefault(); openDemo(); return; }
     if (e.target.closest('[data-close]') || e.target === modal) closeDemo();
   });
   document.addEventListener('keydown', (e) => {
@@ -490,7 +429,6 @@
     else if (mm && mm.classList.contains('open')) setMenu(false);
   });
   if (modal) {
-    modal.addEventListener('change', (e) => { if (e.target.name === 'product') syncProduct(); });
     modal.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab') return;
       const f = $$('button, [href], input:not(.hp), select, textarea', modal).filter((x) => !x.disabled && x.offsetParent !== null);
@@ -553,16 +491,15 @@
       const label = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = `<span class="spinner"></span><span>${window.APX.msg('sending')}</span>`;
-      const product = fd.get('product') || 'erp';
       const payload = {
-        product,
+        product: 'erp',
         name: String(fd.get('name')).trim(),
         email: ev,
         company: String(fd.get('company')).trim(),
         phone: String(fd.get('phone') || '').trim() || undefined,
         company_size: fd.get('company_size') || undefined,
         preferred_date: fd.get('preferred_date') || undefined,
-        interests: product === 'erp' ? fd.getAll('interests') : [],
+        interests: fd.getAll('interests'),
         message: String(fd.get('message') || '').trim() || undefined,
         language: lang,
         website: fd.get('website') || '',
@@ -609,5 +546,4 @@
   try { saved = localStorage.getItem('apx_lang') || 'en'; } catch (e) { /* ignore */ }
   if (saved === 'ar') applyLang('ar');
   else $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en')));
-  if (saved === 'ar' && dlBox) { dlLang = 'ar'; $$('[data-dl]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.dl === 'ar'))); }
 })();

@@ -59,3 +59,15 @@ export function chart(data, { ar = false, span = 150 } = {}) {
   return { cv };
 }
 export const blank = () => ({ cv: sheet()[0] });
+
+/** What each event touches: a blue weft per event, with a lozenge in every department it crosses. */
+export const EVENT_ROWS = [118, 88, 58, 28];
+export function events(list, ar) {
+  const [cv, x] = sheet(); const bw = COLS / 6;
+  list.forEach((on, e) => {
+    const y = EVENT_ROWS[e]; const hit = [0, 1, 2, 3, 4, 5].map((k) => on.includes(ar ? 5 - k : k));
+    for (let i = 0; i < COLS; i++) { const k = Math.min(5, Math.floor(i / bw)); if (hit[k] || i % 6 < 2) { x.fillStyle = '#00f'; x.fillRect(i, y - (hit[k] ? 1 : 0), 1, hit[k] ? 3 : 1); } }
+    hit.forEach((h, k) => { if (!h) return; const cx = Math.round(bw * (k + .5)); for (let j = -9; j <= 9; j++) { const w = 13 - Math.abs(j) * 1.45; if (w <= 0) continue; const c = Math.abs(j) < 9 && w > 4 ? 3 : 0; x.fillStyle = '#f00'; x.fillRect(cx - w, y + j, w * 2, 1); if (c) { x.fillStyle = '#00f'; x.fillRect(cx - w + c, y + j, (w - c) * 2, 1); } } });
+  });
+  return { cv };
+}

@@ -233,7 +233,7 @@ export const HARD_F = /* glsl */ `
 uniform float uMat,uSteel; uniform vec3 uYarn; varying vec3 vN,vW,vL;
 void main(){
   vec3 n=normalize(vN),v=normalize(uCam-vW),r=reflect(-v,n); vec3 c;
-  if(uMat>1.5){                                      // thread on the bobbin
+  if(uMat>2.5){ c=vec3(.012,.008,.007); } else if(uMat>1.5){                                      // thread on the bobbin
     float ph=vL.x*150.; n=normalize(n+vec3(.5*sin(ph),0,0)); c=wool(uYarn*(.7+.5*vn(vec2(ph,vL.y*60.))),n,v,.6+.4*cos(ph)*.5+.2);
   } else if(uMat>.5){                                // brushed steel: a studio softbox and a warm floor
     float br=vn(vec2(vL.y*3.,vL.x*140.+vL.z*90.));

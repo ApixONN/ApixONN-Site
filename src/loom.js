@@ -3,11 +3,12 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, ShaderMaterial, BufferGeometry, InstancedBufferGeometry, BufferAttribute,
   InstancedBufferAttribute, Mesh, PlaneGeometry, BoxGeometry, TorusGeometry, CylinderGeometry, Color, Vector2, Vector3, Vector4, CanvasTexture,
-  NearestFilter, LinearMipmapLinearFilter, LinearFilter, RepeatWrapping, DoubleSide, Group, NoColorSpace,
+  LinearSRGBColorSpace, LinearMipmapLinearFilter, LinearFilter, RepeatWrapping, DoubleSide, Group, NoColorSpace,
 } from 'three';
 import { COMMON, DYE, WARP_V, WARP_F, PATCH_V, PATCH_F, CLOTH_V, CLOTH_F, HARD_V, HARD_F, TRAIL_V, TRAIL_F } from './yarn.glsl.js';
-import { words, bands, chart, blank, COLS, ROWS } from './patterns.js';
+import { words, bands, chart, blank, events, COLS, ROWS } from './patterns.js';
 import { TRACK, CHANNELS } from './track.js';
+import { creel, tower, knot, people, banner, wipe } from './sets.js';
 
 const N = COLS, PITCH = .1, W = N * PITCH, L = ROWS * PITCH, H = 8.6;
 const lin = (h) => { const c = new Color(h); return new Vector3(c.r, c.g, c.b); };
@@ -42,6 +43,7 @@ export function createLoom(canvas, opt) {
   let dir = opt.dir || 1;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false });
   if (!renderer.capabilities.isWebGL2) throw new Error('webgl2');
+  renderer.outputColorSpace = LinearSRGBColorSpace;          // the shaders write finished colour themselves
   const scene = new Scene(), cam = new PerspectiveCamera(40, 1, .02, 260);
 
   /* ---- shared studio ---- */
@@ -105,6 +107,10 @@ export function createLoom(canvas, opt) {
   const patchM = mat(PATCH_V, PATCH_F, { uR: { value: .036 }, uPitch: { value: .16 }, uSpan: { value: PW * .16 }, uOpen: { value: 0 }, uDraw: { value: 0 }, uHero: { value: 0 }, uDr: { value: lin(YARN.saffron) }, uCr: { value: lin(YARN.bone) }, uWeft: { value: lin(YARN.madder) }, uEntry: { value: lin(YARN.indigo) } });
   const patch = add(new Mesh(pg, patchM)); patch.visible = false;
 
+  /* ---- the other sets ---- */
+  const kit = { scene, mat, add, tube, inst, solid, cloth, lite, ink: lin(YARN.indigo), renderer, inks, lin, cols: COLS, rows: ROWS };
+  const setC = creel(kit), setT = tower(kit), setK = knot(kit), setP = people(kit), setB = banner(kit), over = wipe(kit);
+
   /* ---- patterns ---- */
   const T = {}; let portrait = false;
   const store = (k, p) => { if (T[k]) T[k].t.dispose(); T[k] = { ...p, t: tex(p.cv) }; };
@@ -113,23 +119,28 @@ export function createLoom(canvas, opt) {
     const ar = dir < 0; const v = head[portrait ? 'tall' : 'wide'];
     store('head', words(v, { width: portrait ? (ar ? 64 : 74) : ar ? 92 : 122, top: portrait ? 14 : ar ? 26 : 22, bottom: portrait ? 40 : 34, max: portrait ? 34 : 60, ar }));
     store('chart', chart(opt.months, { ar, span: portrait ? 78 : 118 }));
-    if (!T.bands) { store('bands', bands()); store('blank', blank()); cB.uniforms.uPat.value = T.bands.t; cB.uniforms.uPatSize.value.set(220, 120); }
+    if (!T.bands) { store('bands', bands()); store('blank', blank()); cB.uniforms.uPat.value = T.bands.t; cB.uniforms.uPatSize.value.set(220, 120); setC.floor.uniforms.uPat.value = T.bands.t; setC.floor.uniforms.uPatSize.value.set(220, 120); setB.rest.forEach((m) => { m.uniforms.uPat.value = T.bands.t; m.uniforms.uPatSize.value.set(220, 120); }); }
+    store('events', events(opt.events, ar));
+    store('mark', words(['ApixONN'], { width: 176, top: 30, bottom: 34, max: 70 })); setB.main.uniforms.uPat.value = T.mark.t;
     weaveName(nameText);
   }
   /* on a narrow cloth a long name breaks at the hyphen nearest its middle */
   const split = (s) => { if (!portrait || s.length < 9) return [s]; const c = [...s].map((ch, i) => (ch === '-' ? i : -1)).filter((i) => i > 0 && i < s.length - 1); if (!c.length) return [s]; const m = c.sort((a, b) => Math.abs(a - s.length / 2) - Math.abs(b - s.length / 2))[0]; return [s.slice(0, m + 1), s.slice(m + 1)]; };
-  function weaveName(s) { nameText = s || 'your-company'; store('name', words(split(nameText), { width: portrait ? 50 : 92, top: portrait ? 30 : 40, bottom: 40, max: 40, weight: 600 })); if (now === 'name') cA.uniforms.uPat.value = T.name.t; }
-  let now = '';
+  function weaveName(s) { nameText = s || 'your-company'; store('name', words(split(nameText), { width: portrait ? 50 : 92, top: portrait ? 30 : 40, bottom: 40, max: 40, weight: 600 })); }
 
   /* ---- track ---- */
-  let keys = [], curves = {}, scroll = 0, cur = null;
+  let keys = [], segs = [], vh = 800, scroll = 0, cur = null;
   function layout(resolve) {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; const wasP = portrait; portrait = w / h < .8;
     const cap = lite ? 1.5 : 1.75; dpr = Math.min(devicePixelRatio || 1, cap) * quality; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h;
-    keys = TRACK.map((k) => ({ ...k, ...(portrait && k.tall ? k.tall : {}), y: resolve(k.at[0], k.at[1]) })).filter((k) => k.y != null).sort((a, b) => a.y - b.y);
-    let prev = {}; keys.forEach((k) => { const c = lin(k.bg || prev.bg || '#d9d2c4'); k.bg = k.bg || prev.bg; k.set = k.set || prev.set; k.pat = k.pat || prev.pat; k.br = c.x; k.bgG = c.y; k.bb = c.z; for (const ch in CHANNELS) if (k[ch] == null) k[ch] = prev[ch] ?? CHANNELS[ch]; prev = k; });
-    const xs = keys.map((k) => k.y);
-    curves = {}; [...Object.keys(CHANNELS), 'br', 'bgG', 'bb'].forEach((ch) => { curves[ch] = track(xs, keys.map((k) => k[ch])); });
+    keys = TRACK.map((k) => ({ ...k, ...(portrait && k.tall ? k.tall : {}), y: resolve(k.at[0], k.at[1]) })).filter((k) => k.y != null);
+    let prev = {}; segs = [];
+    keys.forEach((k) => {
+      const c = lin(k.bg || prev.bg || '#d9d2c4'), fresh = !!k.set; k.bg = k.bg || prev.bg; k.set = k.set || prev.set; k.pat = k.pat || prev.pat; k.br = c.x; k.bgG = c.y; k.bb = c.z;
+      for (const ch in CHANNELS) if (k[ch] == null) k[ch] = prev[ch] ?? CHANNELS[ch]; prev = k;
+      if (fresh) segs.push({ set: k.set, pat: k.pat, jump: !!k.jump, cut: k.jump ? k.y : resolve(k.at[0], 0), keys: [] }); segs[segs.length - 1].keys.push(k);
+    });
+    vh = h; segs.forEach((g) => { const xs = g.keys.map((k) => k.y); g.curves = {}; [...Object.keys(CHANNELS), 'br', 'bgG', 'bb'].forEach((ch) => { g.curves[ch] = track(xs, g.keys.map((k) => k[ch])); }); });
     if (wasP !== portrait || !T.head) compose();
   }
   let dpr = 1, quality = 1;
@@ -140,41 +151,52 @@ export function createLoom(canvas, opt) {
 
   const target = new Vector3(), up = new Vector3(), mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   let last = 0, time = 0, slow = 0, frames = 0;
-  function at(y) { const s = {}; for (const k in curves) s[k] = curves[k](y); let q = keys[0]; for (const k of keys) if (k.y <= y + .5) q = k; s.set = q.set; s.pat = q.pat; return s; }
+  const enc = (c) => Math.pow(c / (1 + Math.max(c - .85, 0) * .7), 1 / 2.2), clear = new Color();
+  const at = (g, y) => { const s = {}; for (const k in g.curves) s[k] = g.curves[k](y); s.set = g.set; s.pat = g.pat; return s; };
 
-  function render(y, dt) {
-    if (!keys.length) return;
-    time += dt; S.uTime.value = reduced ? 0 : time;
-    const s = at(y); cur = s;
-    mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3); mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
+  /* dress the stage for one set at one moment */
+  function pose(s, y, dt, first) {
     const px = s.px * dir + mouse.x * s.sway, py = s.py - mouse.y * s.sway * .5;
     cam.position.set(px, py, s.pz); target.set(s.lx * dir + mouse.x * s.sway * .25, s.ly, s.lz);
     up.set(Math.sin(s.roll * dir), Math.cos(s.roll), 0); cam.up.copy(up); cam.lookAt(target);
-    cam.fov = s.fov; cam.updateProjectionMatrix();
+    cam.fov = s.pat === 'events' && s.set === 'loom' && !portrait && cam.aspect < 1.7 ? 2 * Math.atan(Math.tan(s.fov * Math.PI / 360) * 1.7 / cam.aspect) * 180 / Math.PI : s.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     S.uCam.value.copy(cam.position); S.uBg.value.set(s.br, s.bgG, s.bb); S.uFog.value = s.fog; S.uDir.value = dir;
     S.uKey.value.set(s.kx * dir, s.ky, s.kz).normalize(); S.uKeyCol.value.set(1.9, 1.74, 1.5).multiplyScalar(s.key); S.uFill.value.set(.32, .30, .28).multiplyScalar(s.fill);
-    renderer.setClearColor(new Color().setRGB(...[s.br, s.bgG, s.bb].map((c) => { c = c / (1 + Math.max(c - .85, 0) * .7); return c; })), 1);
+    renderer.setClearColor(clear.setRGB(enc(s.br), enc(s.bgG), enc(s.bb), LinearSRGBColorSpace), 1);
 
-    const isDune = s.set === 'dunes', isMacro = s.set === 'macro'; loom.visible = !isDune && !isMacro; dunes.visible = isDune; patch.visible = isMacro;
+    const is = (n) => s.set === n;
+    loom.visible = is('loom'); patch.visible = is('macro'); dunes.visible = is('dunes') || is('tower'); setC.g.visible = is('creel'); setT.g.visible = is('tower'); setK.g.visible = is('knot'); setP.g.visible = is('people'); setB.g.visible = is('banner');
     S.uSlack.value = s.slack; S.uShed.value = s.shed; S.uBands.value = s.bands; S.uBeat.value = s.beat; S.uReed.value = s.reed; bars.forEach((b) => { b.position.y = b.userData.y + (1 - s.reed) * 14; });
-    cA.uniforms.uBreath.value = s.breath;
-    if (s.pat !== now && T[s.pat]) { now = s.pat; cA.uniforms.uPat.value = T[now].t; } else if (T[now]) cA.uniforms.uPat.value = T[now].t;
-    S.uGround.value.copy(lin(now === 'name' ? YARN.black : YARN.madder));
+    cA.uniforms.uBreath.value = s.breath; if (T[s.pat]) cA.uniforms.uPat.value = T[s.pat].t;
+    cB.uniforms.uFold.value = s.fold; cB.uniforms.uClothY.value = s.cy;
+    S.uGround.value.copy(s.pat === 'name' ? BLACK : MADDER);
+    setC.u.uArr.value = s.arr; setC.u.uOut.value = s.out; if (is('tower')) setT.set(s.rise, s.lease); setK.u.uTight.value = s.tight; setK.u.uRun.value = s.run; setK.u.uDirV2.value = dir; setP.u.uPull.value = s.pull; setP.u.uDrop.value = s.drop; setB.wind.value = s.wind;
 
     /* shuttle */
     let sx = s.sx * dir, sz = s.sz, sy = s.sy, vis = s.sv, trailFrom = -(W / 2 + 6) * dir;
-    if (!introDone() && loom.visible) {
+    S.uFellZ.value = s.fell; cA.uniforms.uBandZ.value = 0;
+    if (!introDone() && first) {
       introT += Math.min(dt, .05); if (y > innerHeight * .25) introT += dt * 6;
       const it = Math.max(3 * PASS, introT), p = Math.min(PASSES - 1, Math.floor(it / PASS)), f = Math.min(1, it / PASS - p), d = (p % 2 ? -1 : 1) * dir, band = L / PASSES;
       const e = f * f * (3 - 2 * f), X = (portrait ? 7 : W / 2 + 2.4); S.uFellZ.value = L - band * p; cA.uniforms.uBandZ.value = band;
-      sx = (-X + 2 * X * e) * d; cA.uniforms.uSweep.value = sx * d - .2; cA.uniforms.uSweepDir.value = d; sz = S.uFellZ.value - band * .5; sy = .17; vis = 1; trailFrom = -X * 1.6 * d; shuttle.rotation.y = 0;
-      if (introT >= PASSES * PASS) { S.uFellZ.value = 0; cA.uniforms.uBandZ.value = 0; }
-    } else { S.uFellZ.value = 0; cA.uniforms.uBandZ.value = 0; }
+      sx = (-X + 2 * X * e) * d; cA.uniforms.uSweep.value = sx * d - .2; cA.uniforms.uSweepDir.value = d; sz = S.uFellZ.value - band * .5; sy = .17; vis = 1; trailFrom = -X * 1.6 * d;
+      if (introDone()) { S.uFellZ.value = 0; cA.uniforms.uBandZ.value = 0; }
+    }
     shuttle.visible = vis > .02; shuttle.position.set(sx, sy + Math.sin(time * 9) * .006 * vis, sz); shuttle.rotation.set(Math.sin(time * 2.3) * .02, s.sr * dir, 0); shuttle.scale.setScalar(s.ss);
-    S.uShuttle.value.set(sx, sy, sz, vis * .9);
-    trailMesh.visible = vis > .02 && !isDune && !isMacro; trail.uniforms.uX0.value = trailFrom; trail.uniforms.uX1.value = sx; trail.uniforms.uTY.value = sy + .05; trail.uniforms.uTZ.value = sz;
+    S.uShuttle.value.set(sx, sy, sz, loom.visible ? vis * .9 : 0);
+    trailMesh.visible = vis > .02; trail.uniforms.uX0.value = trailFrom; trail.uniforms.uX1.value = sx; trail.uniforms.uTY.value = sy + .05; trail.uniforms.uTZ.value = sz;
     patchM.uniforms.uOpen.value = s.open; patchM.uniforms.uDraw.value = s.draw * 2.2 - 1.1;
-    renderer.render(scene, cam);
+  }
+  const BLACK = lin(YARN.black), MADDER = lin(YARN.madder), LEADIN = .32, LEADOUT = .50;   // wipe length either side of a cut, in screens
+  function render(y, dt, plain) {
+    if (!segs.length) return;
+    time += dt; S.uTime.value = reduced ? 0 : time;
+    mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3); mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
+    let i = 0; segs.forEach((g, k) => { if (y >= g.cut - .5) i = k; });
+    let from = -1, p = 0; if (!plain) for (const k of [i, i + 1]) { const g = segs[k]; if (!k || !g || g.jump) continue; const q = (y - g.cut) / vh; if (q > -LEADIN && q < LEADOUT) { from = k - 1; p = (q + LEADIN) / (LEADIN + LEADOUT); i = k; } }
+    if (from >= 0) { pose(at(segs[from], y), y, 0, from === 0); const rt = over.target(); renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); }
+    cur = at(segs[i], y); pose(cur, y, dt, i === 0); renderer.render(scene, cam);
+    if (from >= 0) over.draw(p);
     frames++;
   }
   function frame(t) {
@@ -186,11 +208,26 @@ export function createLoom(canvas, opt) {
     if (dt > .030) slow++; else slow = Math.max(0, slow - .5);
     if (slow > 45 && quality > .55) { quality -= .15; slow = 0; const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.75) * quality); renderer.setSize(w, h, false); }
   }
+  /* build every set before it is needed, so none of them hitches on its first frame */
+  let warm = 0;
+  function warmUp() {
+    if (warm >= segs.length) return;
+    if (introDone() && Math.abs(goal - scroll) < 2) {
+      const g = segs[warm++], rt = over.target();
+      pose(at(g, g.keys[0].y), g.keys[0].y, 0, false);
+      rt.viewport.set(0, 0, 8, 8); renderer.setRenderTarget(rt); renderer.render(scene, cam);
+      renderer.setRenderTarget(null); rt.viewport.set(0, 0, rt.width, rt.height);
+      if (warm === segs.length) over.draw(1);
+      render(scroll, 0);
+    }
+    setTimeout(warmUp, 90);
+  }
+  if (!reduced) { scene.traverse((o) => { o.visible = true; }); renderer.compileAsync(scene, cam).then(warmUp, () => {}); }
   let raf = 0, on = true, goal = 0;
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   return {
     layout, start() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, seek(y, jump) { goal = y; if (jump) scroll = y; },
-    active(v) { on = v; }, weaveName, setLang(d, h) { dir = d; head = h || head; compose(); }, skipIntro() { introT = 99; }, still(y) { introT = 99; scroll = goal = y; render(y, 0); render(y, 0); },
-    get state() { return cur; }, keyY: (i) => keys[i] && keys[i].y, get keys() { return keys; }, project(x, y, z) { const v = new Vector3(x * dir, y, z).project(cam); return { x: (v.x * .5 + .5) * canvas.clientWidth, y: (-v.y * .5 + .5) * canvas.clientHeight, front: v.z < 1 }; }, get introDone() { return introDone(); }, info: () => renderer.info.render, get dpr() { return renderer.getPixelRatio(); },
+    active(v) { on = v; }, weaveName, setLang(d, h) { dir = d; head = h || head; compose(); }, skipIntro() { introT = 99; }, still(y) { introT = 99; scroll = goal = y; render(y, 0, true); render(y, 0, true); },
+    get state() { return cur; }, get pos() { return scroll; }, keyY: (i) => keys[i] && keys[i].y, get keys() { return keys; }, project(x, y, z) { const v = new Vector3(x * dir, y, z).project(cam); return { x: (v.x * .5 + .5) * canvas.clientWidth, y: (-v.y * .5 + .5) * canvas.clientHeight, front: v.z < 1 }; }, get introDone() { return introDone(); }, info: () => renderer.info.render, get dpr() { return renderer.getPixelRatio(); },
   };
 }
