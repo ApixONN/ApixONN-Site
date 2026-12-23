@@ -39,11 +39,12 @@ export const TRACK = [
   { at: ['load', .76], load: 6, tod: .93, day: 28.6 },
   { at: ['load', .9], load: 6 },
 
-  { at: ['arrive', .26], px: 226, py: 4.6, pz: 15.5, lx: 252, ly: 5.4, lz: -5, fov: 40, sh: .09, lead: 252, tod: .95, day: 29.3, city: .1, shw: 26, tall: { px: 222, py: 6, pz: 21, sh: 0, sv: -.17, fov: 52 } },
-  { at: ['arrive', .72], px: 232, py: 4.2, pz: 13.5, lx: 256, lead: 266, tod: .985, city: 1, tall: { px: 229, py: 5.6, pz: 19 } },
-  { at: ['arrive', .9], city: 1 },
+  { at: ['arrive', .26], px: 226, py: 4.6, pz: 15.5, lx: 252, ly: 5.4, lz: -5, fov: 40, sh: .09, lead: 252, tod: .95, day: 29.3, city: .1, shw: 26, tall: { px: 222, py: 6, pz: 21, lx: 263, sh: 0, sv: -.17, fov: 52 } },
+  { at: ['arrive', .72], px: 232, py: 4.2, pz: 13.5, lx: 256, lead: 266, tod: .985, city: 1, tall: { px: 229, py: 5.6, pz: 19, lx: 267 } },
+  { at: ['arrive', .9], px: 236, pz: 15, lx: 258, lz: -5, lead: 274, city: 1, tall: { px: 233, pz: 21, lx: 268 } },
+  { at: ['arrive', 1], px: 262, py: 4.4, pz: 21, lx: 276, tall: { px: 262, pz: 25 } },
 
-  { at: ['cairn', .2], px: 329.6, py: 2.3, pz: 9.4, lx: 330.4, ly: 1.75, lz: 0, fov: 38, sh: .165, lead: 268, tod: 1.09, day: 30, cairn: 1, lamps: 0, shw: 10, tall: { py: 2.8, pz: 17.5, sh: 0, sv: -.24 } },
+  { at: ['cairn', .2], px: 329.6, py: 2.3, pz: 9.4, lx: 330.4, ly: 1.75, lz: 0, fov: 38, sh: .165, lead: 276, tod: 1.09, day: 30, cairn: 1, lamps: 0, shw: 10, tall: { py: 2.8, pz: 17.5, sh: 0, sv: -.24 } },
   { at: ['cairn', .84], px: 330.4, pz: 9, tod: 1.12, tall: { pz: 17 } },
   { at: ['cairn', 1], tod: 1.12 },
 
