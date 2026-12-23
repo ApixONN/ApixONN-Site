@@ -2,7 +2,7 @@
 
 The marketing site for **ApixONN ERP**: one system for finance, HR and payroll, projects, inventory, property and sales, in Arabic and English.
 
-A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance) have a build step, and their output is committed.
+A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance, stock) have a build step, and their output is committed.
 
 ```
 index.html            Home. English is in the HTML; Arabic is in assets/site.js, keyed by data-i18n
@@ -11,6 +11,7 @@ compare.html          Comparison with five other ERPs: a second 3D page, "Judge 
 pricing.html          Prices: a third 3D page, "Pay by the palm"
 finance.html          Finance module: a fourth 3D page, "Books on an even keel"
 property.html         Property management: a 3D page, "Let it grow"
+stock.html            Stock and purchasing: a fifth 3D page, "Every pot accounted for"
 privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
 sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
@@ -22,6 +23,8 @@ assets/pricing.css/js  Pricing page only, on top of landing.css: styles, its Ara
 assets/falaj.js       Built from src/falaj.js and src/falaj-track.js (camera marks)
 assets/finance.css/js  Finance page only, on top of landing.css: styles, its Arabic text, scene timing
 assets/dhow.js        Built from src/dhow.js and src/dhow-track.js (camera marks)
+assets/stock.css/js   Stock page only, on top of landing.css: styles, its Arabic text, scene timing
+assets/souq.js        Built from src/souq.js and src/souq-track.js (camera marks)
 assets/logo/          Official logos. "light" files are for dark backgrounds, "dark" files for light ones
 assets/posters/       Stills of each scene, for devices without 3D
 assets/start-cloth.css  The trial page's colours, on top of site.css and start.css
