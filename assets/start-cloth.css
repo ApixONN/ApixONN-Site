@@ -24,6 +24,7 @@ h1, h2 { font-family: var(--disp); font-weight: 600; }
 
 .s-nav { background: #f3eddf; backdrop-filter: none; border-bottom: 2px dashed rgba(23, 17, 14, .34); }
 .s-nav .brand, .s-nav .brand .onn { color: var(--ink); }
+.s-nav .brand img { width: auto; height: 30px; border-radius: 0; }
 .s-nav .brand small { border-color: var(--line-2); border-radius: 0; color: var(--ink-2); }
 .s-nav .back { color: var(--ink-2); min-height: 44px; }
 .s-nav .back:hover { color: #a5121b; }

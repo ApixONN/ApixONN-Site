@@ -1,0 +1,14 @@
+/* Privacy page: a plain sheet of paper with the cloth's woven edge. Builds on landing.css. */
+html{background:var(--paper);scroll-padding-top:100px}
+.edge{position:fixed;z-index:15;inset-block:0;inset-inline-start:0;width:16px;background:repeating-linear-gradient(0deg,rgba(18,13,11,.42) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,var(--bone) 0 4px,var(--madder) 4px 12px,var(--bone) 12px 16px)}
+.top .logo,.top .links,.top .lang,.top .menu-b{background:var(--bone)}
+.pv{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 clamp(32px,6vw,96px);padding-block:clamp(130px,20vh,210px) clamp(80px,12vh,140px)}
+.pv-head{grid-column:1/-1;max-width:900px;margin-bottom:clamp(56px,9vh,100px)}.who{font-weight:600}
+.pv h1{font-size:clamp(58px,9.5vw,150px);line-height:.88;margin-block:10px 26px}html[lang=ar] .pv h1{line-height:1.1;font-size:clamp(50px,8vw,120px)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:58ch}.date{margin-top:16px;font-size:15px;color:var(--soft)}
+.toc ol{position:sticky;top:104px;display:grid}.toc a{display:block;padding:9px 0 9px;font-size:16px;text-decoration:none;color:var(--soft);border-bottom:1px solid rgba(23,17,14,.18)}
+.toc a:hover{color:var(--ink);text-decoration:underline}.toc a[aria-current]{color:var(--madder);font-weight:600;border-bottom:3px solid var(--madder)}
+.body{max-width:720px}.body section+section{margin-top:clamp(48px,7vh,76px)}.body h2{font-size:clamp(36px,3.6vw,54px);margin-bottom:16px}
+.body :is(p,li){font-size:18px}.body li{padding-block:14px;border-top:1px solid rgba(23,17,14,.18)}.body li:first-child{border-top:0;padding-top:0}.body b{font-weight:600}.body a{color:var(--madder);font-weight:500}
+@media (max-width:900px){.pv{grid-template-columns:minmax(0,1fr)}.toc{margin-bottom:56px}.toc ol{position:static;grid-template-columns:1fr 1fr;gap:0 20px}.toc a[aria-current]{color:var(--soft);font-weight:400;border-bottom:1px solid rgba(23,17,14,.18)}.toc a{min-height:46px}}
+@media (max-width:820px){.edge{width:8px}}

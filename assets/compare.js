@@ -216,7 +216,7 @@
     if (!probe || save || (navigator.deviceMemory || 8) < 2 || /[?&]flat\b/.test(location.search)) return fallback();
     const lose = probe.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
     try {
-      const mod = await import(new URL('assets/pearl.js?v=20261223e', document.baseURI)); await Promise.race([document.fonts.load('700 40px "Readex Pro"', 'abc'), new Promise((r) => setTimeout(r, 2000))]);
+      const mod = await import(new URL('assets/pearl.js?v=20261224b', document.baseURI)); await Promise.race([document.fonts.load('700 40px "Readex Pro"', 'abc'), new Promise((r) => setTimeout(r, 2000))]);
       film = mod.createPearl(canvas, { dir: isAr() ? -1 : 1, grades: GRADES, lite: innerWidth < 800 || matchMedia('(pointer: coarse)').matches, reduced });
       measure(); film.layout(resolve); reckon(); await film.warm();
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); film.active(false); film = null; html.classList.remove('live'); fallback(); });

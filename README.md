@@ -9,7 +9,8 @@ index.html            Home. English is in the HTML; Arabic is in assets/site.js,
 start.html            14-day ERP trial. Emailed confirmation links open start.html#verify=…, so never rename it
 compare.html          Comparison with five other ERPs: a second 3D page, "Judge it like a pearl"
 pricing.html          Prices: a third 3D page, "Pay by the palm"
-privacy.html          Privacy policy (English + Arabic)
+privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
+sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
 assets/landing.css/js Home page only: styles, and the link between scrolling and the loom
 assets/loom.js        Built from src/ (see below)
