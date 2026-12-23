@@ -105,7 +105,7 @@ main{position:relative;z-index:1}
 .sw{grid-column:span 5}.sw:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8)){grid-column:span 7}
 .sw-cloth{width:100%;height:clamp(230px,27vw,370px);--z:12px;-webkit-mask:linear-gradient(#000 0 0) 50%/100% calc(100% - 26px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--z) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 51% repeat-x;mask:linear-gradient(#000 0 0) 50%/100% calc(100% - 26px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--z) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 51% repeat-x}
 .anim .sw-cloth{clip-path:inset(0 0 100% 0)}.anim .sw-cloth.in{clip-path:inset(0);transition:clip-path .9s steps(22)}
-.sw-t{padding-top:16px;max-width:54ch}.sw h3{font-size:38px;margin-bottom:8px}.sw a{display:inline-block;margin-top:10px;font-weight:600;padding-block:4px}
+.sw-t{padding-top:16px;max-width:54ch}.sw h3{font-size:38px;margin-bottom:8px}.sw a+a{margin-inline-start:20px}.sw a{display:inline-block;margin-top:10px;font-weight:600;padding-block:4px}
 
 /* gulf */
 .gulf .hold{align-items:flex-end;justify-content:flex-end}.gulf .big{position:absolute;top:84px;inset-inline-start:var(--gut);color:var(--ink)}
