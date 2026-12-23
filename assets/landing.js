@@ -90,15 +90,15 @@
   }
   document.addEventListener('focusin', (ev) => { const el = ev.target.closest && ev.target.closest('[data-fx]'); if (!el) return; for (const p of pins) for (const e of p.els) if (e.el === el && (e.q < 1 || e.q > 1)) scrollTo({ top: p.t + p.span * (Math.max(0, e.a) + Math.min(1, e.b)) / 2 }); });
 
-  /* ---- five tapestries: each part of the system woven into the next ----
+  /* ---- six tapestries: each part of the system woven into the next ----
      lengths in screens: a bare warp, the first picture woven, then a stay and a weave for each */
   const worlds = $('#worlds'), tcv = $('#tapestry'), wtabs = $$('.w-tabs a'), W0 = .3, WV = .5, STAY = .6, SLOT = STAY + WV, FIRST = W0 + WV;
   let tap = null, wpos = scrollY, wlast = 0, wtall = null, wcur = -2, wbusy = false, wturn = 0;
-  const wsrc = () => { const tall = innerWidth / innerHeight < .8, ar = isAr(); wtall = tall; return ['fin', 'ppl', 'prj', 'stk', 'prp'].map((n, i) => { const own = !i && ar && !tall; return { src: new URL(`assets/worlds/${n}${own ? '-ar' : ''}-${tall ? 't' : 'w'}`, document.baseURI).href, flip: !tall && !own && ar !== (n === 'stk') }; }); };
+  const wsrc = () => { const tall = innerWidth / innerHeight < .8, ar = isAr(); wtall = tall; return ['fin', 'ppl', 'prj', 'stk', 'prp', 'sal'].map((n, i) => { const own = !i && ar && !tall; return { src: new URL(`assets/worlds/${n}${own ? '-ar' : ''}-${tall ? 't' : 'w'}`, document.baseURI).href, flip: !tall && !own && ar !== (n === 'stk') }; }); };
   async function weaveWorlds() {
     if (tap || wbusy || html.classList.contains('flat')) return; wbusy = true;
     try {
-      const mod = await import(new URL('assets/worlds.js?v=20261226a', document.baseURI));
+      const mod = await import(new URL('assets/worlds.js?v=20261227a', document.baseURI));
       tap = mod.createTapestry(tcv, { dir: isAr() ? -1 : 1, lite: innerWidth < 800 || matchMedia('(pointer: coarse)').matches, still: reduced }); tap.set(wsrc()); tap.size(); tap.need(0); tap.need(1); window.__tap = tap;
       tcv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); tap = null; stillWorlds(); });
     } catch (e) { stillWorlds(); }
@@ -109,7 +109,7 @@
     wpos = reduced || Math.abs(scrollY - wpos) > vh * 7 ? scrollY : wpos + (scrollY - wpos) * (1 - Math.exp(-dt * 10));
     const near = scrollY > t0 - vh * 2.2 && scrollY < t0 + worlds.offsetHeight + vh; if (near && !tap) weaveWorlds();
     if (!tap) return; const seen = scrollY > t0 - vh && scrollY < t0 + worlds.offsetHeight; if (!seen) { if (wturn) { tap.rest(); wturn = 0; } return; } wturn = 1;
-    const u = (wpos - t0) / vh; let k = u < FIRST ? 0 : Math.min(4, Math.floor((u - FIRST - STAY) / SLOT) + 1); k = Math.max(0, k);
+    const u = (wpos - t0) / vh; let k = u < FIRST ? 0 : Math.min(5, Math.floor((u - FIRST - STAY) / SLOT) + 1); k = Math.max(0, k);
     const start = k ? FIRST + STAY + (k - 1) * SLOT : W0; let t = unit((u - start) / WV); if (reduced) t = t > .5 ? 1 : 0;
     const stay = (j) => unit((u - (FIRST + j * SLOT - WV)) / (STAY + 2 * WV)); tap.draw(k, t, reduced ? 0 : stay(k - 1), reduced ? 0 : stay(k), dt);
     const c = t > .5 ? k : k - 1; if (c !== wcur) { wcur = c; wtabs.forEach((a, i) => (i === c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }

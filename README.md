@@ -2,7 +2,7 @@
 
 The marketing site for **ApixONN ERP**: one system for finance, HR and payroll, projects, inventory, property and sales, in Arabic and English.
 
-A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance, property, projects, stock, people) have a build step, and their output is committed.
+A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance, property, projects, stock, people, sales) have a build step, and their output is committed.
 
 ```
 index.html            Home. English is in the HTML; Arabic is in assets/site.js, keyed by data-i18n
@@ -13,6 +13,7 @@ finance.html          Finance module: a fourth 3D page, "Books on an even keel"
 property.html         Property management: a 3D page, "Let it grow"
 stock.html            Stock and purchasing: a fifth 3D page, "Every pot accounted for"
 projects.html         Projects: a 3D page, "Build it like a wind tower"
+sales.html            Clients and sales: a 3D page, "Eyes on the deal", a falcon's flight
 people.html           People and payroll: a 3D page, "No one left behind"
 privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
 sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
@@ -28,6 +29,8 @@ assets/dhow.js        Built from src/dhow.js and src/dhow-track.js (camera marks
 assets/stock.css/js   Stock page only, on top of landing.css: styles, its Arabic text, scene timing
 assets/souq.js        Built from src/souq.js and src/souq-track.js (camera marks)
 assets/projects.css/js  Projects page only, on top of landing.css: styles, its Arabic text, labels tied to the scene
+assets/sales.css/js   Clients and sales page only, on top of landing.css: styles, its Arabic text, labels tied to the scene
+assets/falcon.js      Built from src/falcon.js, falcon-bird.js, falcon-land.js and falcon-track.js (camera marks)
 assets/barjeel.js     Built from src/barjeel.js and src/barjeel-track.js (camera marks)
 assets/people.css/js  People page only, on top of landing.css: styles, its Arabic text, the small controls
 assets/caravan.js     Built from src/caravan.js, caravan-figures.js and caravan-track.js (camera marks)
@@ -68,6 +71,10 @@ Every claim was checked against the ERP code on 2026-12-23. Don't add bank feeds
 ## The stock page
 
 A Gulf souq wakes up, lane by lane, and the visitor follows one set of coffee pots through it: 10 already in the store, 32 ordered, 2 refused, 30 taken in. The numbers must keep adding up from scene to scene: 10 at QAR 60 and 30 at QAR 80 average 75; QAR 200 of freight makes it 80; 40 pots are worth QAR 3,200; 12 move to the second store; the count finds one missing; an invoice takes 6. Pot positions are in `LAY` and camera marks in `src/souq-track.js` (portrait screens use the `tall` values). The page has its own Arabic stills (`k-*-ar-*.webp`), because the signs carry text and can't be mirrored. Only claim what the ERP does: one average cost per company, shelf labels without quantities, no batch or serial numbers.
+
+## The clients and sales page
+
+A visitor flies with a falcon: the hood comes off, it spots a camp far away (a lead), reads the ground (the client), circles closer (deal stages), dives and waits in mid-air for a yes (quotation and discount approval), comes back to the glove (the sale), then flies again next morning (follow-ups). It comes back to a lure, never to prey: customers must not look like prey. The tower and the boat that appear at the end are the projects and finance pages. `SIGHT.near` in `src/falcon-track.js` must match the first mark of `ground`, so the lens opens into the next scene without a jump. Not claimed, because the ERP doesn't do it: a forecast screen, emailing quotations, e-signature, importing clients.
 
 ## The projects page
 

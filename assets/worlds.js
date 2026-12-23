@@ -1,4 +1,4 @@
-/* The five tapestries on the home page: each picture is woven, weft by weft, into the next.
+/* The six tapestries on the home page: each picture is woven, weft by weft, into the next.
    One rectangle and one small shader; the pictures are short silent loops with a still underneath. */
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `precision highp float;
