@@ -2,13 +2,14 @@
 
 The marketing site for **ApixONN ERP**: one system for finance, HR and payroll, projects, inventory, property and sales, in Arabic and English.
 
-A plain **static site**: HTML, CSS and JavaScript served as they are. Only the two 3D films (home, comparison) have a build step, and their output is committed.
+A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance) have a build step, and their output is committed.
 
 ```
 index.html            Home. English is in the HTML; Arabic is in assets/site.js, keyed by data-i18n
 start.html            14-day ERP trial. Emailed confirmation links open start.html#verify=…, so never rename it
 compare.html          Comparison with five other ERPs: a second 3D page, "Judge it like a pearl"
 pricing.html          Prices: a third 3D page, "Pay by the palm"
+finance.html          Finance module: a fourth 3D page, "Books on an even keel"
 privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
 sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
@@ -18,6 +19,8 @@ assets/compare.css/js  Comparison page only, on top of landing.css: styles, its 
 assets/pearl.js       Built from src/pearl.js and src/pearl-track.js (camera marks)
 assets/pricing.css/js  Pricing page only, on top of landing.css: styles, its Arabic text, the price sums
 assets/falaj.js       Built from src/falaj.js and src/falaj-track.js (camera marks)
+assets/finance.css/js  Finance page only, on top of landing.css: styles, its Arabic text, scene timing
+assets/dhow.js        Built from src/dhow.js and src/dhow-track.js (camera marks)
 assets/logo/          Official logos. "light" files are for dark backgrounds, "dark" files for light ones
 assets/posters/       Stills of each scene, for devices without 3D
 assets/start-cloth.css  The trial page's colours, on top of site.css and start.css
@@ -42,11 +45,17 @@ The pearls that stay in the sieves are the grades in `G` in `assets/compare.js` 
 
 A falaj is an Omani channel that carries one spring to many gardens. One palm is one paid user, and each garden holds exactly the number of people its plan includes (`PLOTS` in `src/falaj-track.js`; change it if the included seats change). The camera follows the water through one day, from dawn to night. Prices, included people and companies load live into every `data-p` element; the page says so when a bigger plan costs the same or less. Employees who only use the portal are not paid seats in the ERP, which is what "The shade is free" says.
 
+## The finance page
+
+One voyage of a Gulf trading dhow is one year in the books: load the cargo (quotation to invoice), trim the ship (both sides of an entry), boats alongside (entries from other teams), the reflection (bank reconciliation), the depth under the keel (budget), a fleet (several companies and currencies), the harbour chain (approvals), the stars (reports) and the voyage home (year-end close). In Arabic the whole sea is mirrored.
+
+Every claim was checked against the ERP code on 2026-12-23. Don't add bank feeds, live exchange rates, e-invoicing, tax filing or automatic closing: the ERP does not do them, and "Before you sail" says so where it matters.
+
 ## Editing
 
 Change English in the HTML and the same key in the `AR` object in `assets/site.js` (comparison page: the block at the top of `assets/compare.js`). Raise the `?v=` number wherever a changed CSS or JS file is linked (`assets/loom.js` is linked from `assets/landing.js`). Prices load live from the console; the numbers in the HTML are the fallback.
 
-Rebuild after editing `src/` (for the comparison page, use `pearl` in place of `loom`; for the pricing page, `falaj`):
+Rebuild after editing `src/` (for the comparison page, use `pearl` in place of `loom`; for the pricing page, `falaj`; for the finance page, `dhow`):
 
 ```bash
 npm i --no-save three@0.188 esbuild
