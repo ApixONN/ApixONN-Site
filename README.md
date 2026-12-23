@@ -2,7 +2,7 @@
 
 The marketing site for **ApixONN ERP**: one system for finance, HR and payroll, projects, inventory, property and sales, in Arabic and English.
 
-A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance, stock) have a build step, and their output is committed.
+A plain **static site**: HTML, CSS and JavaScript served as they are. Only the 3D films (home, comparison, pricing, finance, property, projects, stock, people) have a build step, and their output is committed.
 
 ```
 index.html            Home. English is in the HTML; Arabic is in assets/site.js, keyed by data-i18n
@@ -13,6 +13,7 @@ finance.html          Finance module: a fourth 3D page, "Books on an even keel"
 property.html         Property management: a 3D page, "Let it grow"
 stock.html            Stock and purchasing: a fifth 3D page, "Every pot accounted for"
 projects.html         Projects: a 3D page, "Build it like a wind tower"
+people.html           People and payroll: a 3D page, "No one left behind"
 privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
 sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
@@ -28,6 +29,8 @@ assets/stock.css/js   Stock page only, on top of landing.css: styles, its Arabic
 assets/souq.js        Built from src/souq.js and src/souq-track.js (camera marks)
 assets/projects.css/js  Projects page only, on top of landing.css: styles, its Arabic text, labels tied to the scene
 assets/barjeel.js     Built from src/barjeel.js and src/barjeel-track.js (camera marks)
+assets/people.css/js  People page only, on top of landing.css: styles, its Arabic text, the small controls
+assets/caravan.js     Built from src/caravan.js, caravan-figures.js and caravan-track.js (camera marks)
 assets/logo/          Official logos. "light" files are for dark backgrounds, "dark" files for light ones
 assets/posters/       Stills of each scene, for devices without 3D
 assets/start-cloth.css  The trial page's colours, on top of site.css and start.css
