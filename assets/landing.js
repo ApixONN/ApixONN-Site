@@ -71,11 +71,12 @@
     });
   }
   const unit = (v) => Math.max(0, Math.min(1, v));
-  function sew(y) {
+  function sew(yy) {
     if (html.classList.contains('flat')) return;
     const ar = isAr();
     for (const p of pins) {
-      const f = (y - p.t) / p.span;
+      const own = p.sec === worlds; if (own && worlds.classList.contains('still')) continue;
+      const y = own ? wpos : yy, f = (y - p.t) / p.span;
       for (const e of p.els) {
         let i = unit((f - e.a) / p.w), o = unit((e.b - f) / p.w); if (reduced) { i = i > 0 ? 1 : 0; o = o > 0 ? 1 : 0; }
         const key = i < 1 ? i : 2 - o; if (key === e.q) continue; e.q = key;
@@ -89,6 +90,32 @@
   }
   document.addEventListener('focusin', (ev) => { const el = ev.target.closest && ev.target.closest('[data-fx]'); if (!el) return; for (const p of pins) for (const e of p.els) if (e.el === el && (e.q < 1 || e.q > 1)) scrollTo({ top: p.t + p.span * (Math.max(0, e.a) + Math.min(1, e.b)) / 2 }); });
 
+  /* ---- five tapestries: each part of the system woven into the next ----
+     lengths in screens: a bare warp, the first picture woven, then a stay and a weave for each */
+  const worlds = $('#worlds'), tcv = $('#tapestry'), wtabs = $$('.w-tabs a'), W0 = .3, WV = .5, STAY = .6, SLOT = STAY + WV, FIRST = W0 + WV;
+  let tap = null, wpos = scrollY, wlast = 0, wtall = null, wcur = -2, wbusy = false, wturn = 0;
+  const wsrc = () => { const tall = innerWidth / innerHeight < .8, ar = isAr(); wtall = tall; return ['fin', 'ppl', 'prj', 'stk', 'prp'].map((n, i) => { const own = !i && ar && !tall; return { src: new URL(`assets/worlds/${n}${own ? '-ar' : ''}-${tall ? 't' : 'w'}`, document.baseURI).href, flip: !tall && !own && ar !== (n === 'stk') }; }); };
+  async function weaveWorlds() {
+    if (tap || wbusy || html.classList.contains('flat')) return; wbusy = true;
+    try {
+      const mod = await import(new URL('assets/worlds.js?v=20261226a', document.baseURI));
+      tap = mod.createTapestry(tcv, { dir: isAr() ? -1 : 1, lite: innerWidth < 800 || matchMedia('(pointer: coarse)').matches, still: reduced }); tap.set(wsrc()); tap.size(); tap.need(0); tap.need(1); window.__tap = tap;
+      tcv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); tap = null; stillWorlds(); });
+    } catch (e) { stillWorlds(); }
+  }
+  function stillWorlds() { worlds.classList.add('still'); $$('[data-fx]', worlds).forEach((e) => { e.style.clipPath = e.style.pointerEvents = ''; }); measure(); if (loom) loom.layout(resolve); }
+  function worldsFrame(now) {
+    const dt = Math.min(.05, (now - wlast) / 1000 || 0), vh = pinH(), t0 = top(worlds); wlast = now;
+    wpos = reduced || Math.abs(scrollY - wpos) > vh * 7 ? scrollY : wpos + (scrollY - wpos) * (1 - Math.exp(-dt * 10));
+    const near = scrollY > t0 - vh * 2.2 && scrollY < t0 + worlds.offsetHeight + vh; if (near && !tap) weaveWorlds();
+    if (!tap) return; const seen = scrollY > t0 - vh && scrollY < t0 + worlds.offsetHeight; if (!seen) { if (wturn) { tap.rest(); wturn = 0; } return; } wturn = 1;
+    const u = (wpos - t0) / vh; let k = u < FIRST ? 0 : Math.min(4, Math.floor((u - FIRST - STAY) / SLOT) + 1); k = Math.max(0, k);
+    const start = k ? FIRST + STAY + (k - 1) * SLOT : W0; let t = unit((u - start) / WV); if (reduced) t = t > .5 ? 1 : 0;
+    const stay = (j) => unit((u - (FIRST + j * SLOT - WV)) / (STAY + 2 * WV)); tap.draw(k, t, reduced ? 0 : stay(k - 1), reduced ? 0 : stay(k), dt);
+    const c = t > .5 ? k : k - 1; if (c !== wcur) { wcur = c; wtabs.forEach((a, i) => (i === c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
+  }
+  wtabs.forEach((a, i) => a.addEventListener('click', (e) => { if (html.classList.contains('flat') || worlds.classList.contains('still')) return; e.preventDefault(); scrollTo({ top: top(worlds) + (FIRST + i * SLOT + STAY * .5) * pinH() }); }));
+
   /* ---- the ticket that rides with the hour, and who feels each event ---- */
   const tick = $('#tick'), tickets = $$('#tick span'), weaveNames = $$('#names2 li'), stops = [1, 2, 3, 4, 5, 6].map((k) => $('#st' + k));
   let tk = -2, ev = -2;
@@ -100,8 +127,8 @@
     const w = $('#weave'), f = (y - top(w)) / Math.max(1, w.offsetHeight - vh); const e = f < .02 ? -1 : f < .27 ? 0 : f < .5 ? 1 : f < .73 ? 2 : 3;
     if (e !== ev) { ev = e; weaveNames.forEach((li, i) => li.classList.toggle('off', e >= 0 && !EVENTS[e].includes(i))); }
   }
-  function tickFrame() {
-    requestAnimationFrame(tickFrame); const y = loom && !reduced ? loom.pos : scrollY; sew(y); if (html.classList.contains('flat')) return; story(y);
+  function tickFrame(now) {
+    requestAnimationFrame(tickFrame); if (!html.classList.contains('flat')) worldsFrame(now || 0); const y = loom && !reduced ? loom.pos : scrollY; sew(y); if (html.classList.contains('flat')) return; story(y);
     if (loom && innerWidth > 820) { plates(nameEls, strung.getBoundingClientRect(), -1.9); plates(weaveNames, $('#weave').getBoundingClientRect(), ((loom.state || {}).fell || 0) - .9); }
     else if (innerWidth <= 820) [...nameEls, ...weaveNames].forEach((li) => { if (li.style.transform) li.style.transform = ''; });
   }
@@ -111,7 +138,7 @@
     if (reduced) { const ks = loom.keys.filter((k) => k.at[1] >= 0 && k.at[1] <= 1); let best = ks[0]; for (const k of ks) if (Math.abs(k.y - y) < Math.abs(best.y - y)) best = k; loom.still(best.y); }
     else { loom.active(inView(y)); loom.seek(y); }
   }
-  let rz; const relayout = () => { clearTimeout(rz); rz = setTimeout(() => { measure(); drawAll(); if (loom) { loom.layout(resolve); if (reduced) onScroll(); } chapter(scrollY); }, 120); };
+  let rz; const relayout = () => { clearTimeout(rz); rz = setTimeout(() => { measure(); drawAll(); if (tap) { if ((innerWidth / innerHeight < .8) !== wtall) tap.set(wsrc()); tap.size(); } if (loom) { loom.layout(resolve); if (reduced) onScroll(); } chapter(scrollY); }, 120); };
   addEventListener('scroll', onScroll, { passive: true });
   let lw = innerWidth, lh = innerHeight; addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 140) return; lw = innerWidth; lh = innerHeight; relayout(); });
   if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); if (loom) loom.layout(resolve); chapter(scrollY); }).observe($('main'));
@@ -139,5 +166,5 @@
   const slug = $('#claimSlug'); let nt;
   if (slug) slug.addEventListener('input', () => { clearTimeout(nt); nt = setTimeout(() => { if (loom) { loom.weaveName(slug.value.replace(/-+$/, '')); if (reduced) onScroll(); } }, 60); });
 
-  APX.onLang(() => { drawAll(); if (loom) { loom.setLang(isAr() ? -1 : 1, HEAD[isAr() ? 'ar' : 'en']); if (reduced) onScroll(); } relayout(); });
+  APX.onLang(() => { drawAll(); if (tap) { tap.setDir(isAr() ? -1 : 1); tap.set(wsrc()); } if (loom) { loom.setLang(isAr() ? -1 : 1, HEAD[isAr() ? 'ar' : 'en']); if (reduced) onScroll(); } relayout(); });
 })();

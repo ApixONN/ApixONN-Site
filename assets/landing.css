@@ -97,6 +97,14 @@ main{position:relative;z-index:1}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}.key li{display:flex;align-items:center;gap:8px}.key li::before{content:"";width:28px;height:9px;background:var(--k);outline:1px solid rgba(23,17,14,.5)}.k-dr{--k:var(--saffron)}.k-cr{--k:var(--bone)}.k-en{--k:var(--thread)}
 .slip .btn{margin-top:18px}
 
+/* five tapestries: each part of the system, woven one into the next */
+.worlds{position:relative;height:680vh;background:var(--black)}.worlds .hold{isolation:isolate;overflow:clip}
+#tapestry{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.w-tabs{position:absolute;top:84px;inset-inline-start:var(--gut);z-index:2}.w-tabs ul{display:flex}
+.w-tabs a{display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--black);color:var(--bone);font:600 23px/1 var(--disp);text-decoration:none}
+.w-tabs a:hover{background:var(--madder);color:var(--paper)}.w-tabs a[aria-current]{background:var(--saffron);color:var(--ink)}
+.w-head{position:absolute;inset-inline:var(--gut);bottom:clamp(24px,8vh,90px);color:var(--bone)}.w-head h2{font-size:clamp(56px,9vw,150px);line-height:.88}html[lang=ar] .w-head h2{line-height:1.08}.w-head p{font-size:19px;max-width:44ch;margin-top:20px}
+.worlds .hold>.slip{position:absolute;bottom:clamp(24px,5vh,56px);inset-inline-start:var(--gut);max-width:440px}
 /* 7 swatch book */
 .book{background:var(--bone)}.book-h{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:end;margin-bottom:64px}
 .solid h2{font-size:clamp(50px,7.4vw,118px);line-height:.88}html[lang=ar] .solid h2,html[lang=ar] .big{line-height:1.08}
@@ -152,6 +160,18 @@ main{position:relative;z-index:1}
 .flat[lang=ar] #hero{--w:url(posters/hero-ar-w.webp);--t:url(posters/hero-ar-t.webp)}
 @media (max-aspect-ratio:4/5){.flat .hold::before{background-image:var(--t)}}
 
+/* no 3D: the five parts as pictures in normal flow */
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still){height:auto}
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .hold.hold{position:static;height:auto;display:grid;gap:0;padding:0}
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) :is(#tapestry,.w-tabs){display:none}
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .w-head{position:static;padding:clamp(84px,13vh,150px) var(--gut) 48px}
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .hold>.slip.slip{position:relative;inset:auto;max-width:none;clip-path:none!important;pointer-events:auto!important;background:var(--w) center/cover;min-height:min(86vh,760px);padding:0;border:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .slip>*{background:var(--paper);margin:0;margin-inline:var(--gut);padding:4px 26px 12px;max-width:min(440px,calc(100% - 2*var(--gut)));width:100%}
+:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .slip>h3{padding-top:24px}:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .slip>.btn{background:var(--ink);padding-block:14px;margin-bottom:56px}
+#w-fin{--w:url(worlds/fin-w.webp);--t:url(worlds/fin-t.webp)}#w-ppl{--w:url(worlds/ppl-w.webp);--t:url(worlds/ppl-t.webp)}#w-prj{--w:url(worlds/prj-w.webp);--t:url(worlds/prj-t.webp)}#w-stk{--w:url(worlds/stk-w.webp);--t:url(worlds/stk-t.webp)}#w-prp{--w:url(worlds/prp-w.webp);--t:url(worlds/prp-t.webp)}
+html[lang=ar] #w-fin{--w:url(worlds/fin-ar-w.webp)}
+@media (max-aspect-ratio:4/5){:is(.flat .worlds,html:not(.js) .worlds,.worlds.still) .hold>.slip.slip{background-image:var(--t)}}
+
 @media (max-width:1080px){.top .links{display:none}.menu-b{display:flex}.plans{grid-template-columns:1fr 1fr}.foot .wrap{grid-template-columns:1fr}}
 @media (max-width:820px){
 html{font-size:16px}.selvedge{width:8px}.selvedge a{display:none}.selvedge .wove{background-size:auto,8px}.top{inset-inline:18px 10px;top:10px}.top-cta{display:none}
@@ -161,6 +181,7 @@ html{font-size:16px}.selvedge{width:8px}.selvedge a{display:none}.selvedge .wove
 .strung .hold{flex-direction:column;align-items:stretch}.names{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.names li{position:static;font-size:21px;padding:9px 10px;border-inline-start:9px solid var(--b)}.strung .big,.gulf .big{top:84px;inset-inline-start:22px}
 .hold>.slip+.slip,.knot .hold>.slip,.weave .hold>.slip{inset-inline:22px 18px;bottom:18px}[dir=rtl] .hold>.slip+.slip,[dir=rtl] .knot .hold>.slip,[dir=rtl] .weave .hold>.slip{inset-inline:22px 18px}.stop .slip{max-width:none;width:100%}.slip h3{font-size:34px;margin-bottom:8px}.weave .hold>.slip{top:auto}.weave .hold>.plate,.knot .hold>.plate{top:76px;inset-inline-start:22px;font-size:clamp(28px,8.6vw,56px)}
 .weave .names{position:absolute;inset:auto;top:calc(92px + clamp(28px,8.6vw,56px)*1.35);inset-inline:22px 18px}
+.w-tabs{top:68px;inset-inline:18px 10px}.w-tabs ul{justify-content:space-between;background:var(--black)}.w-tabs a{padding:0 7px;font-size:clamp(16px,4.9vw,21px)}.worlds .hold>.slip{inset-inline:22px 18px;bottom:18px;max-width:none}.w-head{inset-inline:22px 18px}
 .cloth .hold{align-items:flex-end}
 .book-h,.pricing header,.faq .wrap{grid-template-columns:1fr}.book-h{margin-bottom:40px}.swatches{gap:44px}.swatches{grid-template-columns:minmax(0,1fr)}.sw.sw:nth-child(n){grid-column:auto}.facts ul{grid-template-columns:1fr;gap:30px}
 .foot nav{grid-template-columns:1fr 1fr}.claim-f .btn{width:100%}}
