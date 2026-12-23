@@ -8,12 +8,15 @@ A plain **static site**: HTML, CSS and JavaScript served as they are. Only the t
 index.html            Home. English is in the HTML; Arabic is in assets/site.js, keyed by data-i18n
 start.html            14-day ERP trial. Emailed confirmation links open start.html#verify=…, so never rename it
 compare.html          Comparison with five other ERPs: a second 3D page, "Judge it like a pearl"
+pricing.html          Prices: a third 3D page, "Pay by the palm"
 privacy.html          Privacy policy (English + Arabic)
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
 assets/landing.css/js Home page only: styles, and the link between scrolling and the loom
 assets/loom.js        Built from src/ (see below)
 assets/compare.css/js  Comparison page only, on top of landing.css: styles, its Arabic text, the scale's sums
 assets/pearl.js       Built from src/pearl.js and src/pearl-track.js (camera marks)
+assets/pricing.css/js  Pricing page only, on top of landing.css: styles, its Arabic text, the price sums
+assets/falaj.js       Built from src/falaj.js and src/falaj-track.js (camera marks)
 assets/logo/          Official logos. "light" files are for dark backgrounds, "dark" files for light ones
 assets/posters/       Stills of each scene, for devices without 3D
 assets/start-cloth.css  The trial page's colours, on top of site.css and start.css
@@ -34,11 +37,15 @@ Gulf pearl merchants tested pearls on red cloth with a sieve, a scale and a ligh
 
 The pearls that stay in the sieves are the grades in `G` in `assets/compare.js` (2 built in, 1 in part, 0 separate) and must match the table in `compare.html`. Rival prices are in `RIVAL` in the same file, with the date they were checked in the page's notes. Check both against the vendors' own sites before changing a claim. The scale says so when the other system is cheaper; keep it that way.
 
+## The pricing page
+
+A falaj is an Omani channel that carries one spring to many gardens. One palm is one paid user, and each garden holds exactly the number of people its plan includes (`PLOTS` in `src/falaj-track.js`; change it if the included seats change). The camera follows the water through one day, from dawn to night. Prices, included people and companies load live into every `data-p` element; the page says so when a bigger plan costs the same or less. Employees who only use the portal are not paid seats in the ERP, which is what "The shade is free" says.
+
 ## Editing
 
 Change English in the HTML and the same key in the `AR` object in `assets/site.js` (comparison page: the block at the top of `assets/compare.js`). Raise the `?v=` number wherever a changed CSS or JS file is linked (`assets/loom.js` is linked from `assets/landing.js`). Prices load live from the console; the numbers in the HTML are the fallback.
 
-Rebuild after editing `src/` (for the comparison page, use `pearl` in place of `loom`):
+Rebuild after editing `src/` (for the comparison page, use `pearl` in place of `loom`; for the pricing page, `falaj`):
 
 ```bash
 npm i --no-save three@0.188 esbuild
