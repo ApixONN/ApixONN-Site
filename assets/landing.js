@@ -123,7 +123,7 @@
     if (!probe || save || mem < 2 || /[?&]flat\b/.test(location.search)) return fallback();
     const lose = probe.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
     try {
-      const [mod] = await Promise.all([import(new URL('assets/loom.js?v=20261223c', document.baseURI)), Promise.race([Promise.all([document.fonts.load('700 40px "Readex Pro"', 'Woven'), document.fonts.load('700 40px "Readex Pro"', 'منسوج')]), new Promise((r) => setTimeout(r, 2500))])]);
+      const [mod] = await Promise.all([import(new URL('assets/loom.js?v=20261223d', document.baseURI)), Promise.race([Promise.all([document.fonts.load('700 40px "Readex Pro"', 'Woven'), document.fonts.load('700 40px "Readex Pro"', 'منسوج')]), new Promise((r) => setTimeout(r, 2500))])]);
       const lite = innerWidth < 800 || matchMedia('(pointer: coarse)').matches;
       loom = mod.createLoom(canvas, { dir: isAr() ? -1 : 1, headline: HEAD[isAr() ? 'ar' : 'en'], months: MONTHS, events: EVENTS, lite, reduced });
       measure(); loom.layout(resolve); if (scrollY > innerHeight * .3) loom.skipIntro();
