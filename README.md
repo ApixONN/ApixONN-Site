@@ -56,11 +56,15 @@ Every claim was checked against the ERP code on 2026-12-23. Don't add bank feeds
 
 `property.html`: a desert rose crystal, where each blade is a home or a shop. Files: `assets/property.css/js`, and `assets/rose.js` built from `src/rose.js` and `src/rose-track.js` (camera marks). The crystal grows, one home is let, its cheques are laid out and one bounces, the deposit is sealed in water, a crack is repaired, then rain turns the salt flat into a mirror: rent above, cost below. Blue is used only for the deposit. The page says rent invoices are drafted with one click, not sent on their own, and names no plan, because no plan includes Property by default. Change those lines if the ERP changes.
 
+## The stock page
+
+A Gulf souq wakes up, lane by lane, and the visitor follows one set of coffee pots through it: 10 already in the store, 32 ordered, 2 refused, 30 taken in. The numbers must keep adding up from scene to scene: 10 at QAR 60 and 30 at QAR 80 average 75; QAR 200 of freight makes it 80; 40 pots are worth QAR 3,200; 12 move to the second store; the count finds one missing; an invoice takes 6. Pot positions are in `LAY` and camera marks in `src/souq-track.js` (portrait screens use the `tall` values). The page has its own Arabic stills (`k-*-ar-*.webp`), because the signs carry text and can't be mirrored. Only claim what the ERP does: one average cost per company, shelf labels without quantities, no batch or serial numbers.
+
 ## Editing
 
-Change English in the HTML and the same key in the `AR` object in `assets/site.js` (comparison page: the block at the top of `assets/compare.js`). Raise the `?v=` number wherever a changed CSS or JS file is linked (`assets/loom.js` is linked from `assets/landing.js`). Prices load live from the console; the numbers in the HTML are the fallback.
+Change English in the HTML and the same key in the `AR` object in `assets/site.js` (comparison page: the block at the top of `assets/compare.js`; stock page: `assets/stock.js`). Raise the `?v=` number wherever a changed CSS or JS file is linked (`assets/loom.js` is linked from `assets/landing.js`). Prices load live from the console; the numbers in the HTML are the fallback.
 
-Rebuild after editing `src/` (for the comparison page, use `pearl` in place of `loom`; for the pricing page, `falaj`; for the finance page, `dhow`):
+Rebuild after editing `src/` (for the comparison page, use `pearl` in place of `loom`; for the pricing page, `falaj`; for the finance page, `dhow`; for the stock page, `souq`):
 
 ```bash
 npm i --no-save three@0.188 esbuild
