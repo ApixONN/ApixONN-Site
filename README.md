@@ -10,6 +10,7 @@ start.html            14-day ERP trial. Emailed confirmation links open start.ht
 compare.html          Comparison with five other ERPs: a second 3D page, "Judge it like a pearl"
 pricing.html          Prices: a third 3D page, "Pay by the palm"
 finance.html          Finance module: a fourth 3D page, "Books on an even keel"
+property.html         Property management: a 3D page, "Let it grow"
 privacy.html          Privacy policy (English + Arabic); Arabic in assets/privacy.js, styles in assets/privacy.css
 sitemap.xml, robots.txt  For search engines. Add every new page to the sitemap
 assets/site.js        Shared by index and start: API addresses, language, live prices, demo form
